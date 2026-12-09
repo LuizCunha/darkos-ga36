@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.img
+*.img.gz
+*.tar
+*.hash
+*credentials*

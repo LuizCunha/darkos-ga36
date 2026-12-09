@@ -1,0 +1,5 @@
+Source: CodeZombie/goodluckOS commit 4598a3f911a5db88f2579b317db30e7d1064ebec, kernel/.
+Upstream license copied as COPYING; original per-file notices retained.
+Local changes: LF line endings; eight build jobs; Debian/systemd kernel options;
+build and export kernel modules and release string. Hardware drivers/DTS unchanged.
+No hardware validation yet. Panel selection remains unresolved.

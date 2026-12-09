@@ -1,0 +1,18 @@
+{
+  "project": "dArkOS-GA36",
+  "status": "hardware-identified-port-not-bootable",
+  "board_revision_reported": "GA36-MB V1.2-20260416",
+  "architecture": "armhf",
+  "debian_suite": "trixie",
+  "soc": "Allwinner A33",
+  "variant": "GA36-MB A33 Rhododendron",
+  "identification_method": "exact script.bin SHA-256 match in pinned goodluckOS docs/download.html",
+  "stock_script_offset_bytes": 20340736,
+  "stock_script_length_bytes": 39048,
+  "stock_script_sha256": "4bdfa6b7deacf59d821063accdd5bf7789c70d240dc695fffa3e16f2e83dba6c",
+  "stock_display": {"width":640,"height":480,"driver":"jd9366_8inch"},
+  "panel_profile": null,
+  "darkos_base_commit": "2cdae6a4d7d26c001d048ec2c1324281996ccb22",
+  "goodluckos_commit": "4598a3f911a5db88f2579b317db30e7d1064ebec",
+  "target_tested": false
+}

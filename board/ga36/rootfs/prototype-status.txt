@@ -1,0 +1,7 @@
+dArkOS-GA36 Debian armhf userspace prototype
+Not a complete firmware. No hardware boot test performed.
+Panel profile, frontend, emulator packages and first-boot expansion pending.
+Root and player passwords locked. Login provisioning required before hardware tests.
+No SSH service installed. No autologin configured.
+Kernel and kernel modules must be integrated separately.
+Base image digest pinned; apt package versions recorded, not snapshot-pinned.
