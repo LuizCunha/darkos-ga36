@@ -1,0 +1,71 @@
+#!/usr/bin/python3
+"""GA36 ALSA controls; never falls back to a different sound card."""
+import json, pathlib, re, subprocess, sys
+CARD = 'GA36mbAudio'
+STATE = pathlib.Path('/var/lib/darkos-ga36/audio.state')
+
+def amixer(*args):
+    return subprocess.check_output(['amixer', '-c', CARD, *args], text=True)
+
+def status():
+    text = amixer('sget', 'Headphone')
+    volumes = re.findall(r'\[(\d+)%\]', text)
+    if not volumes:
+        raise RuntimeError('Headphone volume unavailable')
+    speaker = amixer('cget', 'name=Speaker Switch')
+    value = re.search(r': values=(on|off)', speaker)
+    if not value:
+        raise RuntimeError('Speaker switch unavailable')
+    return {'volume':int(volumes[0]), 'muted':'[off]' in text, 'output':'speaker' if value[1]=='on' else 'headphones'}
+
+def main(args):
+    if len(args) != 1 or args[0] not in ('status','up','down','mute','speaker','headphones','initialize','store'):
+        raise ValueError('Usage: ga36-audio status|up|down|mute|speaker|headphones|initialize|store')
+    action = args[0]
+    if action == 'initialize':
+        subprocess.run(['udevadm','settle','--timeout=30'],check=True)
+        amixer('info')  # Exact card identity must exist before any change.
+        if STATE.exists():
+            subprocess.run(['alsactl','-I','-f',str(STATE),'restore',CARD],check=True)
+        else:
+            # Routes follow goodluckOS GA36mbAudio asound.state; start quietly.
+            amixer('sset','Headphone','0%','mute')
+            for control, value in (
+                ('AIF1 DA0 Stereo Playback Route','Stereo,Stereo'),
+                ('AIF1 Slot 0 Digital DAC Playback Switch','on,on'),
+                ('AIF2 Digital DAC Playback Switch','off,off'),
+                ('ADC Digital DAC Playback Switch','off,off'),
+                ('DAC Playback Switch','on,on'),
+                ('DAC Reversed Playback Switch','off,off'),
+                ('Line In Playback Switch','off,off'),
+                ('Mic1 Playback Switch','off,off'),
+                ('Mic2 Playback Switch','off,off'),
+                ('Headphone Source Playback Route','Mixer,Mixer'),
+                ('AIF1 DA0 Playback Volume','179,179'),
+                ('DAC Playback Volume','125,125'),
+            ):
+                amixer('cset','name='+control,value)
+            amixer('cset','name=Speaker Switch','on')
+            amixer('sset','Headphone','30%','unmute')
+        print(json.dumps(status()))
+    elif action == 'store':
+        amixer('info')
+        STATE.parent.mkdir(parents=True,exist_ok=True)
+        temp=STATE.with_suffix('.tmp')
+        subprocess.run(['alsactl','-f',str(temp),'store',CARD],check=True)
+        temp.replace(STATE)
+    elif action in ('speaker','headphones'):
+        amixer('cset','name=Speaker Switch','on' if action=='speaker' else 'off')
+    elif action == 'mute':
+        amixer('sset','Headphone','mute')
+    else:
+        current=status()
+        if action=='status':
+            print(json.dumps(current));return
+        volume=max(0,min(100,current['volume']+(5 if action=='up' else -5)))
+        amixer('sset','Headphone',str(volume)+'%','unmute' if volume else 'mute')
+
+if __name__=='__main__':
+    try: main(sys.argv[1:])
+    except (ValueError,RuntimeError,subprocess.CalledProcessError,OSError) as error:
+        print('ga36-audio: '+str(error),file=sys.stderr);sys.exit(1)

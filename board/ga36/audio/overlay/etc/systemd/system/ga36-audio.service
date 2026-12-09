@@ -1,0 +1,14 @@
+[Unit]
+Description=Restore GA36 audio routes and volume
+After=sound.target systemd-udev-trigger.service
+Before=emulationstation.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/bin/ga36-audio initialize
+ExecStop=/usr/local/bin/ga36-audio store
+TimeoutStartSec=45
+
+[Install]
+WantedBy=multi-user.target
