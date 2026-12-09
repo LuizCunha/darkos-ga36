@@ -1,0 +1,36 @@
+#!/usr/bin/python3
+import json, pathlib, sys
+BACKLIGHT=pathlib.Path('/sys/class/backlight/backlight')
+SUPPLY=pathlib.Path('/sys/class/power_supply/axp20x-battery')
+
+def battery(path=SUPPLY):
+    def read(name):
+        try:return (path/name).read_text().strip()
+        except OSError:return None
+    capacity=read('capacity')
+    try:
+        capacity=int(capacity)
+        if not 0<=capacity<=100:capacity=None
+    except (ValueError,TypeError):capacity=None
+    state=read('status')
+    return {'available':read('type')=='Battery','percent':capacity,'status':state,'charging':state=='Charging' if state else None}
+
+def brightness(percent=None,path=BACKLIGHT):
+    maximum=int((path/'max_brightness').read_text())
+    if maximum<=0:raise ValueError('Invalid brightness maximum')
+    if percent is not None:
+        if not 5<=percent<=100:raise ValueError('Brightness must be 5..100 percent')
+        value=max(1,min(maximum,(percent*maximum+50)//100))
+        (path/'brightness').write_text(str(value)+'\n')
+    value=int((path/'brightness').read_text())
+    return {'raw':value,'max':maximum,'percent':round(100*value/maximum)}
+
+if __name__=='__main__':
+    try:
+        if sys.argv[1:]==['battery']:result=battery()
+        elif sys.argv[1:]==['brightness']:result=brightness()
+        elif len(sys.argv)==3 and sys.argv[1]=='brightness':result=brightness(int(sys.argv[2]))
+        else:raise ValueError('Usage: ga36-power battery|brightness [5..100]')
+        print(json.dumps(result))
+    except (ValueError,OSError) as error:
+        print('ga36-power: '+str(error),file=sys.stderr);sys.exit(1)
