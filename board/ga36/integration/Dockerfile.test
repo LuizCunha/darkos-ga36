@@ -1,0 +1,2 @@
+FROM darkos-ga36:integration-prototype
+RUN apt-get update && apt-get install -y --no-install-recommends mtools && rm -rf /var/lib/apt/lists/*

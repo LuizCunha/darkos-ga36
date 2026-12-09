@@ -1,0 +1,15 @@
+[Unit]
+Description=Expand GA36 EASYROMS before mounting
+DefaultDependencies=no
+After=systemd-remount-fs.service systemd-udev-trigger.service
+Before=roms.mount
+Requires=systemd-remount-fs.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/ga36-expand-roms
+TimeoutStartSec=0
+RemainAfterExit=yes
+
+[Install]
+RequiredBy=roms.mount

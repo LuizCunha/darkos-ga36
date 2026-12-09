@@ -1,0 +1,11 @@
+[Unit]
+Description=Collect GA36 hardware and boot diagnostics
+After=local-fs.target emulationstation.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/ga36-diagnostics
+TimeoutStartSec=240
+
+[Install]
+WantedBy=multi-user.target

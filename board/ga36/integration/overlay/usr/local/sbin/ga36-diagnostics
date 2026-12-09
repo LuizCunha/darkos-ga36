@@ -1,0 +1,35 @@
+#!/bin/sh
+set -u
+umask 077
+base=/var/log/ga36
+mkdir -p "$base"
+# Bound retention to five completed boot reports.
+for old in 4 3 2 1; do
+    next=$((old + 1))
+    [ ! -f "$base/boot-$old.txt" ] || mv "$base/boot-$old.txt" "$base/boot-$next.txt"
+done
+collect() {
+    printf '\n=== %s ===\n' "$*"
+    timeout 15 "$@" 2>&1 || true
+}
+{
+    collect date -Is
+    collect uname -a
+    collect cat /proc/cmdline
+    collect lsblk -o NAME,SIZE,FSTYPE,LABEL,MOUNTPOINTS
+    collect findmnt /roms
+    collect cat /proc/bus/input/devices
+    collect libinput list-devices
+    collect aplay -l
+    collect amixer -c 0 scontents
+    collect sh -c 'for f in /sys/class/backlight/*/brightness /sys/class/backlight/*/max_brightness /sys/class/power_supply/*/uevent /sys/class/drm/*/status /sys/class/drm/*/modes; do [ ! -f "$f" ] || { echo "$f"; cat "$f"; }; done'
+    collect dmesg
+    collect journalctl -b --no-pager -n 500 -u ga36-expand-roms -u emulationstation
+    collect systemctl --failed --no-pager
+} > "$base/boot-1.txt.tmp"
+mv "$base/boot-1.txt.tmp" "$base/boot-1.txt"
+# Export only onto the mounted games partition, never its underlying directory.
+if findmnt -n -M /roms -o LABEL | grep -qx EASYROMS; then
+    mkdir -p /roms/diagnosticos
+    cp "$base/boot-1.txt" /roms/diagnosticos/ultimo-boot.txt
+fi
