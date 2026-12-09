@@ -1,0 +1,12 @@
+es 644e5a834cba571293ecaa8f187a33967f385e7c
+ 96aebcb8ae2062ad020186e32fd301db7c3a0c88 external/pugixml (v1.14-31-g96aebcb)
+snes9x2005 a79dfe9047e7fec58808aefe48ad2bf499c7af11
+picodrive 1890c2932234c9d30f4cd3851d02228baae8f09e
+ 3ac7cf1bdeecb60e2414980e8dc72ff092f69769 cpu/cyclone (3ac7cf1)
+ e62ac5995b1c7ef65ece35293914843b8ee57d49 pico/cd/libchdr (heads/master)
+ a2dfc20ff507e4fd075cd325620bcea655e2c1f7 pico/sound/emu2413 (1.5.9)
+ dd762b861ecadf5ddd5fb03e9ca1db6707b54fbb platform/common/dr_libs (wav-0.13.17~55)
+ d1a166c83ab445b1c14bc83d37c84e18d172e5f5 platform/common/dr_libs/tests/external/miniaudio (0.11.15~1676)
+ 9ed5822606dd7ff20a782a882e8fd611cb53ba88 platform/libpicofe (9ed5822)
+pcsx_rearmed 739260736b4d6ab22921ffd2391762476199c434
+ a2697389e76744cfa0c56c13a172845c45ede719 frontend/libpicofe (heads/master)

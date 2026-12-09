@@ -1,0 +1,28 @@
+[Unit]
+Description=dArkOS-GA36 EmulationStation
+After=systemd-user-sessions.service sound.target
+RequiresMountsFor=/roms
+Conflicts=getty@tty1.service
+ConditionPathExists=/dev/dri/card0
+[Service]
+User=player
+SupplementaryGroups=audio video input render
+PAMName=login
+WorkingDirectory=/opt/emulationstation
+Environment=HOME=/home/player
+Environment=LANG=pt_BR.UTF-8
+Environment=SDL_VIDEODRIVER=kmsdrm
+Environment=SDL_AUDIODRIVER=alsa
+Environment=XDG_RUNTIME_DIR=/run/ga36-player
+RuntimeDirectory=ga36-player
+ExecStart=/opt/emulationstation/emulationstation
+Restart=on-failure
+RestartSec=5
+StandardInput=tty
+StandardOutput=journal
+StandardError=journal
+TTYPath=/dev/tty1
+TTYReset=yes
+TTYVHangup=yes
+[Install]
+WantedBy=multi-user.target
