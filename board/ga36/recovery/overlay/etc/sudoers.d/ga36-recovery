@@ -1,0 +1,2 @@
+# Recovery requires authentication, including administrative commands.
+recovery ALL=(ALL:ALL) ALL

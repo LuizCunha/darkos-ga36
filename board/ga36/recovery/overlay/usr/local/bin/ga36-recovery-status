@@ -1,0 +1,9 @@
+#!/bin/sh
+set -u
+printf '\n=== Servicos com falha ===\n'
+systemctl --failed --no-pager
+printf '\n=== Particoes ===\n'
+lsblk -o NAME,SIZE,FSTYPE,LABEL,MOUNTPOINTS
+printf '\n=== Logs desta inicializacao ===\n'
+sudo journalctl -b --no-pager -n 120 -u ga36-expand-roms -u emulationstation -u ga36-audio
+printf '\nDiagnostico completo: sudo ga36-diagnostics\nConsole administrativo: sudo -i\nDesligar: sudo poweroff\n'

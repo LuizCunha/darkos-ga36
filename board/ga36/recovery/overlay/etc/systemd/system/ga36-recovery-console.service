@@ -1,0 +1,8 @@
+[Unit]
+Description=Show local GA36 recovery console
+Requires=getty@tty2.service
+After=getty@tty2.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/chvt 2

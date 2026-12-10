@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+if [ -e /roms/RECOVERY.txt ] || ! mountpoint -q /roms || [ ! -e /dev/dri/card0 ]; then
+    exec /usr/bin/chvt 2
+fi

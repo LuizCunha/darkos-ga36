@@ -1,0 +1,12 @@
+[Unit]
+Description=Select recovery console when requested or boot prerequisites fail
+Requires=getty@tty2.service
+After=getty@tty2.service roms.mount
+Before=emulationstation.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/ga36-recovery-select
+
+[Install]
+WantedBy=multi-user.target
