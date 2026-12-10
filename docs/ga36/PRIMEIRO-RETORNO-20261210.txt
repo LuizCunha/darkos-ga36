@@ -1,0 +1,21 @@
+Primeiro retorno do aparelho — 10/12/2026
+
+Usuario observou logo R36S Console e depois tela preta por mais de cinco minutos.
+Posteriormente informou duvida sobre a retroiluminacao; estado da tela nao confirmado.
+Cartao reconectado ao PC. Inspecao somente de leitura, sem reparos ou regravacao.
+
+Medidas:
+- Disco fisico: 62534975488 bytes, mesmo identificador do cartao preparado.
+- Root: inicio 134217728, tamanho 2147483648 (inalterado).
+- EASYROMS: inicio 2281701376, tamanho da particao agora 60253274112 bytes.
+- Antes do teste, tamanho da particao era 2013265920 bytes.
+- Windows ainda informa tamanho do volume FAT32 de 2009309184 bytes.
+- RECOVERY.txt presente; diretorio diagnosticos ausente.
+
+Interpretacao: forte evidencia de execucao do sistema ate a alteracao da tabela
+pelo servico de expansao. Crescimento do filesystem FAT32 nao foi confirmado e
+permanece com tamanho antigo. Causa da interrupcao ainda desconhecida.
+Nao concluir falha do painel nem que o kernel nao iniciou apenas pela tela preta.
+Proximo diagnostico: copiar/ler a particao Linux e seus logs, sem reparo, com
+acesso administrativo ao dispositivo. Nao trocar painel ou regravar antes de
+preservar essas evidencias. Nao foi verificado fsck nem journal nesta etapa.
