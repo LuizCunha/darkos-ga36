@@ -1,0 +1,7 @@
+#!/bin/sh
+# A frontend exit may occur during poweroff; never switch consoles then.
+state=$(systemctl is-system-running 2>/dev/null || true)
+case "$state" in
+    starting|running|degraded) exit 0 ;;
+    *) exit 1 ;;
+esac
