@@ -1,0 +1,52 @@
+Diagnostico offline do primeiro boot GA36 — 10/12/2026
+
+Acesso administrativo autorizado exclusivamente para leitura do cartao.
+Copiados 2147483648 bytes da particao Linux, offset 134217728.
+SHA256 da copia: e83ef40ce530881115b5bc2c00ac067780043c8a144ef277d7dc878bf69c613f.
+Analise com debugfs sem -w sobre a copia. Nenhum reparo, montagem gravavel,
+formatacao ou regravacao do cartao foi executado. Evidencias completas ficam
+fora do Git em outputs/first-boot-evidence, incluindo root ext4 e journal.
+
+CONFIRMADO PELOS LOGS
+- Kernel 7.2.9-dirty ARMv7 montou root ext4 e executou /sbin/init.
+- systemd atingiu multi-user.target aproximadamente 12,85 segundos apos boot.
+- GA36-MB Gamepad registrado como js0/event2; nao comprova mapeamento fisico.
+- GA36mbAudio registrado; inicializacao de audio concluiu, volume 30%, speaker.
+- Bateria informava Discharging, capacidade 93%; precisao nao validada.
+- Brilho estava no indice 1 de 10.
+- Painel registrou prepare SUCCESS, framebuffer fb0, DSI connected 640x480.
+  Display aparece em card1-DSI-1; nao presumir que card0 e o controlador de tela.
+  Nao comprova que havia imagem visivel nem confirma definitivamente o perfil.
+
+FALHA DE EXPANSAO
+fsck.vfat inicial concluiu. Tabela de particoes foi ampliada.
+fatresize -n 2 -s 60252225536 /dev/mmcblk0 abortou:
+ free(): invalid pointer
+ SIGABRT (6)
+Resultado: ga36-expand-roms falhou, roms.mount nao iniciou e o frontend foi
+bloqueado por dependencia. Logs foram gerados em /var/log/ga36, mas nao
+exportados para EASYROMS porque /roms nao estava montado.
+Os testes virtuais anteriores cresceram imagem de 4 GiB para 6 GiB; nao
+cobriram esta expansao para um cartao de 64 GB. Causa interna do abort ainda
+nao isolada; nao declarar filesystem consertado ou livre de danos.
+
+MARCADOR DO AMBIENTE DE BUILD
+/.dockerenv existe na copia da particao, arquivo regular de zero bytes.
+Journal mostra condicoes ConditionVirtualization=!container nao satisfeitas,
+console-getty iniciado e agetty com 'failed to open credentials directory'.
+O marcador exportado do Docker deve ser removido na montagem da proxima imagem.
+A relacao exata com a tela preta e os erros de getty ainda deve ser testada.
+Seletor e servico de troca de console concluiram, sem confirmacao visual.
+
+PROXIMAS CORRECOES A TESTAR EM ARQUIVOS
+1. Sanear marcadores Docker no rootfs antes de criar ext4.
+2. Reproduzir fatresize com geometria de 64 GB; corrigir ou substituir estrategia
+   sem perda de dados, sem experimentar no cartao original de teste.
+3. Revisar escolha do DRM card e brilho inicial para o proximo teste visual.
+4. Revalidar console local; considerar console USB autenticado para dispensar teclado.
+Nao trocar para panel2 como primeira medida sem corrigir os problemas conhecidos.
+
+Leitor journalctl do Ubuntu era antigo para o journal do Debian; leitura
+concluida usando journalctl ARM32 do proprio rootfs sob qemu-arm-static.
+Docker indisponivel nesta sessao; nenhuma alteracao de integracao foi necessaria.
+Arquivos privados, senhas e imagens nao foram incluidos no commit.
