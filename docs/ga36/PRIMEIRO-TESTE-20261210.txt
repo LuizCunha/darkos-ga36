@@ -1,0 +1,22 @@
+Preparacao do primeiro teste fisico — 10/12/2026
+
+Usuario autorizou apagar o microSD separado e informou gravacao concluida
+(PRONTO) no Rufus. Imagem selecionada: boot-review-20261209, A33 panel1.
+Imagem fonte descompactada previamente validada por SHA256:
+7974fd6bff2533896af8b7d0ae35b9692b671cf2bbad3aa9201be93783bc8c2f
+
+Leitura posterior do Windows confirmou:
+- mesmo leitor/cartao de 62534975488 bytes, nao sistema/boot do Windows;
+- particao 1: inicio 134217728, tamanho 2147483648 bytes;
+- particao 2: inicio 2281701376, tamanho 2013265920 bytes, FAT32 EASYROMS;
+- EASYROMS recebeu letra E: apos gravacao (antes D:).
+A leitura bruta do disco foi negada por falta de elevacao administrativa.
+Nao foi confirmado hash byte a byte do cartao; nao declarar verificacao completa.
+
+RECOVERY.txt criado na raiz de EASYROMS para solicitar console tty2.
+Ejetar com seguranca antes de retirar. Usar teclado USB/OTG para login recovery;
+a senha permanece no arquivo privado local recovery-credentials.txt, fora do Git.
+O boot, painel, teclado, expansao e funcionamento do console no aparelho
+AINDA NAO foram testados. A particao Linux aparecer como desconhecida no
+Windows e esperado; nao formata-la. A expansao para o restante do cartao
+esta prevista no primeiro boot e ainda precisa ser confirmada em hardware.
