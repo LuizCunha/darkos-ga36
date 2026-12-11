@@ -1,0 +1,64 @@
+{
+  "source": "/mnt/c/Users/Luiz Henrique/OneDrive/Documentos/imgbkpp.img",
+  "source_sha256_before": "d702509e83a279e8db196f133eb672d1268e22edfa16af720744918b2ffe4484",
+  "source_sha256_after": "d702509e83a279e8db196f133eb672d1268e22edfa16af720744918b2ffe4484",
+  "source_unchanged": true,
+  "mbr_signature": "c35a",
+  "fat_offset": 1732268032,
+  "mbr_repaired": false,
+  "physical_card_accessed": false,
+  "files": 21953,
+  "bytes": 6462792091,
+  "directories": [
+    {
+      "source": "nes",
+      "destination": "EASYROMS/nes",
+      "exit": 0
+    },
+    {
+      "source": "snes",
+      "destination": "EASYROMS/snes",
+      "exit": 0
+    },
+    {
+      "source": "gb",
+      "destination": "EASYROMS/gb",
+      "exit": 0
+    },
+    {
+      "source": "gba",
+      "destination": "EASYROMS/gba",
+      "exit": 0
+    },
+    {
+      "source": "megadrive",
+      "destination": "EASYROMS/megadrive",
+      "exit": 0
+    },
+    {
+      "source": "psx",
+      "destination": "EASYROMS/psx",
+      "exit": 0
+    },
+    {
+      "source": "bios",
+      "destination": "EASYROMS/bios",
+      "exit": 0
+    },
+    {
+      "source": "famicom",
+      "destination": "EASYROMS/nes/famicom",
+      "exit": 0
+    },
+    {
+      "source": "sfc",
+      "destination": "EASYROMS/snes/sfc",
+      "exit": 0
+    },
+    {
+      "source": "gbc",
+      "destination": "EASYROMS/gb/gbc",
+      "exit": 0
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "source_size": 15634268160,
+  "mbr_signature": "c35a",
+  "fat_offset": 1732268032,
+  "fat_signature": "55aa",
+  "sector_size": 512,
+  "directories": {
+    "nes": {
+      "exit": 0,
+      "summary": [
+        "      102 files             892 340 bytes",
+        "",
+        "Total files listed:",
+        "      7851 files       1 544 706 029 bytes",
+        "                        163 086 336 bytes free",
+        ""
+      ]
+    },
+    "famicom": {
+      "exit": 0,
+      "summary": [
+        "        2 files                   0 bytes",
+        "",
+        "Total files listed:",
+        "      4594 files         289 117 737 bytes",
+        "                        163 086 336 bytes free",
+        ""
+      ]
+    },
+    "snes": {
+      "exit": 0,
+      "summary": [
+        "        2 files                   0 bytes",
+        "",
+        "Total files listed:",
+        "      2016 files         759 135 171 bytes",
+        "                        163 086 336 bytes free",
+        ""
+      ]
+    },
+    "sfc": {
+      "exit": 0,
+      "summary": [
+        "      192 files          33 967 443 bytes",
+        "",
+        "Total files listed:",
+        "      386 files         428 261 568 bytes",
+        "                        163 086 336 bytes free",
+        ""
+      ]
+    },
+    "gb": {
+      "exit": 0,
+      "summary": [
+        "        2 files                   0 bytes",
+        "",
+        "Total files listed:",
+        "      4268 files       1 013 040 990 bytes",
+        "                        163 086 336 bytes free",
+        ""
+      ]
+    },
+    "gbc": {
+      "exit": 0,
+      "summary": [
+        "       26 files          11 448 066 bytes",
+        "",
+        "Total files listed:",
+        "      1141 files         289 024 475 bytes",
+        "                        163 086 336 bytes free",
+        ""
+      ]
+    },
+    "gba": {
+      "exit": 0,
+      "summary": [
+        "        4 files           3 078 544 bytes",
+        "",
+        "Total files listed:",
+        "      114 files         163 349 597 bytes",
+        "                        163 086 336 bytes free",
+        ""
+      ]
+    },
+    "megadrive": {
+      "exit": 0,
+      "summary": [
+        "        2 files                   0 bytes",
+        "",
+        "Total files listed:",
+        "      930 files         276 929 983 bytes",
+        "                        163 086 336 bytes free",
+        ""
+      ]
+    },
+    "genesis": {
+      "exit": 0,
+      "summary": [
+        "",
+        ".            <DIR>     2026-09-02  16:43 ",
+        "..           <DIR>     2026-09-02  16:43 ",
+        "        2 files                   0 bytes",
+        "                        163 086 336 bytes free",
+        ""
+      ]
+    },
+    "md": {
+      "exit": 1,
+      "summary": []
+    },
+    "psx": {
+      "exit": 0,
+      "summary": [
+        "        2 files                   0 bytes",
+        "",
+        "Total files listed:",
+        "      883 files       1 697 246 451 bytes",
+        "                        163 086 336 bytes free",
+        ""
+      ]
+    },
+    "bios": {
+      "exit": 0,
+      "summary": [
+        "        2 files                   0 bytes",
+        "",
+        "Total files listed:",
+        "       60 files           1 980 090 bytes",
+        "                        163 086 336 bytes free",
+        ""
+      ]
+    }
+  }
+}
