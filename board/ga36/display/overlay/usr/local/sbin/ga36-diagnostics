@@ -27,7 +27,7 @@ collect() {
     collect sh -c 'ls -l /dev/dri /dev/fb*; cat /proc/fb; cat /sys/class/tty/tty0/active'
     collect sh -c 'for f in /sys/class/backlight/*/actual_brightness /sys/class/backlight/*/bl_power; do [ ! -f "$f" ] || { echo "$f"; cat "$f"; }; done'
     collect dmesg
-    collect journalctl -b --no-pager -n 500 -u ga36-expand-roms -u emulationstation -u ga36-display-brightness -u ga36-recovery-select -u ga36-recovery-console
+    collect journalctl -b --no-pager -n 500 -u ga36-expand-roms -u emulationstation -u ga36-display-brightness -u ga36-recovery-select -u ga36-recovery-console -u ga36-screen-test
     collect systemctl --failed --no-pager
 } > "$base/boot-1.txt.tmp"
 mv "$base/boot-1.txt.tmp" "$base/boot-1.txt"

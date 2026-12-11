@@ -1,0 +1,17 @@
+{
+  "status": "PASS-offline",
+  "screen_test_sha256": "a9fc4ee28d6fd99bcd5664ce71ae426052d80973ccd83cda52d8a0db7d718ea1",
+  "screen_source_sha256": "167d1cbe3d5b930718db0f8593ab05b4257e5f596a7b48c5389df8aea2861707",
+  "renderer_formats": [
+    "RGB565",
+    "RGB888",
+    "XRGB8888",
+    "BGRA8888"
+  ],
+  "native_arm_preview_identical": true,
+  "pixel_padding_and_bounds_verified": true,
+  "systemd_graph": "PASS",
+  "existing_arm_display_tests": 16,
+  "live_framebuffer_test": "not executed; pending console",
+  "physical_card_accessed": false
+}

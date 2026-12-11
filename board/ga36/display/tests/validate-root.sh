@@ -3,6 +3,7 @@
 set -eu
 input_root=${1:?usage: validate-root.sh INPUT_ROOT NEW_WORK_DIRECTORY}
 work=${2:?usage: validate-root.sh INPUT_ROOT NEW_WORK_DIRECTORY}
+screen_binary=${3:?third argument: tested ARM ga36-screen-test binary}
 board=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 test -d "$input_root/usr/lib/systemd/system"
 test ! -e "$work"
@@ -12,13 +13,16 @@ PYTHONHOME="$input_root/usr" qemu-arm-static -L "$input_root" "$input_root/usr/b
     "$board/tests/test-display.py" > "$work/arm-tests.txt" 2>&1
 cp -a --reflink=auto "$input_root" "$work/root"
 cp -a "$board/overlay/." "$work/root/"
+cp "$screen_binary" "$work/root/usr/local/sbin/ga36-screen-test"
+chmod 755 "$work/root/usr/local/sbin/ga36-screen-test"
 chmod 755 "$work/root/usr/local/bin/ga36-display" "$work/root/usr/local/sbin/ga36-diagnostics"
 chmod 644 "$work/root/etc/systemd/system/emulationstation.service.d/display.conf" \
     "$work/root/etc/systemd/system/ga36-recovery-select.service.d/display.conf" \
     "$work/root/etc/systemd/system/ga36-display-brightness.service"
-systemctl --root="$work/root" enable ga36-display-brightness.service > "$work/enable.txt" 2>&1
+chmod 644 "$work/root/etc/systemd/system/ga36-screen-test.service" "$work/root/etc/systemd/system/ga36-recovery-console.service.d/visual-test.conf"
+systemctl --root="$work/root" enable ga36-display-brightness.service ga36-screen-test.service > "$work/enable.txt" 2>&1
 qemu-arm-static -L "$input_root" "$input_root/usr/bin/systemd-analyze" --root="$work/root" --man=no verify \
-    multi-user.target emulationstation.service ga36-recovery-select.service \
+    multi-user.target ga36-screen-test.service emulationstation.service ga36-recovery-select.service \
     ga36-recovery-console.service ga36-display-brightness.service \
     ga36-expand-roms.service ga36-diagnostics.service getty@tty2.service > "$work/units.txt" 2>&1
 sh -n "$work/root/usr/local/sbin/ga36-diagnostics"

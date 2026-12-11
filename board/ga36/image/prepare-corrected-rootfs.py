@@ -25,12 +25,17 @@ def regular(path):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     for arg in ['repo','base-rootfs','resizer','work-dir','repo-revision']: parser.add_argument('--'+arg,required=True)
+    parser.add_argument('--screen-test-binary',required=True)
+    parser.add_argument('--visual-test',action='store_true')
     args=parser.parse_args()
     repo=Path(args.repo).resolve(strict=True)
     archive, resizer=regular(args.base_rootfs), regular(args.resizer)
     if digest(archive)!=BASE_SHA256: raise ValueError('Unexpected base rootfs export')
     expected=(repo/'docs/ga36/evidence/expansion64-20261210/binary-SHA256SUMS.txt').read_text().split()[0]
     if digest(resizer)!=expected: raise ValueError('Resizer differs from tested ARM binary')
+    screen=regular(args.screen_test_binary)
+    screen_hash=(repo/'docs/ga36/evidence/fsinfo-visual-20261210/arm-screen-SHA256SUMS.txt').read_text().split()[0]
+    if digest(screen)!=screen_hash: raise ValueError('Screen test differs from validated ARM binary')
     work=Path(args.work_dir).resolve(); work.mkdir(mode=0o700,parents=True,exist_ok=False)
     root=work/'root'; root.mkdir()
     subprocess.run(['tar','--numeric-owner','-xf',str(archive),'-C',str(root)],check=True)
@@ -45,6 +50,8 @@ def main():
     install(repo/'board/ga36/integration/overlay/usr/local/sbin/ga36-expand-roms',
             'usr/local/sbin/ga36-expand-roms',0o755)
     install(resizer,'usr/local/sbin/ga36-fatresize',0o755)
+    install(screen,'usr/local/sbin/ga36-screen-test',0o755)
+    install(repo/'board/ga36/display/ga36-screen-test.c','usr/share/darkos-ga36/sources/ga36-screen-test.c',0o644)
     src=repo/'board/ga36/integration/fatresize'
     for f in sorted(src.iterdir()):
         if f.is_file(): install(f,'usr/share/darkos-ga36/sources/fatresize/'+f.name,0o644)
@@ -53,13 +60,20 @@ def main():
         if f.is_file() and '__pycache__' not in f.parts and f.suffix != '.pyc':
             relative=f.relative_to(overlay).as_posix()
             install(f,relative,0o755 if relative.startswith('usr/local/') else 0o644)
-    subprocess.run(['systemctl','--root='+str(root),'enable','ga36-display-brightness.service'],check=True)
+    subprocess.run(['systemctl','--root='+str(root),'enable','ga36-display-brightness.service','ga36-screen-test.service'],check=True)
+    marker=root/'etc/darkos-ga36/visual-test-enabled'
+    if args.visual_test:
+        marker.parent.mkdir(parents=True,exist_ok=True)
+        marker.write_text('Controlled framebuffer test: 90 seconds at each boot.\n')
+    elif marker.exists():
+        marker.unlink()
     # Enabling an offline root changes symlinks only; no services are started.
     for link in ['usr/lib/arm-linux-gnueabihf/libparted.so.2','usr/lib/arm-linux-gnueabihf/libparted-fs-resize.so.0']:
         if not (root/link).exists(): raise ValueError('Missing ARM resizer dependency: '+link)
     provenance={'base_export_sha256':BASE_SHA256,'repo_revision':args.repo_revision,
                 'method':'offline overlay on verified private ARM export; no Docker rebuild',
-                'arm_resizer_sha256':expected,'changed_files':changes}
+                'arm_resizer_sha256':expected,'screen_test_sha256':screen_hash,
+                'visual_test_enabled':args.visual_test,'changed_files':changes}
     (root/'usr/share/darkos-ga36/bootfix-build.json').write_text(json.dumps(provenance,indent=2)+'\n')
     target=work/'rootfs-armhf.tar'
     subprocess.run(['tar','--numeric-owner','-cf',str(target),'-C',str(root),'.'],check=True)

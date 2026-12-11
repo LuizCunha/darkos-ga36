@@ -1,0 +1,2 @@
+Configuration file /home/lcunha/ga36-build/visual-test-20261210/root/etc/systemd/system/ga36-display-brightness.service is marked executable. Please remove executable permission bits. Proceeding anyway.
+Configuration file /home/lcunha/ga36-build/visual-test-20261210/root/etc/systemd/system/ga36-display-brightness.service is marked world-writable. Please remove world writability permission bits. Proceeding anyway.

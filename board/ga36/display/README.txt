@@ -29,7 +29,7 @@ conector e encoder: não recebe o índice da SDL nem exige alteração para card
 
 Testes sem hardware:
  python3 tests/test-display.py
- sh tests/validate-root.sh /caminho/rootfs-armhf /pasta/nova-de-validacao
+ sh tests/validate-root.sh /caminho/rootfs-armhf /pasta/nova-de-validacao /caminho/ga36-screen-test
 Requer Ubuntu com Python3, QEMU ARM estático, systemctl e uma raiz Debian
 ARM32 com Python 3.13/systemd 257. Usa só arquivos e uma cópia da raiz;
 não monta volumes, não inicia serviços e não acessa o cartão físico.
@@ -52,3 +52,27 @@ https://wiki.libsdl.org/SDL2/SDL_HINT_KMSDRM_DEVICE_INDEX
 https://raw.githubusercontent.com/libsdl-org/SDL/release-2.32.4/src/video/kmsdrm/SDL_kmsdrmvideo.c
 https://raw.githubusercontent.com/libretro/RetroArch/v1.20.0/gfx/drivers_context/drm_ctx.c
 https://raw.githubusercontent.com/systemd/systemd/v257/src/backlight/backlight.c
+
+Teste visual controlado (atualização de 10/12/2026):
+ga36-screen-test desenha diretamente em fb0 sun4i-drmdrmfb, sem SDL, menu,
+ROMs ou montagem de /roms. Valida resolução, formato, offsets e tamanho da
+memória antes de escrever. Aceita somente 640x480 truecolor de 16/24/32 bits.
+Não altera modo KMS, registros ou perfil elétrico do painel.
+Usa VT8 em modo gráfico, sem getty concorrente; restaura memória/terminal ao
+terminar ou receber SIGTERM/SIGINT/SIGHUP. O botão Power continua sob logind.
+
+Ativação SOMENTE para imagem de diagnóstico: prepare-corrected-rootfs.py
+--screen-test-binary [binário ARM validado] --visual-test. O helper verifica
+o SHA256 contra a evidência. Sem --visual-test, a unidade é pulada.
+Marca no rootfs: /etc/darkos-ga36/visual-test-enabled; não depende de EASYROMS.
+O padrão aparece durante 90 segundos em cada boot dessa imagem: borda branca,
+barras vermelha/verde/azul e quadriculado preto/branco. Depois segue a interface
+ou recuperação. O teste funciona mesmo se a expansão dos jogos falhar.
+Os serviços de interface/recuperação aguardam o término para não trocar de VT.
+
+Compilar: arm-linux-gnueabihf-gcc -std=c11 -O2 -Wall -Wextra -Werror
+-D_FILE_OFFSET_BITS=64 -D_TIME_BITS=64 ga36-screen-test.c -o ga36-screen-test
+Validar sem dispositivo: qemu-arm-static -L [root ARM] ./ga36-screen-test
+--self-test [preview.ppm]. As mesmas cores/pixels foram conferidas no nativo.
+Prévia: docs/ga36/evidence/fsinfo-visual-20261210/expected-pattern.png.
+Não confundir self-test em memória com confirmação visual no console.

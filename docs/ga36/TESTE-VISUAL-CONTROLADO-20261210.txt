@@ -1,0 +1,29 @@
+Teste visual controlado GA36 — 10/12/2026
+
+Objetivo: separar o funcionamento do painel da falha FAT32 e da inicialização
+do EmulationStation. Manter inicialmente o mesmo perfil panel1 do teste anterior.
+
+O utilitário ARM escreve apenas pixels na memória do framebuffer validado;
+não abre discos ou partições. Não troca resolução nem temporizações do painel.
+Usa VT8 e deixa logind ativo para desligamento normal. Dura 90 segundos,
+restaura o terminal e permite a sequência normal da inicialização.
+Ativado apenas pela marca no rootfs de uma imagem de diagnóstico; independe
+de qualquer arquivo ou montagem da partição de jogos.
+
+Padrão esperado: borda branca em toda a tela, três barras vermelho/verde/azul
+na metade superior e quadriculado preto/branco na inferior. Observar desde
+a ligação do aparelho. Registrar se o padrão aparece, está deslocado/invertido,
+tem cores incorretas ou continua totalmente preto com iluminação.
+Após 90 segundos, observar se surge menu ou recuperação. A mensagem de log
+visual-test-start comprova execução do desenho, não que os pixels foram vistos.
+
+Testes offline aprovados: pixels em RGB565/RGB888/XRGB8888/BGRA8888, offsets,
+preservação do padding, limites e rejeição de formatos inválidos. Prévia nativa
+e ARM byte a byte idênticas. Grafo systemd verificado em cópia ARM; os 16 testes
+anteriores de seleção/brilho/recuperação também passaram.
+Ainda não foram exercitados no aparelho mmap/VT/restauração ou a imagem visível.
+
+O código e build estão em board/ga36/display; ativação e compilação descritas
+no README. Evidências em docs/ga36/evidence/fsinfo-visual-20261210.
+O cartão conectado não foi alterado. Não se deve trocar para panel2 ao mesmo
+tempo que estas correções: primeiro comparar o padrão com o mesmo perfil.

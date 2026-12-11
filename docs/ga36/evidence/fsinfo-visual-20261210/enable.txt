@@ -1,0 +1,1 @@
+Created symlink /home/lcunha/ga36-build/visual-test-20261210/root/etc/systemd/system/multi-user.target.wants/ga36-screen-test.service → /etc/systemd/system/ga36-screen-test.service.

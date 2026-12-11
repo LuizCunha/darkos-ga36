@@ -1,0 +1,17 @@
+[Unit]
+Conflicts=getty@tty8.service
+Description=Controlled GA36 framebuffer pattern (diagnostic image only)
+ConditionPathExists=/etc/darkos-ga36/visual-test-enabled
+Wants=ga36-display-brightness.service systemd-logind.service
+After=ga36-display-brightness.service systemd-logind.service systemd-user-sessions.service
+Before=emulationstation.service ga36-recovery-select.service ga36-recovery-console.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/ga36-screen-test --duration 90
+TimeoutStartSec=110
+TimeoutStopSec=5
+
+[Install]
+WantedBy=multi-user.target

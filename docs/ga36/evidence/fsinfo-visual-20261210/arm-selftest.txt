@@ -1,0 +1,1 @@
+PASS: RGB565/RGB888/XRGB8888/BGRA8888 pixels, offsets, padding, bounds and rejected layouts; no device access
