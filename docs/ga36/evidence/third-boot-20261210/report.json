@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-10",
+  "root_copy_bytes": 2147483648,
+  "root_copy_sha256": "5151dcb63d405e81a86bda2a36282f18aa03d356a3daf666bec6cfdcfd277efa",
+  "flashed_source_revision": "62a4944d075cd24e741005edddb6dec71e9c06ef",
+  "visual_test_enabled": true,
+  "games_partition_bytes": 60253274112,
+  "physical_card_written_by_agent": false,
+  "physical_pixel_output": "not observed by user",
+  "emulationstation": "three SIGABRT failures; basic_string construction from null",
+  "shutdown": "short Power press; poweroff target reached; syncing logged"
+}

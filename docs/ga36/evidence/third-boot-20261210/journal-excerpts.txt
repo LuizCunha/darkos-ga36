@@ -1,0 +1,31 @@
+[   11.364054] localhost ga36-expand-roms[153]: FSInfo free-count normalized; FAT and data were not repaired
+[   13.542599] localhost systemd[1]: Starting ga36-display-brightness.service - Initialize visible GA36 backlight on first boot...
+[   14.263270] localhost ga36-display[194]: {"changed": true, "event": "brightness", "maximum": 10, "raw": 5, "saved_setting_preserved": false}
+[   14.374751] localhost systemd[1]: Finished ga36-display-brightness.service - Initialize visible GA36 backlight on first boot.
+[   14.575433] localhost ga36-screen-test[226]: {"event":"visual-test-start","fb":"/dev/fb0","width":640,"height":480,"bpp":32,"stride":2560,"seconds":90}
+[   44.293446] localhost ga36-expand-roms[153]: EASYROMS expansion verified 3932160 117682176
+[  104.712023] localhost ga36-screen-test[226]: {"event":"visual-test-end","result":0,"interrupted":0}
+[  109.583735] localhost ga36-display[250]: {"connector": "card1-DSI-1", "device": "/dev/dri/card1", "event": "display-selected", "index": 1, "internal": true, "modes": ["640x480"], "status": "connected", "usable": true}
+[  113.974760] localhost ga36-display[250]: Failed to create /home/player/.cache for shader cache (Permission denied)---disabling.
+[  113.974760] localhost ga36-display[250]: Failed to create /home/player/.cache for shader cache (Permission denied)---disabling.
+[  114.270379] localhost ga36-display[250]: terminate called after throwing an instance of 'std::logic_error'
+[  114.279703] localhost ga36-display[250]:   what():  basic_string: construction from null is not valid
+[  114.473951] localhost systemd[1]: emulationstation.service: Main process exited, code=killed, status=6/ABRT
+[  120.191164] localhost ga36-display[334]: {"connector": "card1-DSI-1", "device": "/dev/dri/card1", "event": "display-selected", "index": 1, "internal": true, "modes": ["640x480"], "status": "connected", "usable": true}
+[  120.987572] localhost ga36-display[334]: Failed to create /home/player/.cache for shader cache (Permission denied)---disabling.
+[  120.987572] localhost ga36-display[334]: Failed to create /home/player/.cache for shader cache (Permission denied)---disabling.
+[  121.032838] localhost ga36-display[334]: terminate called after throwing an instance of 'std::logic_error'
+[  121.032838] localhost ga36-display[334]:   what():  basic_string: construction from null is not valid
+[  121.214435] localhost systemd[1]: emulationstation.service: Main process exited, code=killed, status=6/ABRT
+[  126.959875] localhost ga36-display[351]: {"connector": "card1-DSI-1", "device": "/dev/dri/card1", "event": "display-selected", "index": 1, "internal": true, "modes": ["640x480"], "status": "connected", "usable": true}
+[  127.768287] localhost ga36-display[351]: Failed to create /home/player/.cache for shader cache (Permission denied)---disabling.
+[  127.768287] localhost ga36-display[351]: Failed to create /home/player/.cache for shader cache (Permission denied)---disabling.
+[  127.813383] localhost ga36-display[351]: terminate called after throwing an instance of 'std::logic_error'
+[  127.813383] localhost ga36-display[351]:   what():  basic_string: construction from null is not valid
+[  127.974110] localhost systemd[1]: emulationstation.service: Main process exited, code=killed, status=6/ABRT
+[  413.645735] localhost systemd-logind[195]: Power key pressed short.
+[  413.646052] localhost systemd-logind[195]: Powering off...
+[  413.811826] localhost systemd[1]: ga36-display-brightness.service: Deactivated successfully.
+[  413.812568] localhost systemd[1]: Stopped ga36-display-brightness.service - Initialize visible GA36 backlight on first boot.
+[  415.510577] localhost systemd[1]: Reached target poweroff.target - System Power Off.
+[  415.750082] localhost systemd-shutdown[1]: Syncing filesystems and block devices.
