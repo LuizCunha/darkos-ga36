@@ -2,3 +2,4 @@ board/** text eol=lf
 docs/** text eol=lf
 board/ga36/integration/fatresize/ga36.patch whitespace=-blank-at-eol
 *.png binary
+board/ga36/gaming/patches/*.patch whitespace=-blank-at-eol,-space-before-tab

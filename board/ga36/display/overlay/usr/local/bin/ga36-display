@@ -128,7 +128,10 @@ def main():
     panel = wait_panel(args.timeout)
     log('display-selected', **panel)
     if args.action == 'launch':
-        os.execve('/opt/emulationstation/emulationstation', ['emulationstation'],
+        argv = ['emulationstation']
+        if Path('/etc/darkos-ga36/visual-test-enabled').exists():
+            argv.append('--debug')
+        os.execve('/opt/emulationstation/emulationstation', argv,
                   launch_environment(panel, os.environ))
 
 if __name__ == '__main__':

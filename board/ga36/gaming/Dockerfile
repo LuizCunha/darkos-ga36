@@ -31,6 +31,9 @@ RUN make -C /src/pcsx_rearmed -f Makefile.libretro -j4 platform=armv7-neon-hardf
     cp /src/pcsx_rearmed/*_libretro.so /artifacts/cores/
 RUN sed -i 's/SDL_GL_CONTEXT_MAJOR_VERSION, 0/SDL_GL_CONTEXT_MINOR_VERSION, 0/; /SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 1);/a\        SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_ES);' /src/es/es-core/src/renderers/Renderer_GLES10.cpp && \
     cmake --build /src/es-build -j4 && cp /src/es/emulationstation /artifacts/es/
+COPY patches /src/ga36-patches
+RUN cd /src/es && patch -p1 < /src/ga36-patches/0001-check-graphics-context.patch && \
+    cmake --build /src/es-build -j4 && cp /src/es/emulationstation /artifacts/es/
 FROM runtime
 COPY --from=builder /artifacts/es /opt/emulationstation
 COPY --from=builder /artifacts/cores /usr/local/lib/libretro

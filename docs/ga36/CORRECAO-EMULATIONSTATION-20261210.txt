@@ -1,0 +1,28 @@
+Correção do EmulationStation — etapa 1 — 10/12/2026
+
+Base ES: 644e5a834cba571293ecaa8f187a33967f385e7c.
+Reprodução ARM em Docker sem rede/dispositivos, SDL offscreen e Mesa instalado:
+binário anterior aborta (134), com basic_string: construction from null.
+Programa mínimo aponta EGL_BAD_ALLOC em SDL_GL_CreateContext.
+O código não verificava contexto nem glGetString antes de criar std::string.
+Patch verifica criação, ativação e consultas GL; propaga falha de inicialização
+à janela, registra diagnóstico e libera os recursos já criados.
+Binário corrigido sai 1 e registra EGL_BAD_ALLOC no mesmo ambiente. Isso
+corrige o aborto, mas isoladamente não faz o menu funcionar no aparelho.
+
+Permissões: export privado tem /home/player e .emulationstation com dono
+root:root após COPY do overlay de controles. Dockerfile de controles agora
+restaura propriedade recursiva; compositor offline normaliza a árvore extraída
+para UID/GID do player, sem seguir links, e cria cache privado. Nenhum home
+do host, cartão ou backup foi alterado. Validar acesso como player na imagem.
+
+Imagem de teste habilita --debug para registrar inicialização no journal.
+Compositor aceita binário ES apenas com SHA256 esperado explícito.
+Etapa seguinte: testar suporte GLES1 recompilado e preparar panel2 com padrão
+visual anterior ao menu. Não houve boot físico desta correção.
+
+Referência de investigação (não prova isolada do caso atual):
+https://bugs-devel.debian.org/cgi-bin/bugreport.cgi?bug=1073812
+Descreve suporte a contextos GLES1 desabilitado no Mesa Debian e opção
+-Dgles1=enabled. O teste A/B local com Mesa recompilado ainda estava pendente
+nesta etapa; evidências posteriores serão registradas separadamente.

@@ -1,0 +1,123 @@
+--- a/es-core/src/renderers/Renderer.h
++++ b/es-core/src/renderers/Renderer.h
+@@ -85,7 +85,7 @@
+ 	unsigned int convertColor      (const unsigned int _color);
+ 	unsigned int getWindowFlags    ();
+ 	void         setupWindow       ();
+-	void         createContext     ();
++	bool         createContext     ();
+ 	void         destroyContext    ();
+ 	unsigned int createTexture     (const Texture::Type _type, const bool _linear, const bool _repeat, const unsigned int _width, const unsigned int _height, void* _data);
+ 	void         destroyTexture    (const unsigned int _texture);
+--- a/es-core/src/renderers/Renderer.cpp
++++ b/es-core/src/renderers/Renderer.cpp
+@@ -162,7 +162,12 @@
+ 
+ 		LOG(LogInfo) << "Created window successfully.";
+ 
+-		createContext();
++		if (!createContext())
++		{
++			SDL_DestroyWindow(sdlWindow);
++			sdlWindow = nullptr;
++			return false;
++		}
+ 		setIcon();
+ 		setSwapInterval();
+ //#endif
+--- a/es-core/src/renderers/Renderer_GLES10.cpp
++++ b/es-core/src/renderers/Renderer_GLES10.cpp
+@@ -97,10 +97,21 @@
+ //#endif
+ 	} // setupWindow
+ 
+-	void createContext()
++	bool createContext()
+ 	{
+ 		sdlContext = SDL_GL_CreateContext(getSDLWindow());
+-		SDL_GL_MakeCurrent(getSDLWindow(), sdlContext);
++		if (!sdlContext)
++		{
++			LOG(LogError) << "GA36: SDL_GL_CreateContext failed: " << SDL_GetError();
++			return false;
++		}
++		if (SDL_GL_MakeCurrent(getSDLWindow(), sdlContext) != 0)
++		{
++			LOG(LogError) << "GA36: SDL_GL_MakeCurrent failed: " << SDL_GetError();
++			SDL_GL_DeleteContext(sdlContext);
++			sdlContext = nullptr;
++			return false;
++		}
+ 		/*input = go2_input_create();
+ 
+ 		go2_context_attributes_t attr;
+@@ -126,10 +137,22 @@
+ 
+ 		glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+ 
+-		std::string glExts = (const char*)glGetString(GL_EXTENSIONS);
++		const char* extensions = reinterpret_cast<const char*>(glGetString(GL_EXTENSIONS));
++		const char* version = reinterpret_cast<const char*>(glGetString(GL_VERSION));
++		const char* renderer = reinterpret_cast<const char*>(glGetString(GL_RENDERER));
++		if (!extensions || !version || !renderer)
++		{
++			LOG(LogError) << "GA36: glGetString returned null after context creation; GL error=" << glGetError();
++			SDL_GL_DeleteContext(sdlContext);
++			sdlContext = nullptr;
++			return false;
++		}
++		LOG(LogInfo) << "GA36: GL version=" << version << "; renderer=" << renderer;
++		std::string glExts(extensions);
+ 		LOG(LogInfo) << "Checking available OpenGL extensions...";
+ 		LOG(LogInfo) << " ARB_texture_non_power_of_two: " << (glExts.find("ARB_texture_non_power_of_two") != std::string::npos ? "ok" : "MISSING");
+ 
++		return true;
+ 	} // createContext
+ 
+ 	void destroyContext()
+--- a/es-core/src/renderers/Renderer_GL21.cpp
++++ b/es-core/src/renderers/Renderer_GL21.cpp
+@@ -80,17 +80,40 @@
+ 
+ 	} // setupWindow
+ 
+-	void createContext()
++	bool createContext()
+ 	{
+ 		sdlContext = SDL_GL_CreateContext(getSDLWindow());
+-		SDL_GL_MakeCurrent(getSDLWindow(), sdlContext);
++		if (!sdlContext)
++		{
++			LOG(LogError) << "GA36: SDL_GL_CreateContext failed: " << SDL_GetError();
++			return false;
++		}
++		if (SDL_GL_MakeCurrent(getSDLWindow(), sdlContext) != 0)
++		{
++			LOG(LogError) << "GA36: SDL_GL_MakeCurrent failed: " << SDL_GetError();
++			SDL_GL_DeleteContext(sdlContext);
++			sdlContext = nullptr;
++			return false;
++		}
+ 
+ 		glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+ 
+-		std::string glExts = (const char*)glGetString(GL_EXTENSIONS);
++		const char* extensions = reinterpret_cast<const char*>(glGetString(GL_EXTENSIONS));
++		const char* version = reinterpret_cast<const char*>(glGetString(GL_VERSION));
++		const char* renderer = reinterpret_cast<const char*>(glGetString(GL_RENDERER));
++		if (!extensions || !version || !renderer)
++		{
++			LOG(LogError) << "GA36: glGetString returned null after context creation; GL error=" << glGetError();
++			SDL_GL_DeleteContext(sdlContext);
++			sdlContext = nullptr;
++			return false;
++		}
++		LOG(LogInfo) << "GA36: GL version=" << version << "; renderer=" << renderer;
++		std::string glExts(extensions);
+ 		LOG(LogInfo) << "Checking available OpenGL extensions...";
+ 		LOG(LogInfo) << " ARB_texture_non_power_of_two: " << (glExts.find("ARB_texture_non_power_of_two") != std::string::npos ? "ok" : "MISSING");
+ 
++		return true;
+ 	} // createContext
+ 
+ 	void destroyContext()

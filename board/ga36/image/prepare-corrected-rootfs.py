@@ -26,6 +26,8 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     for arg in ['repo','base-rootfs','resizer','work-dir','repo-revision']: parser.add_argument('--'+arg,required=True)
     parser.add_argument('--screen-test-binary',required=True)
+    parser.add_argument('--emulationstation-binary')
+    parser.add_argument('--emulationstation-sha256')
     parser.add_argument('--visual-test',action='store_true')
     args=parser.parse_args()
     repo=Path(args.repo).resolve(strict=True)
@@ -52,6 +54,27 @@ def main():
     install(resizer,'usr/local/sbin/ga36-fatresize',0o755)
     install(screen,'usr/local/sbin/ga36-screen-test',0o755)
     install(repo/'board/ga36/display/ga36-screen-test.c','usr/share/darkos-ga36/sources/ga36-screen-test.c',0o644)
+    if args.emulationstation_binary:
+        es=regular(args.emulationstation_binary)
+        if not args.emulationstation_sha256 or digest(es)!=args.emulationstation_sha256:
+            raise ValueError('EmulationStation does not match validated binary hash')
+        install(es,'opt/emulationstation/emulationstation',0o755)
+    elif args.emulationstation_sha256:
+        raise ValueError('Hash provided without EmulationStation binary')
+    # Later Docker COPY overlays reset parent directory ownership to root.
+    # Normalize only the newly extracted private image, never a live user home.
+    player=next(line.split(':') for line in (root/'etc/passwd').read_text().splitlines() if line.startswith('player:'))
+    uid,gid=int(player[2]),int(player[3])
+    if player[5]!='/home/player' or uid==0 or gid==0: raise ValueError('Unexpected player account')
+    home=root/'home/player'
+    if home.is_symlink() or not home.is_dir(): raise ValueError('Unexpected player home')
+    for parent,dirs,files in os.walk(home,followlinks=False):
+        os.chown(parent,uid,gid,follow_symlinks=False)
+        for name in dirs+files:
+            os.chown(Path(parent)/name,uid,gid,follow_symlinks=False)
+    cache=home/'.cache'
+    if cache.is_symlink(): raise ValueError('Unexpected cache symlink')
+    cache.mkdir(exist_ok=True);os.chown(cache,uid,gid);cache.chmod(0o700)
     src=repo/'board/ga36/integration/fatresize'
     for f in sorted(src.iterdir()):
         if f.is_file(): install(f,'usr/share/darkos-ga36/sources/fatresize/'+f.name,0o644)
@@ -73,7 +96,8 @@ def main():
     provenance={'base_export_sha256':BASE_SHA256,'repo_revision':args.repo_revision,
                 'method':'offline overlay on verified private ARM export; no Docker rebuild',
                 'arm_resizer_sha256':expected,'screen_test_sha256':screen_hash,
-                'visual_test_enabled':args.visual_test,'changed_files':changes}
+                'visual_test_enabled':args.visual_test,'player_home_owner':[uid,gid],
+                'emulationstation_sha256':args.emulationstation_sha256,'changed_files':changes}
     (root/'usr/share/darkos-ga36/bootfix-build.json').write_text(json.dumps(provenance,indent=2)+'\n')
     target=work/'rootfs-armhf.tar'
     subprocess.run(['tar','--numeric-owner','-cf',str(target),'-C',str(root),'.'],check=True)
