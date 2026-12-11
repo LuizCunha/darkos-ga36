@@ -86,6 +86,11 @@ def main():
         if f.is_file() and '__pycache__' not in f.parts and f.suffix != '.pyc':
             relative=f.relative_to(overlay).as_posix()
             install(f,relative,0o755 if relative.startswith('usr/local/') else 0o644)
+    install(repo/'board/ga36/audio/overlay/usr/local/bin/ga36-volume-keys',
+            'usr/local/bin/ga36-volume-keys',0o755)
+    install(repo/'board/ga36/audio/overlay/etc/systemd/system/ga36-volume-keys.service',
+            'etc/systemd/system/ga36-volume-keys.service',0o644)
+    subprocess.run(['systemctl','--root='+str(root),'enable','ga36-volume-keys.service'],check=True)
     mesa_links={}
     if any([args.mesa_root,args.mesa_manifest,args.mesa_manifest_sha256]):
         if not all([args.mesa_root,args.mesa_manifest,args.mesa_manifest_sha256]):

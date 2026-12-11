@@ -1,0 +1,16 @@
+[Unit]
+Description=GA36 physical volume keys
+Wants=ga36-audio.service
+After=ga36-audio.service systemd-udev-trigger.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/ga36-volume-keys
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

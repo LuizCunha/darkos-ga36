@@ -1,0 +1,23 @@
+Teste físico relatado pelo usuário — 11/12/2026
+Imagem panel2: padrão, logs e logo ES visíveis. Após copiar jogos para gba
+e snes, um jogo GBA executou com som. Não inferir teste SNES, todos os botões,
+fones, bateria ou estabilidade prolongada. Volume físico não funcionou.
+
+Causa identificada no projeto: DT publica KEY_VOLUMEUP/DOWN no LRADC,
+ga36-audio up/down existe, mas faltava consumidor de eventos. README de
+áudio registrava explicitamente a ausência deste mapeamento.
+
+Correção: serviço ga36-volume-keys lê apenas dispositivo 1c22800.lradc,
+sem EVIOCGRAB e sem ler gamepad/Power. Pressão muda 5%, repetição limitada
+a cinco passos por segundo; limites e mute continuam em ga36-audio.
+Descarta fila após SYN_DROPPED; não repete comandos ao soltar. Execuções
+ALSA têm timeout e registram resultado. Estado continua sendo salvo pelo
+serviço de áudio no desligamento normal. Sem indicador gráfico novo.
+
+Instalação incluída no Dockerfile de áudio e compositor offline. Nenhuma
+imagem nova gerada nesta etapa; a imagem panel2 já entregue não mudou e
+o cartão não foi acessado nem alterado. Validação física das teclas pendente.
+
+Validação: 5 testes de eventos passaram em Python nativo e ARM32; 7 testes
+de áudio passaram em ARM32. systemd-analyze verificou os serviços sem avisos.
+Evidências e comando de teste em evidence/volume-20261211.

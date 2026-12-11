@@ -13,3 +13,5 @@ for name,value in [('AudioCard','hw:GA36mbAudio'),('AudioDevice','Headphone')]:
     old.set('value',value)
 t.write(p,encoding='utf-8',xml_declaration=True)
 PY
+
+RUN chmod 755 /usr/local/bin/ga36-volume-keys && chmod 644 /etc/systemd/system/ga36-volume-keys.service && systemctl enable ga36-volume-keys.service
