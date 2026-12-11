@@ -1,0 +1,103 @@
+[    8.051068] localhost systemd[1]: Starting ga36-expand-roms.service - Expand GA36 EASYROMS before mounting...
+[   10.842769] localhost ga36-expand-roms[155]: fsck.fat 4.2 (2021-01-31)
+[   10.842769] localhost ga36-expand-roms[155]: /dev/mmcblk0p2: 24 files, 5268/490554 clusters
+[   13.227434] localhost systemd[1]: Starting ga36-audio.service - Restore GA36 audio routes and volume...
+[   13.283168] localhost systemd[1]: Starting ga36-display-brightness.service - Initialize visible GA36 backlight on first boot...
+[   13.380986] localhost systemd[1]: Starting systemd-logind.service - User Login Management...
+[   13.628578] localhost systemd[1]: Started getty@tty2.service - Getty on tty2.
+[   14.896897] localhost ga36-audio[193]: {"volume": 30, "muted": false, "output": "speaker"}
+[   14.994097] localhost systemd[1]: Finished ga36-audio.service - Restore GA36 audio routes and volume.
+[   15.002799] localhost ga36-display[194]: {"changed": true, "event": "brightness", "maximum": 10, "raw": 5, "saved_setting_preserved": false}
+[   15.084047] localhost systemd[1]: Finished ga36-display-brightness.service - Initialize visible GA36 backlight on first boot.
+[   18.944454] localhost systemd-logind[195]: New seat seat0.
+[   18.972631] localhost systemd-logind[195]: Watching system buttons on /dev/input/event1 (axp20x-pek)
+[   18.974781] localhost systemd[1]: Started systemd-logind.service - User Login Management.
+[   18.975612] localhost systemd[1]: ga36-screen-test.service - Controlled GA36 framebuffer pattern (diagnostic image only) skipped, unmet condition check ConditionPathExists=/etc/darkos-ga36/visual-test-enabled
+[   34.554299] localhost ga36-expand-roms[187]: ga36-fatresize 1.1.0-ga36.1 (20261210)
+[   34.554299] localhost ga36-expand-roms[187]: part(start=4456448, end=122138623, length=117682176)
+[   48.969312] localhost ga36-expand-roms[155]: fsck.fat 4.2 (2021-01-31)
+[   48.969312] localhost ga36-expand-roms[155]: /dev/mmcblk0p2: 24 files, 5268/14681308 clusters
+[   49.036320] localhost ga36-expand-roms[155]: EASYROMS expansion verified 3932160 117682176
+[   49.096753] localhost systemd[1]: Finished ga36-expand-roms.service - Expand GA36 EASYROMS before mounting.
+[   49.211650] localhost systemd[1]: Starting ga36-recovery-select.service - Select recovery console when requested or boot prerequisites fail...
+[   49.606821] localhost ga36-display[246]: {"connector": "card1-DSI-1", "device": "/dev/dri/card1", "event": "display-ready", "index": 1, "internal": true, "modes": ["640x480"], "status": "connected", "usable": true}
+[   49.672992] localhost systemd[1]: ga36-recovery-select.service: Deactivated successfully.
+[   49.674493] localhost systemd[1]: Finished ga36-recovery-select.service - Select recovery console when requested or boot prerequisites fail.
+[   49.686131] localhost systemd[1]: Started emulationstation.service - dArkOS-GA36 EmulationStation.
+[   49.961570] localhost (-display)[249]: pam_unix(login:session): session opened for user player(uid=1000) by (uid=0)
+[   50.046624] localhost systemd-logind[195]: New session c1 of user player.
+[   50.399163] localhost systemd-logind[195]: New session c2 of user player.
+[   56.883845] localhost ga36-display[337]: Device "wlan0" does not exist.
+[   67.725164] localhost ga36-display[345]: Device "wlan0" does not exist.
+[   97.763064] localhost ga36-display[356]: Device "wlan0" does not exist.
+[  353.722173] localhost ga36-display[399]: Device "wlan0" does not exist.
+[  363.730810] localhost ga36-display[402]: Device "wlan0" does not exist.
+[  373.743650] localhost ga36-display[405]: Device "wlan0" does not exist.
+-- Boot 9f0f9a0c77a140ec95573a537c698e90 --
+[    8.437774] localhost systemd[1]: Starting ga36-expand-roms.service - Expand GA36 EASYROMS before mounting...
+[    8.631547] localhost systemd[1]: Starting ga36-audio.service - Restore GA36 audio routes and volume...
+[    8.708578] localhost systemd[1]: Starting ga36-display-brightness.service - Initialize visible GA36 backlight on first boot...
+[    8.784192] localhost systemd[1]: Starting systemd-logind.service - User Login Management...
+[    9.380148] localhost systemd-logind[169]: New seat seat0.
+[    9.417329] localhost systemd[1]: Started systemd-logind.service - User Login Management.
+[    9.737068] localhost ga36-display[168]: {"changed": false, "event": "brightness", "maximum": 10, "raw": 1, "saved_setting_preserved": false}
+[    9.857187] localhost systemd[1]: Finished ga36-display-brightness.service - Initialize visible GA36 backlight on first boot.
+[   10.238694] localhost systemd-logind[169]: Watching system buttons on /dev/input/event1 (axp20x-pek)
+[   11.027755] localhost ga36-audio[167]: {"volume": 30, "muted": false, "output": "speaker"}
+[   11.095926] localhost systemd[1]: Finished ga36-audio.service - Restore GA36 audio routes and volume.
+[   12.311283] localhost systemd[1]: ga36-screen-test.service - Controlled GA36 framebuffer pattern (diagnostic image only) skipped, unmet condition check ConditionPathExists=/etc/darkos-ga36/visual-test-enabled
+[   12.351508] localhost systemd[1]: Started getty@tty2.service - Getty on tty2.
+[   18.765220] localhost ga36-expand-roms[164]: fsck.fat 4.2 (2021-01-31)
+[   18.765220] localhost ga36-expand-roms[164]: There are differences between boot sector and its backup.
+[   18.765220] localhost ga36-expand-roms[164]: This is mostly harmless. Differences: (offset:original/backup)
+[   18.765220] localhost ga36-expand-roms[164]:   65:01/00
+[   18.765220] localhost ga36-expand-roms[164]:   Not automatically fixing this.
+[   18.765220] localhost ga36-expand-roms[164]: Dirty bit is set. Fs was not properly unmounted and some data may be corrupt.
+[   18.765220] localhost ga36-expand-roms[164]:  Automatically removing dirty bit.
+[   18.765220] localhost ga36-expand-roms[164]: Free cluster summary wrong (14676026 vs. really 14676024)
+[   18.765220] localhost ga36-expand-roms[164]:   Auto-correcting.
+[   18.765220] localhost ga36-expand-roms[164]: Leaving filesystem unchanged.
+[   18.765220] localhost ga36-expand-roms[164]: /dev/mmcblk0p2: 29 files, 5284/14681308 clusters
+[   18.811846] localhost ga36-expand-roms[164]: Traceback (most recent call last):
+[   18.848514] localhost ga36-expand-roms[164]:   File "/usr/local/sbin/ga36-expand-roms", line 204, in <module>
+[   18.848514] localhost ga36-expand-roms[164]:     main()
+[   18.848514] localhost ga36-expand-roms[164]:     ~~~~^^
+[   18.848514] localhost ga36-expand-roms[164]:   File "/usr/local/sbin/ga36-expand-roms", line 174, in main
+[   18.848514] localhost ga36-expand-roms[164]:     check_fat(games, state)
+[   18.848514] localhost ga36-expand-roms[164]:     ~~~~~~~~~^^^^^^^^^^^^^^
+[   18.848514] localhost ga36-expand-roms[164]:   File "/usr/local/sbin/ga36-expand-roms", line 130, in check_fat
+[   18.848514] localhost ga36-expand-roms[164]:     old, new, clusters = counter_only_error(result, games)
+[   18.848514] localhost ga36-expand-roms[164]:                          ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+[   18.848514] localhost ga36-expand-roms[164]:   File "/usr/local/sbin/ga36-expand-roms", line 47, in counter_only_error
+[   18.848514] localhost ga36-expand-roms[164]:     raise RuntimeError('FAT check failed; not an isolated free-count discrepancy')
+[   18.852966] localhost ga36-expand-roms[164]: RuntimeError: FAT check failed; not an isolated free-count discrepancy
+[   18.931519] localhost systemd[1]: ga36-expand-roms.service: Main process exited, code=exited, status=1/FAILURE
+[   18.932729] localhost systemd[1]: ga36-expand-roms.service: Failed with result 'exit-code'.
+[   18.934718] localhost systemd[1]: Failed to start ga36-expand-roms.service - Expand GA36 EASYROMS before mounting.
+[   18.936088] localhost systemd[1]: Dependency failed for emulationstation.service - dArkOS-GA36 EmulationStation.
+[   18.936244] localhost systemd[1]: emulationstation.service: Job emulationstation.service/start failed with result 'dependency'.
+[   18.936289] localhost systemd[1]: emulationstation.service: Triggering OnFailure= dependencies.
+[   18.940667] localhost systemd[1]: ga36-expand-roms.service: Consumed 4.343s CPU time, 240.4M memory peak.
+[   18.953793] localhost systemd[1]: ga36-screen-test.service - Controlled GA36 framebuffer pattern (diagnostic image only) skipped, unmet condition check ConditionPathExists=/etc/darkos-ga36/visual-test-enabled
+[   18.963671] localhost systemd[1]: Starting ga36-recovery-console.service - Show local GA36 recovery console...
+[   18.974488] localhost systemd[1]: Starting ga36-recovery-select.service - Select recovery console when requested or boot prerequisites fail...
+[   19.162470] localhost systemd[1]: ga36-recovery-console.service: multiple trigger source candidates for exit status propagation (emulationstation.service, emulationstation.service), skipping.
+[   19.262666] localhost systemd[1]: ga36-recovery-console.service: Deactivated successfully.
+[   19.266183] localhost systemd[1]: Finished ga36-recovery-console.service - Show local GA36 recovery console.
+[   19.423500] localhost ga36-display[233]: {"event": "recovery-console", "reason": "EASYROMS not mounted"}
+[   19.433808] localhost systemd[1]: ga36-recovery-select.service: Deactivated successfully.
+[   19.435278] localhost systemd[1]: Finished ga36-recovery-select.service - Select recovery console when requested or boot prerequisites fail.
+[   28.035043] localhost systemd-logind[169]: Power key pressed short.
+[   28.035104] localhost systemd-logind[169]: Powering off...
+[   28.060431] localhost systemd-logind[169]: System is powering down.
+[   28.146358] localhost systemd[1]: ga36-display-brightness.service: Deactivated successfully.
+[   28.146914] localhost systemd[1]: Stopped ga36-display-brightness.service - Initialize visible GA36 backlight on first boot.
+[   28.149684] localhost systemd[1]: Stopping getty@tty2.service - Getty on tty2...
+[   28.181014] localhost systemd[1]: Stopping systemd-logind.service - User Login Management...
+[   28.343871] localhost systemd[1]: systemd-logind.service: Deactivated successfully.
+[   28.345560] localhost systemd[1]: Stopped systemd-logind.service - User Login Management.
+[   28.412130] localhost systemd[1]: getty@tty2.service: Deactivated successfully.
+[   28.413586] localhost systemd[1]: Stopped getty@tty2.service - Getty on tty2.
+[   28.945979] localhost systemd[1]: Stopping ga36-audio.service - Restore GA36 audio routes and volume...
+[   29.380540] localhost systemd[1]: ga36-audio.service: Deactivated successfully.
+[   29.382137] localhost systemd[1]: Stopped ga36-audio.service - Restore GA36 audio routes and volume.

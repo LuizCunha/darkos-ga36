@@ -1,0 +1,65 @@
+2026-04-13 16:38:56	INFO	GA36 locale: MENU PRINCIPAL
+2026-04-13 16:38:56	INFO	EmulationStation - v2.13.0.0 CHMOD, built Dec 11 2026 - 11:53:15
+2026-04-13 16:38:56	INFO	Parsing XML file "/opt/emulationstation/resources/mamenames.xml"...
+2026-04-13 16:38:56	INFO	Parsing XML file "/opt/emulationstation/resources/mamebioses.xml"...
+2026-04-13 16:38:56	INFO	Parsing XML file "/opt/emulationstation/resources/mamedevices.xml"...
+2026-04-13 16:38:56	INFO	Window::init
+2026-04-13 16:38:56	INFO	Creating window...
+2026-04-13 16:38:56	INFO	Created window successfully.
+2026-04-13 16:38:57	INFO	GA36: GL version=OpenGL ES-CM 1.1 Mesa 25.0.7; renderer=Mali400
+2026-04-13 16:38:57	INFO	Checking available OpenGL extensions...
+2026-04-13 16:38:57	INFO	 ARB_texture_non_power_of_two: MISSING
+2026-04-13 16:38:57	INFO	Added unconfigured joystick GA36-MB Gamepad (GUID: 1900c621474133362d4d422047616d00, instance ID: 0, device index: 0).
+2026-04-13 16:38:58	INFO	Loading system config file /etc/emulationstation/es_systems.cfg...
+2026-04-13 16:38:58	INFO	SystemData::loadConfig() - Thread Loading Collection Systems!
+2026-04-13 16:38:58	WARNING	System "psx" has no games! Ignoring it.
+2026-04-13 16:38:58	WARNING	System "nes" has no games! Ignoring it.
+2026-04-13 16:38:58	WARNING	System "mastersystem" has no games! Ignoring it.
+2026-04-13 16:38:58	WARNING	System "gamegear" has no games! Ignoring it.
+2026-04-13 16:38:58	WARNING	System "gbc" has no games! Ignoring it.
+2026-04-13 16:38:58	INFO	CollectionSystemManager::addEnabledCollectionsToDisplayedSystems() - Collection threaded loading
+2026-04-13 16:38:58	INFO	CollectionSystemManager::addEnabledCollectionsToDisplayedSystems() - Collection threaded loading
+2026-04-13 16:38:58	WARNING	ImageIO::loadImageSize	Unknown file type
+2026-04-13 16:38:58	WARNING	ImageIO::loadImageSize	Unknown file type
+2026-04-13 16:38:59	INFO	SDL AUDIO Initialized
+2026-04-13 16:38:59	INFO	DisplayPanelControl::DisplayPanelControl() - Initialized, command '/usr/bin/brightnessctl' exist: false
+2026-04-13 16:38:59	INFO	DisplayPanelControl::DisplayPanelControl() - Initialized, command '/usr/local/bin/panel_drm_tool' exist: false
+2026-04-13 16:39:02	INFO	Configuring device 0 (GA36-MB Gamepad).
+2026-04-13 16:39:05	INFO	  Mapping [Button 13] -> Up
+2026-04-13 16:39:06	INFO	  Mapping [Button 14] -> Down
+2026-04-13 16:39:07	INFO	  Mapping [Button 15] -> Left
+2026-04-13 16:39:08	INFO	  Mapping [Button 16] -> Right
+2026-04-13 16:39:09	INFO	  Mapping [Button 9] -> Start
+2026-04-13 16:39:10	INFO	  Mapping [Button 8] -> Select
+2026-04-13 16:39:13	INFO	  Mapping [Button 1] -> A
+2026-04-13 16:39:14	INFO	  Mapping [Button 0] -> B
+2026-04-13 16:39:15	INFO	  Mapping [Button 2] -> X
+2026-04-13 16:39:15	INFO	  Mapping [Button 3] -> Y
+2026-04-13 16:39:17	INFO	  Mapping [Button 4] -> LeftShoulder
+2026-04-13 16:39:18	INFO	  Mapping [Button 5] -> RightShoulder
+2026-04-13 16:39:19	INFO	  Mapping [Button 6] -> LeftTrigger
+2026-04-13 16:39:20	INFO	  Mapping [Button 7] -> RightTrigger
+2026-04-13 16:39:24	INFO	  Mapping [Button 11] -> LeftThumb
+2026-04-13 16:39:26	INFO	  Mapping [Button 12] -> RightThumb
+2026-04-13 16:39:27	INFO	  Mapping [Axis 1-] -> LeftAnalogUp
+2026-04-13 16:39:29	INFO	  Mapping [Axis 1+] -> LeftAnalogDown
+2026-04-13 16:39:31	INFO	  Mapping [Axis 0-] -> LeftAnalogLeft
+2026-04-13 16:39:32	INFO	  Mapping [Axis 0+] -> LeftAnalogRight
+2026-04-13 16:39:33	INFO	  Mapping [Axis 3-] -> RightAnalogUp
+2026-04-13 16:39:34	INFO	  Mapping [Axis 3+] -> RightAnalogDown
+2026-04-13 16:39:35	INFO	  Mapping [Axis 2-] -> RightAnalogLeft
+2026-04-13 16:39:37	INFO	  Mapping [Axis 2+] -> RightAnalogRight
+2026-04-13 16:39:40	INFO	  Mapping [Button 10] -> HotKeyEnable
+2026-04-13 16:39:46	INFO	 req sound [basic.launch]
+2026-04-13 16:39:46	INFO	   (missing)
+2026-04-13 16:39:46	INFO	Attempting to launch game...
+2026-04-13 16:39:47	INFO		/usr/local/bin/ga36-run-core snes9x2005 /roms/snes/Super\ Mario\ All-Stars\ +\ Super\ Mario\ World\ \(USA\).sfc
+2026-04-13 16:43:51	INFO	Window::init
+2026-04-13 16:43:51	INFO	Creating window...
+2026-04-13 16:43:51	INFO	Created window successfully.
+2026-04-13 16:43:51	INFO	GA36: GL version=OpenGL ES-CM 1.1 Mesa 25.0.7; renderer=Mali400
+2026-04-13 16:43:51	INFO	Checking available OpenGL extensions...
+2026-04-13 16:43:51	INFO	 ARB_texture_non_power_of_two: MISSING
+2026-04-13 16:43:51	INFO	Added unconfigured joystick GA36-MB Gamepad (GUID: 1900c621474133362d4d422047616d00, instance ID: 1, device index: 0).
+2026-04-13 16:43:52	INFO	SDL AUDIO Initialized
+2026-04-13 16:43:52	INFO	Added unconfigured joystick GA36-MB Gamepad (GUID: 1900c621474133362d4d422047616d00, instance ID: 1, device index: 0).

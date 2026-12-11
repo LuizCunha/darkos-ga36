@@ -1,0 +1,77 @@
+Diagnóstico após teste de jogos — 11/12/2026
+
+Escopo e preservação
+Cartão identificado por D: EASYROMS, disco USB 1 de 62534975488 bytes,
+sem flags de disco de sistema/boot. Windows informou HealthStatus Warning.
+Não foi executado reparo, formatação, montagem Linux do dispositivo ou escrita
+pelo leitor no cartão. PhysicalDrive1 foi aberto com FileAccess.Read.
+Foi copiada somente a partição Linux (offset 134217728, 2147483648 bytes),
+com validação de identidade/layout e criação exclusiva do arquivo de destino.
+SHA256 da cópia: 1b855623561130cc7b1607c2a4ddedf164bddaa539ac4838dfed278ce6621f22.
+Ver hash exato em evidence/gameplay-diagnosis-20261211/read-status.json.
+Análise via debugfs sem -w e journalctl sobre arquivos locais extraídos.
+Não se afirma imutabilidade por hash de todo o cartão: o Windows o mantém
+montado; não foi usado bloqueador físico de escrita. Nenhum comando desta
+investigação solicitou alteração do cartão.
+
+1. Controles após sair do jogo — defeito identificado
+O log confirma Super Mario All-Stars + Super Mario World (USA), núcleo
+snes9x2005. Ao voltar, janela e renderer Mali400 foram recriados, porém o
+controle foi registrado novamente como 'unconfigured joystick'.
+InputManager::getConfigPath() no fork retorna /etc/emulationstation/es_input.cfg.
+O arquivo está ausente e seu diretório pertence a root, modo 0755.
+O mapeamento correto existe em /home/player/.emulationstation/es_input.cfg,
+UID/GID 1000, modo 0644, mesmo GUID físico registrado nos logs.
+O menu roda como player. writeDeviceConfig ignora retorno de save_file:
+a configuração interativa fica em memória, falha ao persistir em /etc e
+se perde na reinicialização da entrada ao voltar do jogo.
+Correção indicada: usar o arquivo gravável do usuário e verificar falha de
+salvamento; testar configuração, saída/retorno repetido e reinício do menu.
+Há também dois eventos de adição do mesmo instance ID após retorno; revisar
+idempotência, sem tratar isso como causa principal já comprovada.
+
+2. Reset/login e aviso de reparo — cadeia confirmada pelos logs
+Existem dois boots. O segundo recuperou journal ext4 e encontrou FAT dirty,
+diferença no byte 65 do boot/backup e contador FSInfo com diferença de 2 clusters.
+check_fat recusou o conjunto por não ser apenas divergência isolada do contador.
+ga36-expand-roms falhou; roms.mount e ES falharam por dependência;
+OnFailure abriu tty2 e recovery-select registrou EASYROMS not mounted.
+Compatível com o Reset relatado, mas os logs não identificam diretamente o botão.
+As frases de fsck 'Automatically removing' não indicam reparo realizado:
+o mesmo resultado diz 'Leaving filesystem unchanged' (checagem somente leitura).
+Não executar reparo genérico automaticamente. Próxima etapa: reproduzir essas
+condições em arquivo virtual, definir recuperação restrita com preservação
+prévia dos dados e manter bloqueio para corrupção estrutural.
+
+3. Demora do boot — medida parcial
+Primeiro boot: expansão começou 8,051 s e terminou 49,097 s (~41 s).
+Serviço ES iniciou 49,686 s; seleção de display 54,095 s; log registra menu
+carregado poucos segundos depois. Não houve teste de cores de 90 segundos.
+Segundo boot: checagem começou 8,438 s e falhou 18,932 s (~10,5 s);
+nenhum ES foi iniciado. Não há boot posterior limpo para medir tempo normal.
+O expansor verifica FAT mesmo quando já expandida. Separar a rotina de
+expansão inicial da estratégia de verificação, sem omitir detecção de erros.
+Datas do aparelho estão em abril; usar tempos monotônicos e IDs dos boots.
+
+4. Lentidão/áudio — ainda não determinada
+Usuário relata GBA e SNES; esta coleta registra apenas a sessão SNES.
+ES usa OpenGL ES-CM 1.1 Mesa 25.0.7, renderer Mali400 antes/depois do jogo.
+Isso comprova GPU no menu, não o renderer nem desempenho do RetroArch.
+Kernel tem CPU_FREQ, CPUFREQ_DT, schedutil padrão e performance disponível;
+não há medição da frequência real sob carga ou de temperatura neste registro.
+RetroArch não forneceu FPS/frame-time, renderer ou underruns detalhados.
+Aviso /dev/snd/seq ausente não prova causa da lentidão no áudio PCM.
+Próximo teste deve coletar RetroArch verbose, renderer/modo e refresh real,
+frequências CPU/GPU, temperatura e tempo de quadros. Sem overclock/frameskip
+ou troca de núcleo arbitrários. Volume físico registrou eventos up com sucesso.
+
+Comandos executados
+Get-Volume, Get-ChildItem e Get-Content D:\diagnosticos\ultimo-boot.txt;
+Get-Partition -DriveLetter D | Get-Disk; cópia do diagnóstico para outputs;
+leitor PowerShell (tentativa normal negada, depois Start-Process -Verb RunAs);
+WSL bash extract-gameplay.sh, inspect-gameplay.sh, finalize-gameplay-evidence.sh;
+debugfs rdump/stat/cat sem -w; qemu-arm-static journalctl sobre journal copiado;
+leitura do código InputManager, expansor e kernel_config.txt locais.
+Scripts e evidências selecionadas estão na pasta anexa. Imagem Linux e journal
+completo permanecem somente em outputs/gameplay-boot-evidence-20261211.
+Nenhuma nova imagem gerada e nenhuma falha marcada como corrigida nesta etapa.

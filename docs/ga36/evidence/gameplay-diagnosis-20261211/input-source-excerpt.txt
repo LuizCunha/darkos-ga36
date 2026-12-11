@@ -1,0 +1,47 @@
+bool InputManager::loadInputConfig(InputConfig* config)
+{
+	std::string path = getConfigPath();
+	if(!Utils::FileSystem::exists(path))
+		return false;
+
+	pugi::xml_document doc;
+	pugi::xml_parse_result res = doc.load_file(path.c_str());
+
+	if(!res)
+	{
+		LOG(LogError) << "Error parsing input config: " << res.description();
+		return false;
+	}
+
+	pugi::xml_node root = doc.child("inputList");
+	if(!root)
+		return false;
+
+	pugi::xml_node configNode = root.find_child_by_attribute("inputConfig", "deviceGUID", config->getDeviceGUIDString().c_str());
+	if(!configNode)
+		configNode = root.find_child_by_attribute("inputConfig", "deviceName", config->getDeviceName().c_str());
+	if(!configNode)
+		return false;
+
+	config->loadFromXML(configNode);
+	return true;
+	pugi::xml_node root = doc.child("inputList");
+	if(!root)
+		root = doc.append_child("inputList");
+
+	config->writeToXML(root);
+	doc.save_file(path.c_str());
+
+	Scripting::fireEvent("config-changed");
+	Scripting::fireEvent("controls-changed");
+
+	// execute any onFinish commands and re-load the config for changes
+	doOnFinish();
+	loadInputConfig(config);
+std::string InputManager::getConfigPath()
+{
+	std::string path; // = Utils::FileSystem::getHomePath();
+	//path += "/.emulationstation/es_input.cfg";
+	path += "/etc/emulationstation/es_input.cfg";
+	return path;
+}
