@@ -1,0 +1,33 @@
+{
+  "status": "experimental-not-device-tested",
+  "removed_container_markers": [
+    ".dockerenv"
+  ],
+  "kernel_release": "7.2.9-dirty",
+  "rootfs_input_sha256": "f858d3566eeb59d7a0080eaa0062d53192ef67e6ac55149efe665c8e936613d9",
+  "kernel_modules_sha256": "5bc772f0248029d7e8253656c00463a5d22318ab453be8158a174a547ad4b88f",
+  "stock_prefix_sha256": "a3a5f56009ec6d6bad9c87b1fcabcd06a274886fe20a3e0483adeb6bf6bfb808",
+  "rootfs_partition_sha256": "4f8a11cae91039253db478dbb6abc7ec09eaa2e4b1712b42dfb33010c117864d",
+  "games_partition_sha256": "e388d5772d218eadc0b609a29bd64fb053d5a80d00428b773a19392a8ea4aa81",
+  "root_start": 134217728,
+  "games_start": 2281701376,
+  "image_size": 4294967296,
+  "variants": [
+    {
+      "panel": 1,
+      "file": "darkos-ga36-a33-panel1-EXPERIMENTAL.img",
+      "image_sha256": "19f434d95788d76e8f1bcb53443e3209318c009d5d3d9b03bf32401dc930eef6",
+      "compressed_file": "darkos-ga36-a33-panel1-EXPERIMENTAL.img.gz",
+      "compressed_sha256": "a8042dbb86c017207675bc8c7464abe7fa11da6fab5c187c118d598818039b7f",
+      "kernel_sha256": "cae6d1ab88053cffd8c9ce0e3ccfe3555d6ee7ce241a6c8da426a0e78ba2e8a0"
+    },
+    {
+      "panel": 2,
+      "file": "darkos-ga36-a33-panel2-EXPERIMENTAL.img",
+      "image_sha256": "e3ee24f6d9ae3dd6402d50bd1990daf35d5f9b245f60ab6e197ec31c4d22c8d5",
+      "compressed_file": "darkos-ga36-a33-panel2-EXPERIMENTAL.img.gz",
+      "compressed_sha256": "3ff6fb466a3aaf9680fc2d2a5203a68c413a8287bfe37c2d64818402248692e8",
+      "kernel_sha256": "1ebe35a9ce7500621b65a3354f95ca1c2a6084bc5739b07c2464d48d6aeb9cb9"
+    }
+  ]
+}

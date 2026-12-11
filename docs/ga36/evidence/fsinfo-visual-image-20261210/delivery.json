@@ -1,0 +1,10 @@
+{
+  "file": "darkos-ga36-panel1-teste-visual-20261210.img",
+  "windows_path": "C:/Users/Luiz Henrique/Desktop/projeto_firmware/ga36-lab/images/fsinfo-visual-20261210/darkos-ga36-panel1-teste-visual-20261210.img",
+  "size_bytes": 4294967296,
+  "sha256": "19f434d95788d76e8f1bcb53443e3209318c009d5d3d9b03bf32401dc930eef6",
+  "profile": "panel1",
+  "status": "validated-local-file-ready-for-rufus",
+  "physical_card_written": false,
+  "hardware_boot_test": "pending"
+}

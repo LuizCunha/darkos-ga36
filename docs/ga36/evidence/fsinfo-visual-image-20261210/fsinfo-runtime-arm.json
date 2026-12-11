@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "directory": "/home/lcunha/ga36-build/fsinfo-visual-image-20261210/fsinfo-tests-eg4btzd6",
+  "fsck_command": [
+    "qemu-arm-static",
+    "-L",
+    "/home/lcunha/ga36-build/fsinfo-visual-image-20261210/image-debian-mbetsgtz/root",
+    "/home/lcunha/ga36-build/fsinfo-visual-image-20261210/image-debian-mbetsgtz/root/usr/sbin/fsck.vfat"
+  ],
+  "checks": [
+    "clean volume unchanged",
+    "count 1: only count fields changed, save preserved, retry no-op",
+    "count -1: only count fields changed, save preserved, retry no-op",
+    "orphan: refused without writing",
+    "dirty: refused without writing",
+    "bad-signature: refused without writing",
+    "bad-backup: refused without writing"
+  ],
+  "save_sha256": "fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83",
+  "physical_devices_used": false
+}

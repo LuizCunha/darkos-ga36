@@ -1,0 +1,35 @@
+Imagem de diagnóstico FAT32 + teste visual — 10/12/2026
+
+Arquivo pronto para Rufus, sem gravação no cartão:
+C:/Users/Luiz Henrique/Desktop/projeto_firmware/ga36-lab/images/fsinfo-visual-20261210/darkos-ga36-panel1-teste-visual-20261210.img
+Tamanho: 4294967296 bytes (4 GiB).
+SHA256: 19f434d95788d76e8f1bcb53443e3209318c009d5d3d9b03bf32401dc930eef6
+Perfil: panel1, mantido igual ao teste físico anterior.
+
+Incorpora a normalização estrita do contador FSInfo, preservando bloqueio de
+corrupção real, e o teste gráfico direto de fb0 sem depender de EASYROMS/menu.
+A marca de diagnóstico está presente no ext4. Em cada boot, o teste usa VT8
+durante 90 segundos e depois devolve controle à interface ou recuperação.
+Logind continua disponível para o desligamento por toque curto em Power.
+
+Padrão esperado: borda branca, barras vermelho/verde/azul acima, quadriculado
+preto/branco abaixo. Observar desde a ligação. Não alterar o perfil do painel
+neste teste. Se não aparecer, recolher logs: visual-test-start confirma que
+o programa desenhou, mas não comprova saída física de pixels.
+
+Validações: arquivos corrigidos conferidos dentro do ext4, marcador visual
+presente, unidade habilitada, grafo systemd ARM sem erros, padrão em memória
+idêntico ao esperado, hashes integrais de partições/boot/gzip. A normalização
+FSInfo e suas recusas também foram repetidas usando Python 3.13 ARM e fsck ARM
+do rootfs final. Teste anterior de 64 GB com contador divergente passou.
+Cópia Windows relida e SHA256 conferido antes de remover sufixo .partial.
+
+Construída por aplicação offline de artefatos validados ao export ARM privado;
+origens e SHA256 em build-provenance.json. Código-base da geração: 62a4944.
+Comandos completos e resultados em evidence/fsinfo-visual-image-20261210.
+Nenhum disco/cartão físico foi aberto ou alterado durante esta etapa.
+Credenciais de recuperação preservadas; a imagem permanece local/privada.
+
+O programa de teste não foi executado contra framebuffer real neste computador.
+O boot, a restauração do terminal e a imagem visível no console ainda dependem
+do teste com esta geração. Não houve correção de temporização/DTB do painel.
