@@ -1,0 +1,55 @@
+Imagem panel2 com correções do menu — 11/12/2026
+
+Arquivo Windows:
+C:/Users/Luiz Henrique/Desktop/projeto_firmware/ga36-lab/images/panel2-es-20261211/darkos-ga36-panel2-menu-corrigido-20261211.img
+Tamanho: 4294967296 bytes (4 GiB).
+SHA256: 38b4abf9cb8e9722ab6c539810f6d6741dcb5a09903056335c5562608b4358b3
+Revisão dos fontes da imagem: 5087558 (após correção inicial 79c8f06).
+
+O cartão físico não foi acessado nem modificado nesta etapa. Backup original
+preservado. Apenas arquivos regulares, contêineres locais sem dispositivos e
+discos virtuais preexistentes foram usados. Credenciais privadas preservadas;
+imagem e exportações não estão no Git nem foram publicadas.
+
+Correções incluídas:
+- UID/GID do player na pasta pessoal, cache e configurações do menu.
+- EmulationStation verifica falhas de criação/ativação do contexto e retornos
+  nulos de GL; evita std::logic_error e registra causa gráfica subjacente.
+- Mesa 25.0.7 recompilado com GLES1 habilitado, drivers Lima e softpipe,
+  instalado separadamente em /opt/ga36-mesa e selecionado pelo serviço do menu.
+- Perfil de tela panel2 e padrão fb0 por 90 s antes do menu.
+- Correções anteriores de FAT32, brilho e seleção DSI preservadas.
+
+Validação concluída:
+- Mesmo cenário ARM: binário anterior abortava 134; novo sai 1 e informa
+  EGL_BAD_ALLOC quando usa Mesa original. Três falhas injetadas saem 1.
+- Com novo Mesa, contexto OpenGL ES-CM 1.1/softpipe inicia com erro GL zero.
+- Rootfs composto executa menu como player por 25 s com ROMs vazias e 25 s
+  com fixture de listagem; encerramento normal solicitado pelo teste.
+  Fixture não incluída na imagem. Nenhum jogo comercial usado ou executado.
+- Escrita em home/cache/configuração validada como player; UID/GID também
+  verificados diretamente no ext4 final. 31 arquivos alterados e links Mesa
+  comparados no ext4 contra os hashes e destinos esperados.
+- Unidades systemd verificadas com ferramentas ARM; teste visual em memória
+  passou; resizer é o mesmo já validado em expansão virtual e física.
+- Ambas as variantes têm o mesmo rootfs e FAT; apenas kernel/DTB por perfil
+  diferem. Limites de partição, região de boot preservada, hashes integrais,
+  gzip e cópia Windows panel2 foram conferidos.
+
+Limites: o teste em software não valida painel, aceleração Lima, áudio,
+controles ou jogos no console. O menu iniciar em software não prova que a
+tela preta esteja resolvida. Panel2 ainda precisa de teste físico.
+
+Próximo teste pelo usuário:
+1. Gravar este arquivo .img com Rufus no cartão correto; isso substitui seu
+   conteúdo. Nenhuma gravação foi feita pelo agente.
+2. Ejetar com segurança, inserir no console desligado e ligar.
+3. Observar desde o início: borda branca, vermelho/verde/azul e quadriculado
+   por 90 s, depois menu. Aguardar até cinco minutos e relatar o que apareceu.
+4. Se continuar preto, tentar Power curto, aguardar desligar e retornar o
+   cartão ao PC para leitura de logs. Não formatar partição Linux no Windows.
+
+Comandos e evidências: evidence/panel2-image-20261211. O build Mesa inicial
+precisou instalar dpkg-dev no contêiner e retomar; os dois scripts reais estão
+preservados. Docker voltou a responder nesta sessão; nenhuma configuração
+de integração WSL foi alterada para esta etapa.

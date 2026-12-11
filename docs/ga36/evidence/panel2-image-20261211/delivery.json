@@ -1,0 +1,10 @@
+{
+  "file": "darkos-ga36-panel2-menu-corrigido-20261211.img",
+  "windows_path": "C:/Users/Luiz Henrique/Desktop/projeto_firmware/ga36-lab/images/panel2-es-20261211/darkos-ga36-panel2-menu-corrigido-20261211.img",
+  "size_bytes": 4294967296,
+  "sha256": "38b4abf9cb8e9722ab6c539810f6d6741dcb5a09903056335c5562608b4358b3",
+  "profile": "panel2",
+  "status": "validated-local-file-ready-for-rufus",
+  "physical_card_written": false,
+  "hardware_boot_test": "pending"
+}

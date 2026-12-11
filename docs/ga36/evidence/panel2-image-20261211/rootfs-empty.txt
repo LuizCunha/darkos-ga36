@@ -1,0 +1,31 @@
+2026-12-11 06:36:56	INFO	EmulationStation - v2.13.0.0 CHMOD, built Dec 10 2026 - 23:02:50
+2026-12-11 06:36:56	INFO	Parsing XML file "/opt/emulationstation/resources/mamenames.xml"...
+2026-12-11 06:36:56	INFO	Parsing XML file "/opt/emulationstation/resources/mamebioses.xml"...
+2026-12-11 06:36:56	INFO	Parsing XML file "/opt/emulationstation/resources/mamedevices.xml"...
+2026-12-11 06:36:56	INFO	Window::init
+2026-12-11 06:36:56	INFO	Creating window...
+2026-12-11 06:36:56	INFO	Created window successfully.
+2026-12-11 06:36:56	INFO	GA36: GL version=OpenGL ES-CM 1.1 Mesa 25.0.7; renderer=softpipe
+2026-12-11 06:36:56	INFO	Checking available OpenGL extensions...
+2026-12-11 06:36:56	INFO	 ARB_texture_non_power_of_two: MISSING
+Device "wlan0" does not exist.
+2026-12-11 06:36:57	INFO	Loading system config file /etc/emulationstation/es_systems.cfg...
+2026-12-11 06:36:57	INFO	SystemData::loadConfig() - Thread Loading Collection Systems!
+2026-12-11 06:36:57	WARNING	System "megadrive" has no games! Ignoring it.
+2026-12-11 06:36:57	WARNING	System "gba" has no games! Ignoring it.
+2026-12-11 06:36:57	WARNING	System "gb" has no games! Ignoring it.
+2026-12-11 06:36:57	WARNING	System "psx" has no games! Ignoring it.
+2026-12-11 06:36:57	WARNING	System "nes" has no games! Ignoring it.
+2026-12-11 06:36:57	WARNING	System "snes" has no games! Ignoring it.
+2026-12-11 06:36:57	INFO	CollectionSystemManager::addEnabledCollectionsToDisplayedSystems() - Collection threaded loading
+2026-12-11 06:36:57	INFO	CollectionSystemManager::addEnabledCollectionsToDisplayedSystems() - Collection threaded loading
+2026-12-11 06:36:57	ERROR	No systems found! Does at least one system have a game present? (check that extensions match!)
+(Also, make sure you've updated your es_systems.cfg for XML!)
+2026-12-11 06:36:57	INFO	SDL AUDIO Initialized
+2026-12-11 06:36:58	DEBUG	VolumeControl::init() - Opened ALSA mixer
+ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for GA36mbAudio
+2026-12-11 06:36:58	ERROR	VolumeControl::init() - Failed to attach to default card!
+2026-12-11 06:36:58	INFO	DisplayPanelControl::DisplayPanelControl() - Initialized, command '/usr/bin/brightnessctl' exist: false
+2026-12-11 06:36:58	INFO	DisplayPanelControl::DisplayPanelControl() - Initialized, command '/usr/local/bin/panel_drm_tool' exist: false
+2026-12-11 06:37:22	INFO	EmulationStation cleanly shutting down.
+2026-12-11 06:37:22	INFO	DisplayPanelControl::DisplayPanelControl() - Deinitialized

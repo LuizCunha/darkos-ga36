@@ -1,0 +1,1 @@
+PASS: player can write home, cache and menu configuration
