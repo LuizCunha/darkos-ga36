@@ -1,0 +1,9 @@
+Upstream: https://github.com/ya-mouse/fatresize
+Commit: 75cbc388dc7fc6add789812a3f7ddaead2d44379
+License: GPL-3.0-or-later (COPYING included)
+Vendored fatresize.c is unmodified; ga36.patch is applied when building.
+GA36 variant: FAT32 partition 2 only, growth only, no MBR commits.
+Explicit whole-disk path; no partition-name inference. Exact sector arithmetic.
+The caller validates GA36 layout, unmounted state and fsck before invocation.
+Build: sh build.sh /absolute/path/to/ga36-fatresize
+Requires compiler, pkg-config, patch, libparted-dev; large file offsets enabled.

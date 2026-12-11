@@ -22,6 +22,24 @@ def plan(mbr, disk_bytes):
         raise ValueError('Disk too small or partition would shrink')
     return old, new
 
+def grow_partition(disk, expected_mbr, disk_bytes):
+    """Change only partition 2's sector count; preserve boot code/signature."""
+    old, new = plan(expected_mbr, disk_bytes)
+    if old == new:
+        return
+    grown = bytearray(expected_mbr)
+    struct.pack_into('<I', grown, 474, new)
+    with disk.open('r+b', buffering=0) as f:
+        if f.read(512) != expected_mbr:
+            raise RuntimeError('MBR changed while preparing growth')
+        f.seek(0)
+        if f.write(grown) != 512:
+            raise IOError('Incomplete MBR write')
+        os.fsync(f.fileno())
+        f.seek(0)
+        if f.read(512) != grown:
+            raise IOError('MBR verification failed')
+
 def main():
     if os.geteuid() != 0:
         raise RuntimeError('Root required')
@@ -48,7 +66,8 @@ def main():
         raise RuntimeError('Games partition already mounted')
     with disk.open('rb') as f:
         mbr = f.read(512)
-    old, new = plan(mbr, int(run('blockdev', '--getsize64', str(disk))))
+    disk_bytes = int(run('blockdev', '--getsize64', str(disk)))
+    old, new = plan(mbr, disk_bytes)
     state = pathlib.Path('/var/lib/darkos-ga36')
     state.mkdir(parents=True, exist_ok=True)
     backup = state/'mbr-before-expand.bin'
@@ -57,8 +76,7 @@ def main():
             f.write(mbr); f.flush(); os.fsync(f.fileno())
     # Refuse a damaged filesystem; never run automatic repair here.
     subprocess.run(['fsck.vfat', '-n', str(games)], check=True)
-    if new > old:
-        subprocess.run(['parted', '-s', str(disk), 'unit', 's', 'resizepart', '2', str(4456448+new-1)+'s'], check=True)
+    grow_partition(disk, mbr, disk_bytes)
     # Retry kernel update and filesystem growth even after an interrupted run.
     subprocess.run(['partx', '-u', '--nr', '2', str(disk)], check=True)
     actual = int(run('blockdev', '--getsize64', str(games)))
@@ -70,12 +88,10 @@ def main():
     total = struct.unpack_from('<I', boot, 32)[0]
     if bps != 512 or total * bps > actual:
         raise RuntimeError('Unexpected FAT geometry')
-    # libparted rejects the exact partition boundary on this FAT geometry.
-    # Reserve 1 MiB for rounding, then restore the full partition boundary.
+    # Keep a 1 MiB margin. The GA36 resizer uses exact sectors, grows only
+    # the FAT inside partition 2 and never commits a partition-table change.
     if actual - total*bps >= 2*1024*1024:
-        subprocess.run(['fatresize', '-n', '2', '-s', str(actual-1024*1024), str(disk)], check=True)
-        subprocess.run(['parted', '-s', str(disk), 'unit', 's', 'resizepart', '2', str(4456448+new-1)+'s'], check=True)
-        subprocess.run(['partx', '-u', '--nr', '2', str(disk)], check=True)
+        subprocess.run(['ga36-fatresize', '-n', '2', '-s', str(actual-1024*1024), str(disk)], check=True)
         # libparted may clear the boot-sector copy of the existing label.
         subprocess.run(['fatlabel', str(games), 'EASYROMS'], check=True)
     with games.open('rb') as f:

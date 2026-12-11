@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "rejections": [
+    {
+      "case": "wrong-partition",
+      "returncode": 1,
+      "output": "GA36 requires explicit partition 2\nga36-fatresize 1.1.0-ga36.1 (20261210)",
+      "allocated_extents_unchanged": true
+    },
+    {
+      "case": "shrink",
+      "returncode": 1,
+      "output": "Unsafe or unsupported FAT growth geometry\nga36-fatresize 1.1.0-ga36.1 (20261210)\npart(start=4456448, end=122138623, length=117682176)",
+      "allocated_extents_unchanged": true
+    },
+    {
+      "case": "past-boundary",
+      "returncode": 1,
+      "output": "Invalid or out-of-device size\nga36-fatresize 1.1.0-ga36.1 (20261210)\npart(start=4456448, end=122138623, length=117682176)",
+      "allocated_extents_unchanged": true
+    },
+    {
+      "case": "unaligned",
+      "returncode": 1,
+      "output": "Invalid or out-of-device size\nga36-fatresize 1.1.0-ga36.1 (20261210)\npart(start=4456448, end=122138623, length=117682176)",
+      "allocated_extents_unchanged": true
+    }
+  ],
+  "arm_fsck": "fsck.fat 4.2 (2021-01-31)\n/home/lcunha/ga36-build/fat64-20261210/expand64-lxehosyq/grown.fat: 8 files, 12295/14681308 clusters"
+}

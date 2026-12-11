@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "directory": "/home/lcunha/ga36-build/fat64-20261210/expand64-lxehosyq",
+  "disk_bytes": 62534975488,
+  "partition_bytes": 60253274112,
+  "fat_bytes": 60252225536,
+  "reserved_bytes": 1048576,
+  "resizer": [
+    "qemu-arm-static",
+    "-L",
+    "/home/lcunha/ga36-build/image-debian-u1k1cyo4/root",
+    "/home/lcunha/ga36-build/fat64-20261210/ga36-fatresize"
+  ],
+  "payload_sha256": "b4100020e16d90f93d36619c1ba8419db66a3b3ad704475d1af86438d0040842",
+  "allocated_disk_bytes": 151183360,
+  "checks": [
+    "exact physical-card geometry in sparse regular file",
+    "ARM or native resizer as requested",
+    "MBR growth and retry plan",
+    "boot/root sentinels and other MBR entries preserved",
+    "long filename and nested save hashes preserved",
+    "empty file preserved",
+    "write/read after expansion",
+    "fsck.vfat clean after resize and new file"
+  ],
+  "limitations": [
+    "No physical card accessed",
+    "Kernel partx refresh and boot service not exercised"
+  ]
+}

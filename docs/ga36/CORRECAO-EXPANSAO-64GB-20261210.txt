@@ -1,0 +1,58 @@
+Correção da expansão EASYROMS — 10/12/2026
+
+Escopo: exclusivamente arquivos regulares esparsos no Ubuntu. Nenhum comando
+desta etapa abriu, montou, reparou ou gravou o cartão físico ou o backup original.
+
+Falha original reproduzida: fatresize abortou (SIGABRT) ao tentar crescer FAT32
+na geometria de 62.534.975.488 bytes do cartão comercial de 64 GB. Na simulação
+a asserção ocorreu em snap(); no primeiro boot físico o log mostrou free():
+invalid pointer. São sintomas diferentes; a correção física ainda precisa
+de novo boot. O caminho de descoberta de dispositivos também foi simplificado.
+
+Alterações:
+- Fonte fatresize fixada em 75cbc388dc7fc6add789812a3f7ddaead2d44379,
+  licença GPL-3.0-or-later incluída; patch local e compilação reproduzível.
+- Limites calculados com setores inteiros, sem conversão de ida e volta por
+  texto de unidades; último setor inclusivo = início + quantidade - 1.
+- ga36-fatresize aceita somente FAT32 na partição 2, recusa encolhimento e
+  crescimento além da partição, não infere partições por nome nem grava MBR.
+- A rotina Python muda apenas os quatro bytes do tamanho da partição 2,
+  depois de validar o layout e conferir que o MBR não mudou desde a leitura.
+  Verificação após escrita e fsync. Preserva código de boot e assinatura.
+  Isso também evita a inicialização automática de código de boot/assinatura
+  que parted executou no MBR com código zerado da imagem experimental.
+- Integração Docker atualizada para compilar o utilitário em estágio separado;
+  fontes e licença acompanham o firmware. Build Docker completo não executado
+  nesta etapa: integração WSL indisponível (distro proxy exit status 1).
+
+Teste ARM32 definitivo: PASS, QEMU com bibliotecas do rootfs do firmware.
+Disco virtual: 62.534.975.488 bytes.
+Partição EASYROMS: 60.253.274.112 bytes.
+FAT32 final: 60.252.225.536 bytes; margem de 1.048.576 bytes.
+Arquivo esparso: aproximadamente 151 MB de blocos realmente alocados.
+Verificados: MBR preservado fora do tamanho de p2, sentinelas de boot/root,
+nomes longos, subpastas, arquivo vazio, hashes dos saves e jogo sintético,
+gravação/leitura de novo save e fsck limpo nas versões nativa e ARM.
+Recusados sem alterar os blocos alocados: partição errada, encolhimento,
+tamanho excessivo e tamanho não múltiplo de setor.
+Planos inseguros, mudança concorrente de MBR e repetição idempotente testados.
+
+Comandos efetivamente executados (além dos comandos completos em evidence):
+apt-get update -qq
+apt-get install -y --no-install-recommends libparted-dev
+git clone https://github.com/ya-mouse/fatresize.git [diretório local de testes]
+sh board/ga36/integration/fatresize/build.sh [saída ARM local]
+  CC=arm-linux-gnueabihf-gcc; _FILE_OFFSET_BITS=64;
+  headers libparted Ubuntu 3.4; bibliotecas ARM do rootfs Debian;
+  link cruzado permite símbolos das bibliotecas resolvidos pelo libc do alvo.
+python3 board/ga36/integration/tests/test-expand.py
+python3 board/ga36/integration/tests/test-expand64.py --repo [repo] --work-dir
+  /home/lcunha/ga36-build/fat64-20261210 --resizer
+  'qemu-arm-static -L /home/lcunha/ga36-build/image-debian-u1k1cyo4/root
+  /home/lcunha/ga36-build/fat64-20261210/ga36-fatresize'
+python3 [workspace]/work/check-resizer-rejections.py
+
+Limites: teste não comprova partx/udev do kernel do console, consumo máximo de
+RAM no aparelho, resistência à perda de energia ou painel físico. A operação
+continua não transacional. Não remover alimentação durante expansão real.
+Evidências técnicas e SHA256 em docs/ga36/evidence/expansion64-20261210.

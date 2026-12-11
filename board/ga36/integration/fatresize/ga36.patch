@@ -1,0 +1,211 @@
+diff --git a/fatresize.c b/fatresize.c
+index cdc2640..aec8cd4 100644
+--- a/fatresize.c
++++ b/fatresize.c
+@@ -137,84 +137,17 @@ static PedSector get_size(char *s) {
+   return size;
+ }
+ 
+-/* Code parts have been taken from _ped_device_probe(). */
+-static void probe_device(PedDevice **dev, const char *path) {
+-  ped_exception_fetch_all();
+-  *dev = ped_device_get(path);
+-  if (!*dev) {
+-    ped_exception_catch();
+-  }
+-  ped_exception_leave_all();
+-}
+-
+-static int get_partnum(char *dev) {
+-  int pnum;
+-  char *p;
+-
+-  p = dev + strlen(dev) - 1;
+-  while (*p && isdigit(*p) && *p != '/') {
+-    p--;
+-  }
+-
+-  pnum = atoi(p + 1);
+-  return pnum ? pnum : 1;
+-}
+-
++/* GA36 receives the whole root disk and explicit -n 2 from its guarded
++ * caller. Do not guess partition numbers from mmcblk names or probe/free
++ * partially initialized libparted devices. Use the same path for file tests. */
+ static int get_device(char *dev) {
+-  PedDevice *peddev = NULL;
+-  int len;
+-  char *devname;
+-  char *p;
+   struct stat st;
+-
+-  opts.device = NULL;
+-  opts.fullpath = strdup(dev);
+-
+-  if (stat(dev, &st) == -1) {
++  if (stat(dev, &st) || !(S_ISREG(st.st_mode) || S_ISBLK(st.st_mode))) {
+     return 0;
+   }
+-  if (!(S_ISBLK(st.st_mode) && !S_ISCHR(st.st_mode))) {
+-    probe_device(&peddev, dev);
+-    if (!peddev) {
+-      return 0;
+-    }
+-    ped_device_destroy(peddev);
+-    opts.device = strdup(dev);
+-    return 1;
+-  }
+-
+-  len = strlen(dev);
+-  p = dev + len - 1;
+-  while (*p && isdigit(*p) && *p != '/') {
+-    p--;
+-  }
+-
+-  devname = malloc(len + 1);
+-  strncpy(devname, dev, p - dev + 1);
+-  devname[p - dev + 1] = '\0';
+-
+-  if (p-dev > 2 && devname[p-dev] == 'p' && isdigit(devname[p-dev-1])) {
+-    devname[p-dev] = '\0';
+-  }
+-
+-  peddev = NULL;
+-  probe_device(&peddev, devname);
+-  if (!peddev) {
+-    strncpy(devname, dev, len + 1);
+-    devname[len] = '\0';
+-    probe_device(&peddev, devname);
+-
+-    if (!peddev) {
+-      free(devname);
+-      return 0;
+-    }
+-  } else {
+-    opts.pnum = get_partnum(devname);
+-  }
+-  ped_device_destroy(peddev);
+-  opts.device = devname;
+-
+-  return 1;
++  opts.fullpath = (unsigned char *)strdup(dev);
++  opts.device = (unsigned char *)strdup(dev);
++  return opts.fullpath && opts.device;
+ }
+ 
+ static void resize_handler(PedTimer *timer, void *ctx) {
+@@ -459,8 +392,6 @@ int main(int argc, char **argv) {
+   PedPartition *part;
+   PedTimer *timer = NULL;
+ 
+-  char *old_str;
+-  char *def_str;
+   PedFileSystem *fs;
+   PedSector start, end;
+   PedGeometry part_geom;
+@@ -562,6 +493,11 @@ int main(int argc, char **argv) {
+     return 1;
+   }
+ 
++  if (opts.pnum != 2) {
++    fprintf(stderr, "GA36 requires explicit partition 2\n");
++    return 1;
++  }
++
+   if (opts.pnum > 0) {
+     printd(3, "ped_disk_new()\n");
+     disk = ped_disk_new(dev);
+@@ -575,9 +511,9 @@ int main(int argc, char **argv) {
+       return 1;
+     }
+ 
+-    if (strncmp(part->fs_type->name, "fat", 3)) {
++    if (strcmp(part->fs_type->name, "fat32")) {
+       ped_exception_throw(PED_EXCEPTION_ERROR, PED_EXCEPTION_CANCEL,
+-                          "%s is not valid FAT16/FAT32 partition.",
++                          "%s is not a FAT32 partition.",
+                           opts.fullpath);
+       return 1;
+     }
+@@ -630,20 +566,23 @@ int main(int argc, char **argv) {
+     return 1;
+   }
+ 
+-  end = part_geom.start + opts.size / dev->sector_size;
+-  printd(3, "ped_unit_parse(%llu)\n", end);
+-  old_str = ped_unit_format_custom(dev, part_geom.end, PED_UNIT_SECTOR);
+-  def_str = ped_unit_format_custom(dev, end, PED_UNIT_SECTOR);
+-  if (!strcmp(old_str, def_str)) {
+-    range_end = ped_geometry_new(dev, part_geom.end, 1);
+-    if (!range_end) {
+-      return 1;
+-    }
+-  } else if (!ped_unit_parse(def_str, dev, &end, &range_end)) {
++  /* GA36: preserve exact sector boundaries. Formatting then parsing a
++   * sector through libparted units loses precision on large volumes.
++   * Size is a length, so the inclusive final sector is start+length-1. */
++  if (opts.size <= 0 || opts.size % dev->sector_size ||
++      opts.size / dev->sector_size > dev->length - start) {
++    fprintf(stderr, "Invalid or out-of-device size\n");
++    return 1;
++  }
++  end = start + opts.size / dev->sector_size - 1;
++  if (end > part_geom.end) {
++    fprintf(stderr, "Grow the partition first; filesystem must stay inside it\n");
++    return 1;
++  }
++  range_end = ped_geometry_new(dev, end, 1);
++  if (!range_end) {
+     return 1;
+   }
+-  free(old_str);
+-  free(def_str);
+ 
+   printd(3, "ped_geometry_duplicate()\n");
+   old_geom = ped_geometry_duplicate(&part_geom);
+@@ -673,16 +612,12 @@ int main(int argc, char **argv) {
+     return 1;
+   }
+ 
+-  /* Resize partition */
+-  if (opts.pnum > 0) {
+-    printd(3, "ped_disk_set_partition_geom(%llu, %llu)\n", new_geom.start,
+-         new_geom.end);
+-    if (!ped_disk_set_partition_geom(disk, part, constraint, new_geom.start,
+-                                     new_geom.end)) {
+-      ped_file_system_close(fs);
+-      ped_constraint_destroy(constraint);
+-      return 1;
+-    }
++  /* GA36 manages the MBR separately. Never shrink or move the FAT, and
++   * require an exact solution within the already-expanded partition. */
++  if (new_geom.start != fs->geom->start || new_geom.length < fs->geom->length ||
++      !ped_constraint_is_solution(constraint, &new_geom)) {
++    fprintf(stderr, "Unsafe or unsupported FAT growth geometry\n");
++    return 1;
+   }
+ 
+   printd(1, "Resizing file system.\n");
+@@ -694,19 +629,11 @@ int main(int argc, char **argv) {
+   }
+ 
+   printd(1, "Done.\n");
+-  /* May have changed... fat16 -> fat32 */
+-  if (opts.pnum > 0) {
+-    ped_partition_set_system(part, fs->type);
+-  }
+   ped_file_system_close(fs);
+   ped_constraint_destroy(constraint);
+-
+-  if (opts.pnum > 0) {
+-    printd(1, "Committing changes.\n");
+-    if (!ped_disk_commit(disk)) {
+-      return 1;
+-    }
+-    ped_disk_destroy(disk);
++  ped_disk_destroy(disk);
++  if (!ped_device_sync(dev)) {
++    return 1;
+   }
+ 
+   if (dev->boot_dirty && dev->type != PED_DEVICE_FILE) {

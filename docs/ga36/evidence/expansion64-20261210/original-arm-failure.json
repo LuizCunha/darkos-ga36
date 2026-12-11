@@ -1,0 +1,17 @@
+{
+  "command": [
+    "qemu-arm-static",
+    "-L",
+    "/home/lcunha/ga36-build/image-debian-u1k1cyo4/root",
+    "/home/lcunha/ga36-build/image-debian-u1k1cyo4/root/usr/sbin/fatresize",
+    "-n",
+    "2",
+    "-s",
+    "60252225536",
+    "/home/lcunha/ga36-build/fat64-20261210/repro.img"
+  ],
+  "returncode": -6,
+  "disk_bytes": 62534975488,
+  "target_partition_bytes": 60253274112,
+  "allocated_bytes": 4001792
+}
