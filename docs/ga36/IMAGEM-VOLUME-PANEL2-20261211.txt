@@ -1,0 +1,46 @@
+Imagem panel2: volume físico e boot sem teste de cores — 11/12/2026
+
+Arquivo:
+C:/Users/Luiz Henrique/Desktop/projeto_firmware/ga36-lab/images/volume-panel2-20261211/darkos-ga36-panel2-volume-20261211.img
+Tamanho: 4294967296 bytes (4 GiB).
+SHA256: ca95f4affcb215807c105e54a233c08150b24065e6649e2d666c278349dcdd1e
+Fontes: b091e36b5278d7893763a854c904dcd609a63c6d.
+
+Select conferido como botão 8 em ES e RetroArch; Start=9; FN=10.
+Saída permanece FN + Start, confirmada pelo usuário na versão anterior.
+Não há falha de configuração comprovada do Select; falta teste físico da
+função em jogo que use esse botão. Nenhum remapeamento especulativo feito.
+
+Volume: ga36-volume-keys instalado e habilitado; lê apenas LRADC, usa
+ga36-audio up/down em passos de 5% e não captura gamepad nem Power.
+O serviço de áudio já existente salva o estado no desligamento normal.
+Sem indicador gráfico novo. Teste físico de volume ainda pendente.
+
+Teste de cores: marcador /etc/darkos-ga36/visual-test-enabled ausente no
+ext4 final, portanto a condição do serviço falha e seus 90 segundos não
+são executados. Não prometemos tempo total de boot: expansão inicial e
+outros serviços continuam necessários. Ferramenta de diagnóstico preservada.
+
+Validações realizadas em arquivos e contêineres sem dispositivos físicos:
+- Perfis versus driver/códigos Linux: 17 botões e quatro eixos coerentes.
+- Cinco testes de teclas e sete testes ALSA passaram no novo rootfs ARM.
+- Habilitação do volume e mapeamentos conferidos dentro do ext4 final.
+- Menu ARM com ROMs vazias e fixture de listagem por 25 s cada, encerrando
+  normalmente; permissões do player válidas. Fixture não vai na imagem.
+- Unidades systemd verificadas em ARM; teste visual de memória passou sem
+  dispositivos; binário de expansão permanece o já testado em 64 GB.
+- Arquivos alterados e bibliotecas verificados por hash, symlinks e modos;
+  limites/partições/boot preservado, gzip e hashes de ambas as variantes.
+- Cópia panel2 no Windows conferida integralmente por SHA256 antes de renomear.
+
+O cartão físico e o backup original não foram acessados nem alterados.
+Nenhum jogo/save do cartão foi incorporado à imagem. A imagem é privada,
+preserva credenciais anteriores e não foi enviada ao GitHub.
+
+Teste pelo usuário:
+1. Copiar jogos e saves para o PC antes do Rufus: regravar substitui o cartão.
+2. Gravar este .img, ejetar com segurança e iniciar no console.
+3. Recolocar jogos após expansão; verificar volume no menu e dentro de GBA.
+4. Verificar Select numa função conhecida, FN + Start e execução de SNES.
+5. Desligar normalmente e conferir persistência de volume no próximo boot.
+Evidências e scripts reais: evidence/fast-volume-panel2-20261211.

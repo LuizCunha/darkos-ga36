@@ -1,0 +1,12 @@
+PASS: driver declares 17 buttons and four axes; ES profile complete; RetroArch profile matches expected indices
+{"event": "volume-key", "action": "down", "result": 0, "error": ""}
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.016s
+
+OK
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.013s
+
+OK

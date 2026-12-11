@@ -1,0 +1,10 @@
+{
+  "file": "darkos-ga36-panel2-volume-20261211.img",
+  "windows_path": "C:/Users/Luiz Henrique/Desktop/projeto_firmware/ga36-lab/images/volume-panel2-20261211/darkos-ga36-panel2-volume-20261211.img",
+  "size_bytes": 4294967296,
+  "sha256": "ca95f4affcb215807c105e54a233c08150b24065e6649e2d666c278349dcdd1e",
+  "profile": "panel2",
+  "status": "validated-local-file-ready-for-rufus",
+  "physical_card_written": false,
+  "hardware_boot_test": "pending"
+}
