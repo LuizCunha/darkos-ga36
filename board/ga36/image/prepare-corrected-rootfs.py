@@ -1,0 +1,72 @@
+#!/usr/bin/env python3
+"""Apply verified GA36 boot fixes to the private, previously exported ARM rootfs."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import stat
+import subprocess
+
+BASE_SHA256 = 'ac10ec3a43dc2d46001f6ece2d2d8f29d0358bcdf3da1ccff99620c92dca0da3'
+
+def digest(path):
+    h=hashlib.sha256()
+    with path.open('rb') as f:
+        for data in iter(lambda:f.read(1048576),b''): h.update(data)
+    return h.hexdigest()
+
+def regular(path):
+    p=Path(path).resolve(strict=True)
+    if not stat.S_ISREG(p.stat().st_mode): raise ValueError('Regular files only: '+str(p))
+    return p
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    for arg in ['repo','base-rootfs','resizer','work-dir','repo-revision']: parser.add_argument('--'+arg,required=True)
+    args=parser.parse_args()
+    repo=Path(args.repo).resolve(strict=True)
+    archive, resizer=regular(args.base_rootfs), regular(args.resizer)
+    if digest(archive)!=BASE_SHA256: raise ValueError('Unexpected base rootfs export')
+    expected=(repo/'docs/ga36/evidence/expansion64-20261210/binary-SHA256SUMS.txt').read_text().split()[0]
+    if digest(resizer)!=expected: raise ValueError('Resizer differs from tested ARM binary')
+    work=Path(args.work_dir).resolve(); work.mkdir(mode=0o700,parents=True,exist_ok=False)
+    root=work/'root'; root.mkdir()
+    subprocess.run(['tar','--numeric-owner','-xf',str(archive),'-C',str(root)],check=True)
+    changes={}
+    def install(src, relative, mode):
+        target=root/relative
+        if not target.parent.resolve().is_relative_to(root): raise ValueError('Destination escapes root')
+        target.parent.mkdir(parents=True,exist_ok=True)
+        if target.is_symlink(): raise ValueError('Unexpected destination symlink')
+        shutil.copyfile(src,target);target.chmod(mode);os.chown(target,0,0)
+        changes[relative]={'sha256':digest(target),'mode':oct(mode)}
+    install(repo/'board/ga36/integration/overlay/usr/local/sbin/ga36-expand-roms',
+            'usr/local/sbin/ga36-expand-roms',0o755)
+    install(resizer,'usr/local/sbin/ga36-fatresize',0o755)
+    src=repo/'board/ga36/integration/fatresize'
+    for f in sorted(src.iterdir()):
+        if f.is_file(): install(f,'usr/share/darkos-ga36/sources/fatresize/'+f.name,0o644)
+    overlay=repo/'board/ga36/display/overlay'
+    for f in sorted(overlay.rglob('*')):
+        if f.is_file():
+            relative=f.relative_to(overlay).as_posix()
+            install(f,relative,0o755 if relative.startswith('usr/local/') else 0o644)
+    subprocess.run(['systemctl','--root='+str(root),'enable','ga36-display-brightness.service'],check=True)
+    # Enabling an offline root changes symlinks only; no services are started.
+    for link in ['usr/lib/arm-linux-gnueabihf/libparted.so.2','usr/lib/arm-linux-gnueabihf/libparted-fs-resize.so.0']:
+        if not (root/link).exists(): raise ValueError('Missing ARM resizer dependency: '+link)
+    provenance={'base_export_sha256':BASE_SHA256,'repo_revision':args.repo_revision,
+                'method':'offline overlay on verified private ARM export; no Docker rebuild',
+                'arm_resizer_sha256':expected,'changed_files':changes}
+    (root/'usr/share/darkos-ga36/bootfix-build.json').write_text(json.dumps(provenance,indent=2)+'\n')
+    target=work/'rootfs-armhf.tar'
+    subprocess.run(['tar','--numeric-owner','-cf',str(target),'-C',str(root),'.'],check=True)
+    target.chmod(0o600)
+    provenance['corrected_export_sha256']=digest(target)
+    (work/'build-provenance.json').write_text(json.dumps(provenance,indent=2)+'\n')
+    print(json.dumps({'rootfs':str(target),'sha256':provenance['corrected_export_sha256'],
+                      'changed_file_count':len(changes)},indent=2),flush=True)
+
+if __name__=='__main__': main()
