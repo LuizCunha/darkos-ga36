@@ -1,0 +1,26 @@
+Teste físico relatado pelo usuário — 11/12/2026
+Imagem: panel2 novos consoles 20261211 (implementação 96793e7).
+
+Resultados relatados:
+- Jogo de SNES executou; títulos não informados.
+- Indicador de bateria visível no menu de seleção de jogos. Precisão não validada.
+- Select funciona.
+- Após sair do jogo, o menu deixa de responder aos controles; volume continua
+  funcionando. Desligar e ligar recupera o funcionamento.
+- Reset reinicia e termina na tela de login Linux.
+- Jogos testados apresentam lentidão perceptível e áudio lento/entrecortado.
+
+Investigação inicial, sem alterar cartão ou firmware:
+- RetroArch usa gl/kms, ALSA, entrada udev, vsync habilitado.
+- EmulationStation usa SDL kmsdrm. Retomada dos dispositivos de entrada e
+  contexto gráfico após RetroArch precisa ser conferida com logs.
+- Existe recuperação em tty2 e OnSuccess no serviço do menu; isso é um
+  caminho possível para o login, não uma causa confirmada do problema de Reset.
+- Sem medições de renderer, frequência da CPU ou frames no aparelho, não
+  atribuir a lentidão ao núcleo nem aplicar frameskip/overclock como correção.
+
+Próxima coleta: diagnosticos/ultimo-boot.txt na partição EASYROMS, journal
+persistente, es_log.txt e registros RetroArch disponíveis. Identificar títulos,
+consoles e sequência de saída/Reset. Ler cartão apenas, preservando jogos/saves.
+Prioridade: retorno dos controles; reinício normal; desempenho/áudio.
+Nenhuma das três falhas está marcada como corrigida.
