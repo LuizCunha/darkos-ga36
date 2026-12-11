@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-11",
+  "scope": "C:\\Users\\Luiz Henrique\\Desktop\\projeto_firmware\\ga36-lab\\images",
+  "deleted_count": 20,
+  "deleted_bytes": 26381910829.0,
+  "free_before": 1437065216,
+  "free_after": 27819008000,
+  "preserved_image": "C:\\Users\\Luiz Henrique\\Desktop\\projeto_firmware\\ga36-lab\\images\\runtime-panel2-20261211\\darkos-ga36-panel2-brilho-audio-pt-20261211.img",
+  "preserved_image_sha256": "725446b17e7a13be459d785c6e983bc51a7edaf675b61aae91d96beb08b31389",
+  "metadata_preserved": true,
+  "original_backup_accessed": false,
+  "extracted_games_accessed": false,
+  "physical_card_accessed": false
+}

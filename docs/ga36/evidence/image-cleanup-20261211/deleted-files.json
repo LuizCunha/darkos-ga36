@@ -1,0 +1,82 @@
+[
+  {
+    "path": "C:\\Users\\Luiz Henrique\\Desktop\\projeto_firmware\\ga36-lab\\images\\audio-20261209\\darkos-ga36-a33-panel1-EXPERIMENTAL.img.gz",
+    "bytes": 625046838
+  },
+  {
+    "path": "C:\\Users\\Luiz Henrique\\Desktop\\projeto_firmware\\ga36-lab\\images\\audio-20261209\\darkos-ga36-a33-panel2-EXPERIMENTAL.img.gz",
+    "bytes": 625046851
+  },
+  {
+    "path": "C:\\Users\\Luiz Henrique\\Desktop\\projeto_firmware\\ga36-lab\\images\\boot-review-20261209\\darkos-ga36-a33-panel1-EXPERIMENTAL.img.gz",
+    "bytes": 625268412
+  },
+  {
+    "path": "C:\\Users\\Luiz Henrique\\Desktop\\projeto_firmware\\ga36-lab\\images\\boot-review-20261209\\darkos-ga36-a33-panel2-EXPERIMENTAL.img.gz",
+    "bytes": 625268359
+  },
+  {
+    "path": "C:\\Users\\Luiz Henrique\\Desktop\\projeto_firmware\\ga36-lab\\images\\bootfix-display-20261210\\darkos-ga36-panel1-corrigida-20261210.img",
+    "bytes": 4294967296
+  },
+  {
+    "path": "C:\\Users\\Luiz Henrique\\Desktop\\projeto_firmware\\ga36-lab\\images\\controls-20261209\\darkos-ga36-a33-panel1-EXPERIMENTAL.img.gz",
+    "bytes": 625041503
+  },
+  {
+    "path": "C:\\Users\\Luiz Henrique\\Desktop\\projeto_firmware\\ga36-lab\\images\\controls-20261209\\darkos-ga36-a33-panel2-EXPERIMENTAL.img.gz",
+    "bytes": 625041501
+  },
+  {
+    "path": "C:\\Users\\Luiz Henrique\\Desktop\\projeto_firmware\\ga36-lab\\images\\debian-integrated-20261209\\darkos-ga36-a33-panel1-EXPERIMENTAL.img.gz",
+    "bytes": 225280201
+  },
+  {
+    "path": "C:\\Users\\Luiz Henrique\\Desktop\\projeto_firmware\\ga36-lab\\images\\debian-integrated-20261209\\darkos-ga36-a33-panel2-EXPERIMENTAL.img.gz",
+    "bytes": 225280196
+  },
+  {
+    "path": "C:\\Users\\Luiz Henrique\\Desktop\\projeto_firmware\\ga36-lab\\images\\fsinfo-visual-20261210\\darkos-ga36-panel1-teste-visual-20261210.img",
+    "bytes": 4294967296
+  },
+  {
+    "path": "C:\\Users\\Luiz Henrique\\Desktop\\projeto_firmware\\ga36-lab\\images\\gaming-20261209\\darkos-ga36-a33-panel1-EXPERIMENTAL.img.gz",
+    "bytes": 625021698
+  },
+  {
+    "path": "C:\\Users\\Luiz Henrique\\Desktop\\projeto_firmware\\ga36-lab\\images\\gaming-20261209\\darkos-ga36-a33-panel2-EXPERIMENTAL.img.gz",
+    "bytes": 625021760
+  },
+  {
+    "path": "C:\\Users\\Luiz Henrique\\Desktop\\projeto_firmware\\ga36-lab\\images\\integration-20261209\\darkos-ga36-a33-panel1-EXPERIMENTAL.img.gz",
+    "bytes": 625051769
+  },
+  {
+    "path": "C:\\Users\\Luiz Henrique\\Desktop\\projeto_firmware\\ga36-lab\\images\\integration-20261209\\darkos-ga36-a33-panel2-EXPERIMENTAL.img.gz",
+    "bytes": 625051743
+  },
+  {
+    "path": "C:\\Users\\Luiz Henrique\\Desktop\\projeto_firmware\\ga36-lab\\images\\panel2-es-20261211\\darkos-ga36-panel2-menu-corrigido-20261211.img",
+    "bytes": 4294967296
+  },
+  {
+    "path": "C:\\Users\\Luiz Henrique\\Desktop\\projeto_firmware\\ga36-lab\\images\\power-20261209\\darkos-ga36-a33-panel1-EXPERIMENTAL.img.gz",
+    "bytes": 625041298
+  },
+  {
+    "path": "C:\\Users\\Luiz Henrique\\Desktop\\projeto_firmware\\ga36-lab\\images\\power-20261209\\darkos-ga36-a33-panel2-EXPERIMENTAL.img.gz",
+    "bytes": 625041322
+  },
+  {
+    "path": "C:\\Users\\Luiz Henrique\\Desktop\\projeto_firmware\\ga36-lab\\images\\recovery-20261209\\darkos-ga36-a33-panel1-EXPERIMENTAL.img.gz",
+    "bytes": 625269122
+  },
+  {
+    "path": "C:\\Users\\Luiz Henrique\\Desktop\\projeto_firmware\\ga36-lab\\images\\recovery-20261209\\darkos-ga36-a33-panel2-EXPERIMENTAL.img.gz",
+    "bytes": 625269072
+  },
+  {
+    "path": "C:\\Users\\Luiz Henrique\\Desktop\\projeto_firmware\\ga36-lab\\images\\volume-panel2-20261211\\darkos-ga36-panel2-volume-20261211.img",
+    "bytes": 4294967296
+  }
+]
