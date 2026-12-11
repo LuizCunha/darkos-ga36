@@ -50,7 +50,7 @@ def main():
         if f.is_file(): install(f,'usr/share/darkos-ga36/sources/fatresize/'+f.name,0o644)
     overlay=repo/'board/ga36/display/overlay'
     for f in sorted(overlay.rglob('*')):
-        if f.is_file():
+        if f.is_file() and '__pycache__' not in f.parts and f.suffix != '.pyc':
             relative=f.relative_to(overlay).as_posix()
             install(f,relative,0o755 if relative.startswith('usr/local/') else 0o644)
     subprocess.run(['systemctl','--root='+str(root),'enable','ga36-display-brightness.service'],check=True)
