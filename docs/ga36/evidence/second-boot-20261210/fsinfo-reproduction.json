@@ -1,0 +1,16 @@
+{
+  "status": "REPRODUCED",
+  "changes": "only free-cluster count incremented by one in sparse local copy",
+  "command": [
+    "qemu-arm-static",
+    "-L",
+    "/home/lcunha/ga36-build/bootfix-display-20261210-r2/image-debian-ft88uksr/root",
+    "/home/lcunha/ga36-build/bootfix-display-20261210-r2/image-debian-ft88uksr/root/usr/sbin/fsck.vfat",
+    "-n",
+    "/home/lcunha/ga36-build/second-boot-fsinfo-20261210/counter-drift.fat"
+  ],
+  "returncode": 1,
+  "output": "fsck.fat 4.2 (2021-01-31)\nFree cluster summary wrong (490543 vs. really 490542)\n  Auto-correcting.\n\nLeaving filesystem unchanged.\n/home/lcunha/ga36-build/second-boot-fsinfo-20261210/counter-drift.fat: 12 files, 12/490554 clusters\n",
+  "physical_card_accessed": false,
+  "path": "/home/lcunha/ga36-build/second-boot-fsinfo-20261210/counter-drift.fat"
+}

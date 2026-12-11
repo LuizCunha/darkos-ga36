@@ -1,0 +1,12 @@
+[   10.941772] localhost ga36-expand-roms[184]: Free cluster summary wrong (490541 vs. really 490540)
+[   10.941772] localhost ga36-expand-roms[184]: Leaving filesystem unchanged.
+[   11.062953] localhost ga36-expand-roms[161]: subprocess.CalledProcessError: Command '['fsck.vfat', '-n', '/dev/mmcblk0p2']' returned non-zero exit status 1.
+[   11.220365] localhost systemd[1]: Dependency failed for emulationstation.service - dArkOS-GA36 EmulationStation.
+[   12.900741] localhost systemd[1]: Started getty@tty2.service - Getty on tty2.
+[   13.347349] localhost ga36-display[197]: {"changed": true, "event": "brightness", "maximum": 10, "raw": 5, "saved_setting_preserved": false}
+[   13.353781] localhost systemd[1]: Finished ga36-recovery-console.service - Show local GA36 recovery console.
+[   13.949548] localhost ga36-display[252]: {"event": "recovery-console", "reason": "EASYROMS not mounted"}
+[  613.540759] localhost systemd-logind[198]: Power key pressed short.
+[  613.540937] localhost systemd-logind[198]: Powering off...
+[  615.460550] localhost systemd[1]: Reached target poweroff.target - System Power Off.
+[  615.780096] localhost systemd-shutdown[1]: Syncing filesystems and block devices.

@@ -1,0 +1,57 @@
+Diagnóstico do segundo boot — 10/12/2026
+
+Relato do usuário: tela preta com iluminação comprovada; toque curto em Power
+desligou normalmente. Cartão conectado ao PC para investigação somente-leitura.
+
+Identificação: disco USB 1, serial 20240418000000, 62.534.975.488 bytes.
+Raiz Linux: início 134.217.728, tamanho 2.147.483.648 bytes.
+EASYROMS E: início 2.281.701.376, tamanho ainda 2.013.265.920 bytes.
+Nenhum diagnóstico exportado para E:\diagnosticos. Não formatado/reparado.
+
+Cópia da raiz aberta via FileAccess.Read com verificação prévia de identidade
+e layout; destino novo no workspace. Leitura administrativa autorizada;
+debugfs sem -w e journalctl ARM executados somente contra arquivos copiados.
+SHA256 e versão confirmada da imagem em evidence/second-boot-20261210/report.json.
+Imagem corresponde à revisão 542e924 e ao novo redimensionador testado.
+
+Bloqueio confirmado:
+fsck.vfat -n detectou "Free cluster summary wrong (490541 vs. really 490540)"
+e saiu com código 1. Embora imprima "Auto-correcting", também informa
+"Leaving filesystem unchanged": com -n não gravou a correção.
+O check=True da rotina de expansão abortou ANTES de crescer partição/FAT.
+roms.mount e EmulationStation ficaram bloqueados por dependência.
+Não se trata de nova falha SIGABRT do redimensionador: ele não foi executado.
+
+Reprodução isolada: cópia esparsa do FAT recém-gerado, alteração de apenas
+um campo do contador de clusters livres (+1), fsck.vfat ARM -n => mesmo
+diagnóstico e saída 1. Cartão e backup original não envolvidos no teste.
+Isso prova que esse desvio isolado basta para bloquear o boot atual, sem
+provar quem alterou o contador no cartão nem descartar todos os outros erros.
+Windows criou System Volume Information; não atribuir a causa ao Windows ou
+Rufus sem evidência adicional. Não executar reparação geral indiscriminada.
+
+Resultados das correções anteriores:
+- Sistema iniciou fora do contexto de contêiner; getty tty2 iniciou sem o
+  erro anterior de diretório de credenciais.
+- Brilho preparado: solicitado e real 5/10, bl_power=0; usuário confirmou luz.
+- DSI card1 conectado, modo 640x480 e acesso ao dispositivo confirmado.
+- Framebuffer fb0 sun4i-drmdrmfb criado; console mudou para framebuffer.
+- tty2 estava ativa e chvt terminou com sucesso, mas nenhum texto foi visto.
+  Logo não afirmar que corrigir FAT32 sozinho resolverá a tela preta.
+- Power curto registrado em ~613,54 s; poweroff.target alcançado e sistemas
+  de arquivos sincronizados. Não há indício de desligamento forçado nesse teste.
+  O relógio do aparelho marcou abril; a sequência foi analisada por tempo monotônico.
+
+Próximas correções recomendadas, sem alterar este cartão:
+1. Tratar especificamente o contador FSInfo divergente com validação estrita,
+   manter recusa de corrupção real e testar o fluxo completo em arquivo virtual.
+2. Investigar a saída visual independentemente do menu: teste controlado de
+   padrão de pixels/console e do perfil do painel antes de concluir compatibilidade.
+   Preservar logs e evitar trocar perfil e demais componentes sem comparação.
+3. Somente então preparar outra imagem para novo teste autorizado no console.
+
+Comandos executados: Get-Volume, Get-Disk, Get-Partition, listagem de E:;
+work/read-ga36-root-second.ps1 (FileAccess.Read), work/extract-second-boot.sh
+(debugfs rdump/cat e journalctl QEMU), work/reproduce-second-boot-fsinfo.py.
+Logs completos e cópia Linux permanecem em outputs/second-boot-evidence,
+fora do Git. Apenas relatório e trechos técnicos necessários são versionados.

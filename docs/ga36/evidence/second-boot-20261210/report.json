@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-10",
+  "root_copy_bytes": 2147483648,
+  "root_copy_sha256": "ce270783067620b0d72ca8b17f0046bde77a74b7c687e8dcaeacb2c2ead3cc00",
+  "flashed_source_revision": "542e9241d3d26059b9e8dd75e1d537b94f275859",
+  "arm_resizer_sha256": "698d0e21be1395fd876685a516bc55bf021847261a33ce56a00122332dd8696b",
+  "games_partition_bytes": 2013265920,
+  "display_diagnostics": {
+    "outputs": [
+      {
+        "connector": "card1-DSI-1",
+        "index": 1,
+        "device": "/dev/dri/card1",
+        "status": "connected",
+        "modes": [
+          "640x480"
+        ],
+        "usable": true,
+        "internal": true
+      }
+    ],
+    "brightness": "5",
+    "actual_brightness": "5",
+    "max_brightness": "10",
+    "bl_power": "0"
+  },
+  "active_vt": "tty2",
+  "framebuffer": "0 sun4i-drmdrmfb",
+  "expansion": "stopped at read-only fsck before resizing",
+  "fsck_error": "Free cluster summary wrong (490541 vs. really 490540)",
+  "emulationstation": "not started; dependency failure",
+  "short_power_press": "normal shutdown requested, synced",
+  "physical_card_written_by_agent": false,
+  "hardware_pixel_output": "not confirmed; user saw illuminated black screen"
+}
