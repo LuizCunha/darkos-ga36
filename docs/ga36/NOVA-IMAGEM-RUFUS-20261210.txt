@@ -1,0 +1,44 @@
+Nova imagem corrigida para Rufus — 10/12/2026
+
+Arquivo entregue no Windows:
+C:/Users/Luiz Henrique/Desktop/projeto_firmware/ga36-lab/images/bootfix-display-20261210/darkos-ga36-panel1-corrigida-20261210.img
+Tamanho: 4294967296 bytes (4 GiB).
+SHA256: e681967050e425c2bf039933c29db691fa2d7032f8f0d0525b2e0a95132af27d
+Perfil selecionado para este teste: panel1, igual ao teste físico anterior.
+
+Inclui expansão FAT32 corrigida e validada com geometria de 64 GB, remoção
+de marcadores de contêiner, seleção dinâmica do painel DSI, preparação de
+brilho inicial e diagnósticos ampliados. Credenciais de recuperação anteriores
+preservadas. Não houve escrita no cartão nem alteração do backup original.
+
+Método: export ARM32 privado anterior verificado por SHA256, aplicação offline
+das correções versionadas e do binário ARM cuja identidade coincide com o teste
+de 64 GB. Não foi usado build Docker completo nesta etapa. Arquivo temporário
+do teste foi excluído pelo filtro de empacotamento; a entrega usa a geração r2.
+Origem e hashes de cada arquivo modificado em build-provenance.json.
+
+Validações concluídas:
+- Verificação ext4/FAT32 sem reparo durante a montagem da imagem.
+- Limites MBR e hashes completos das duas partições das variantes panel1/panel2.
+- Região de boot original preservada; gzip descomprimido coincide com hash raw.
+- Treze arquivos corrigidos conferidos dentro do ext4 por debugfs somente-leitura.
+- Marcadores Docker ausentes dentro do ext4 e serviço de brilho habilitado.
+- Grafo systemd conferido com executável ARM32; consulta informativa do
+  redimensionador novo executada contra arquivo virtual (sem dispositivo físico).
+- Cópia final .img no Windows relida e SHA256 conferido antes da entrega.
+
+Execução local registrada:
+bash [workspace]/work/build-corrected-image.sh 542e924 (revisão completa no manifesto)
+python3 [workspace]/work/verify-corrected-image.py
+python3 [workspace]/work/deliver-corrected-image.py
+Os scripts exatos, caminhos e relatórios estão em evidence/image-bootfix-display-20261210.
+Artefatos Linux: /home/lcunha/ga36-build/bootfix-display-20261210-r2/image-debian-ft88uksr
+A variante panel2 foi validada em arquivo e permanece no laboratório Linux;
+não é o arquivo indicado para o próximo teste. Imagens/credenciais não vão ao Git.
+
+Para gravar: selecionar o .img indicado no Rufus, conferir o dispositivo do
+cartão de teste e iniciar. A gravação substitui o conteúdo do cartão escolhido.
+Se o Windows pedir para formatar a partição Linux após gravar, cancelar.
+O arquivo inicial tem 4 GiB; EASYROMS cresce no primeiro boot no console.
+Esta geração ainda não foi inicializada no aparelho. Display físico e painel
+continuam dependendo desse novo teste; validação em arquivo não confirma pixels.

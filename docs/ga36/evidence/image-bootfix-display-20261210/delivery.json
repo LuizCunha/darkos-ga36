@@ -1,0 +1,10 @@
+{
+  "file": "darkos-ga36-panel1-corrigida-20261210.img",
+  "windows_path": "C:/Users/Luiz Henrique/Desktop/projeto_firmware/ga36-lab/images/bootfix-display-20261210/darkos-ga36-panel1-corrigida-20261210.img",
+  "size_bytes": 4294967296,
+  "sha256": "e681967050e425c2bf039933c29db691fa2d7032f8f0d0525b2e0a95132af27d",
+  "profile": "panel1",
+  "status": "validated-local-file-ready-for-rufus",
+  "physical_card_written": false,
+  "hardware_boot_test": "pending"
+}

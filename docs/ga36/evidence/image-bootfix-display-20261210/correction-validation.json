@@ -1,0 +1,25 @@
+{
+  "status": "PASS-offline",
+  "rootfs_changed_files_verified_in_ext4": [
+    "usr/local/sbin/ga36-expand-roms",
+    "usr/local/sbin/ga36-fatresize",
+    "usr/share/darkos-ga36/sources/fatresize/COPYING",
+    "usr/share/darkos-ga36/sources/fatresize/build.sh",
+    "usr/share/darkos-ga36/sources/fatresize/config.h",
+    "usr/share/darkos-ga36/sources/fatresize/fatresize.c",
+    "usr/share/darkos-ga36/sources/fatresize/ga36.patch",
+    "usr/share/darkos-ga36/sources/fatresize/source-lock.txt",
+    "etc/systemd/system/emulationstation.service.d/display.conf",
+    "etc/systemd/system/ga36-display-brightness.service",
+    "etc/systemd/system/ga36-recovery-select.service.d/display.conf",
+    "usr/local/bin/ga36-display",
+    "usr/local/sbin/ga36-diagnostics"
+  ],
+  "container_markers_absent_in_ext4": true,
+  "recovery_credentials_preserved": true,
+  "brightness_service_enabled_in_ext4": true,
+  "arm_systemd_verify": "PASS",
+  "arm_resizer_on_virtual_file": "PASS-info-only-same-binary-as-64GB-test",
+  "physical_card_accessed": false,
+  "hardware_boot_test": "pending"
+}

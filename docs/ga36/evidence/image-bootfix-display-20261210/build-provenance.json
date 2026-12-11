@@ -1,0 +1,61 @@
+{
+  "base_export_sha256": "ac10ec3a43dc2d46001f6ece2d2d8f29d0358bcdf3da1ccff99620c92dca0da3",
+  "repo_revision": "542e9241d3d26059b9e8dd75e1d537b94f275859",
+  "method": "offline overlay on verified private ARM export; no Docker rebuild",
+  "arm_resizer_sha256": "698d0e21be1395fd876685a516bc55bf021847261a33ce56a00122332dd8696b",
+  "changed_files": {
+    "usr/local/sbin/ga36-expand-roms": {
+      "sha256": "67443d78dc9f2f0f4d83dd50cb207bbdd3440a4ed66f5a7223fc90bb7738db5c",
+      "mode": "0o755"
+    },
+    "usr/local/sbin/ga36-fatresize": {
+      "sha256": "698d0e21be1395fd876685a516bc55bf021847261a33ce56a00122332dd8696b",
+      "mode": "0o755"
+    },
+    "usr/share/darkos-ga36/sources/fatresize/COPYING": {
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+      "mode": "0o644"
+    },
+    "usr/share/darkos-ga36/sources/fatresize/build.sh": {
+      "sha256": "7bd73c9ee0d0a9932ea58ba5359c0e91e549436dc13d4ef24d5bb8f5d3d74b34",
+      "mode": "0o644"
+    },
+    "usr/share/darkos-ga36/sources/fatresize/config.h": {
+      "sha256": "fc80dfcd150037a03c5327520101b252ed03aca850065a8e45d74e3099a891ab",
+      "mode": "0o644"
+    },
+    "usr/share/darkos-ga36/sources/fatresize/fatresize.c": {
+      "sha256": "5207cc207390effb857b31f5b36cceb507b8f371c8473dc2a0252aaf9c5eddb1",
+      "mode": "0o644"
+    },
+    "usr/share/darkos-ga36/sources/fatresize/ga36.patch": {
+      "sha256": "f45cfcba99591074e63386d0f9f7b517941fab21036702db8a1204e902bf3a10",
+      "mode": "0o644"
+    },
+    "usr/share/darkos-ga36/sources/fatresize/source-lock.txt": {
+      "sha256": "5cc07af41d0ccdedf35a5709352c368a6a0048808d915b76ef0efe6671e48e09",
+      "mode": "0o644"
+    },
+    "etc/systemd/system/emulationstation.service.d/display.conf": {
+      "sha256": "e1ae0287a0e64a0b400e41f74b60a61582710f67b443f3f3d48e0b4b654a6021",
+      "mode": "0o644"
+    },
+    "etc/systemd/system/ga36-display-brightness.service": {
+      "sha256": "caec9622961d8f51deafdd9336650f0986c16da027d0fc118e886f461cf4a244",
+      "mode": "0o644"
+    },
+    "etc/systemd/system/ga36-recovery-select.service.d/display.conf": {
+      "sha256": "a6c707ed9cb191f05eacee8afe38ffd4b0e9bd256ab5e66def4b0b089405c9f4",
+      "mode": "0o644"
+    },
+    "usr/local/bin/ga36-display": {
+      "sha256": "44003f19fce60ce03bf496d1ae99aff8fdf79a9d00759675ebc6ed73a4918aab",
+      "mode": "0o755"
+    },
+    "usr/local/sbin/ga36-diagnostics": {
+      "sha256": "f5df2d2e55433e0b519739191fb713b28e6a8875c0243763acaf445d0e326061",
+      "mode": "0o755"
+    }
+  },
+  "corrected_export_sha256": "a6f0a678dcd864af50c47e9388b0da032107563f72d5fbbc63b456383c24c506"
+}

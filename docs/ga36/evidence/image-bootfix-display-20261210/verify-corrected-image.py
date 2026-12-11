@@ -1,0 +1,45 @@
+import hashlib,json,os,pathlib,subprocess,sys
+base=pathlib.Path('/home/lcunha/ga36-build/bootfix-display-20261210-r2')
+build=pathlib.Path(next(x.split('=',1)[1] for x in (base/'image-build.log').read_text().splitlines() if x.startswith('BUILD_DIRECTORY=')))
+root=build/'root'
+provenance=json.loads((base/'build-provenance.json').read_text())
+manifest=json.loads((build/'image-manifest.json').read_text())
+assert manifest['rootfs_input_sha256']==provenance['corrected_export_sha256']
+assert '.dockerenv' in manifest['removed_container_markers']
+for marker in ('.dockerenv','run/.containerenv','run/systemd/container'):
+    assert not (root/marker).exists() and not (root/marker).is_symlink()
+    result=subprocess.run(['debugfs','-R','stat /'+marker,str(build/'root.ext4')],capture_output=True,text=True,check=True)
+    assert 'File not found' in result.stderr, (marker,result.stderr)
+checks=[]
+for name,expected in provenance['changed_files'].items():
+    current=root/name
+    assert hashlib.sha256(current.read_bytes()).hexdigest()==expected['sha256'],name
+    assert oct(current.stat().st_mode & 0o777)==expected['mode'],name
+    data=subprocess.check_output(['debugfs','-R','cat /'+name,str(build/'root.ext4')],stderr=subprocess.DEVNULL)
+    assert hashlib.sha256(data).hexdigest()==expected['sha256'],name
+    checks.append(name)
+# Never output credentials or their hashes. Only confirm preservation.
+assert (root/'etc/shadow').read_bytes()==(base/'root/etc/shadow').read_bytes()
+assert (root/'etc/systemd/system/multi-user.target.wants/ga36-display-brightness.service').is_symlink()
+enabled=subprocess.check_output(['debugfs','-R','stat /etc/systemd/system/multi-user.target.wants/ga36-display-brightness.service',str(build/'root.ext4')],stderr=subprocess.DEVNULL,text=True)
+assert 'symlink' in enabled and 'ga36-display-brightness.service' in enabled
+with (base/'systemd-validation.txt').open('w') as log:
+    subprocess.run(['qemu-arm-static','-L',str(root),str(root/'usr/bin/systemd-analyze'),'--root='+str(root),'--man=no','verify',
+                    'multi-user.target','emulationstation.service','ga36-recovery-select.service','ga36-recovery-console.service',
+                    'ga36-display-brightness.service','ga36-expand-roms.service','ga36-audio.service','ga36-diagnostics.service','getty@tty2.service'],
+                   stdout=log,stderr=subprocess.STDOUT,check=True)
+# Safe information query against the existing virtual test file, never a device.
+virtual=pathlib.Path('/home/lcunha/ga36-build/fat64-20261210/expand64-2hwppx3l/disk.img')
+assert virtual.is_file()
+with (base/'resizer-info.txt').open('w') as log:
+    subprocess.run(['qemu-arm-static','-L',str(root),str(root/'usr/local/sbin/ga36-fatresize'),'-i','-n','2',str(virtual)],stdout=log,stderr=subprocess.STDOUT,check=True)
+assert '60252225536' in (base/'resizer-info.txt').read_text()
+workspace=pathlib.Path('/mnt/c/Users/Luiz Henrique/Documents/Codex/2026-12-08/referenced-chatgpt-conversation-this-is-an')
+subprocess.run(['python3',str(workspace/'work/verify-image-path.py'),str(build)],check=True)
+report={'status':'PASS-offline','rootfs_changed_files_verified_in_ext4':checks,
+        'container_markers_absent_in_ext4':True,'recovery_credentials_preserved':True,
+        'brightness_service_enabled_in_ext4':True,'arm_systemd_verify':'PASS',
+        'arm_resizer_on_virtual_file':'PASS-info-only-same-binary-as-64GB-test',
+        'physical_card_accessed':False,'hardware_boot_test':'pending'}
+(build/'correction-validation.json').write_text(json.dumps(report,indent=2)+'\n')
+print(json.dumps(report,indent=2))

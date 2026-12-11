@@ -1,0 +1,6 @@
+ga36-fatresize 1.1.0-ga36.1 (20261210)
+part(start=4456448, end=122138623, length=117682176)
+FAT: fat32
+Cur size: 60252225536
+Min size: 151201280
+Max size: 62534975488
