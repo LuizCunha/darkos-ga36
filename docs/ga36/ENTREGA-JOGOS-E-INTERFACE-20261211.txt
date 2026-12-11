@@ -1,0 +1,65 @@
+Entrega: recuperação de jogos e itens 2 a 4 — 11/12/2026
+
+Jogos:
+C:/Users/Luiz Henrique/Desktop/projeto_firmware/ga36-lab/jogos-extraidos-20261211/EASYROMS
+21953 arquivos, 6462792091 bytes (jogos, mídias, listas, BIOS e saves existentes).
+Plataformas do MVP: NES/Famicom, SNES/SFC, GB/GBC, GBA, Mega Drive, PS1.
+Não foram extraídas plataformas fora do MVP, como PSP e Dreamcast.
+MBR do original tem assinatura c35a; FAT32 é legível no offset 1732268032.
+mcopy/mdir usaram esse offset, sem montar o cartão e sem reparar MBR.
+SHA256 original antes/depois, idêntico:
+d702509e83a279e8db196f133eb672d1268e22edfa16af720744918b2ffe4484
+Manifesto local contém tamanho e SHA256 de cada arquivo; jogos/BIOS/mídias
+não foram incluídos no Git. Não houve download desses conteúdos.
+Copiar conteúdo de EASYROMS para a partição de jogos após expansão inicial.
+Os arquivos acompanhantes de PS1 devem ser mantidos juntos. Extensões
+encontradas incluem NES/ZIP, SFC/SMC/ZIP, GB/ZIP e PS1 CHD/PBP/CUE/BIN.
+Integridade lógica e compatibilidade de cada jogo ainda dependem de testes.
+
+Nova imagem para Rufus:
+C:/Users/Luiz Henrique/Desktop/projeto_firmware/ga36-lab/images/runtime-panel2-20261211/darkos-ga36-panel2-brilho-audio-pt-20261211.img
+Tamanho: 4294967296 bytes.
+SHA256: 725446b17e7a13be459d785c6e983bc51a7edaf675b61aae91d96beb08b31389
+Revisão de código: ae1181d.
+
+Item 2 — brilho e bateria:
+- Menu Start > Tela e bateria, brilho direto no sysfs, passos de 10% e
+  mínimo um nível aceso; nenhuma dependência de brightnessctl.
+- Reaplicada identificação type=Battery no frontend; estado desconhecido
+  não vira 0%; Charging é diferente de Full.
+- Indicador e aviso no frontend em <=15% sem carga, rearmado em >=20% ou
+  durante carga. Sem aviso sobreposto a jogos ou desligamento forçado.
+- Persistência de brilho usa systemd-backlight existente; testar no aparelho.
+
+Item 3 — áudio:
+- Menu Start > Configurações de som > Saída de áudio permite alto-falante
+  ou fones. Seleção manual porque o DTS não declara detecção do conector.
+- Botões físicos de volume mantidos. Volume e Speaker Switch fazem parte
+  do estado ALSA salvo no desligamento normal; restauração não aplica 30%
+  por cima de um estado existente. Falha de gravação preserva estado anterior.
+
+Item 4 — português:
+- Catálogo pt complementado para novos controles, bateria e erros de jogos.
+- Corrigidos erros de sintaxe herdados que msgfmt detectou no catálogo.
+  Verificação final sem erros fatais; avisos restantes são metadados de
+  tradução ausentes no cabeçalho herdado.
+- Inicialização efetiva em ARM registrou GA36 locale: MENU PRINCIPAL.
+- RetroArch continua user_language=7, português brasileiro.
+
+Validação:
+- Testes ARM de brilho mínimo/máximo/entrada inválida, bateria baixa/carga/
+  estado ausente; 3 testes Python de energia; 7 testes de áudio e 3 novos
+  testes de saída/persistência; regra udev aprovada com modo 0644.
+- Frontend recompilado preservando patch gráfico e suporte Mesa GLES1.
+- Rootfs final iniciou menu 25 s com pasta vazia e 25 s com fixture, parou
+  normalmente e confirmou idioma. Fixture não incluída na imagem.
+- Hashes, arquivos alterados, links, modos, partições, boot preservado,
+  gzip e cópia Windows verificados. Gerado apenas panel2 para poupar espaço.
+- FN + Start, Select=8, volume físico e ausência do teste de 90 s mantidos.
+
+Limites: testes emulados não comprovam ajuste físico de brilho, precisão da
+bateria, fones ou persistência no aparelho. Não esgotar a bateria para testar
+o aviso: o limite foi verificado com dados simulados.
+Backup original e cartão físico não foram alterados. Antes do Rufus, guardar
+saves e jogos atuais: regravar substitui o cartão. Imagem privada com
+credenciais de recuperação preservadas, não publicada no GitHub.
