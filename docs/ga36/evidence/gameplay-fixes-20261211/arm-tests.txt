@@ -1,0 +1,8 @@
+PASS: player reads, saves and reloads ES mapping five times via actual /etc path; Select/Start/FN preserved
+PASS: player reads, saves and reloads ES mapping five times via actual /etc path; Select/Start/FN preserved
+PASS: 9 systems; new save directories isolated; legacy launches and FN + Start preserved; paths with spaces and invalid scope checked
+GA36 performance logs: /home/player/.local/state/ga36-performance/session-783cfcnj
+GA36 performance logs: /home/player/.local/state/ga36-performance/session-8xf7mq1v
+GA36 performance logs: /root/.local/state/ga36-performance/session-842xhuqu
+PASS: ARM telemetry samples; 4 MiB log cap; exit status; SIGTERM forwarded; no policy writes
+PASS: opt-in marker invokes telemetry and preserves scoped profile and ROM with spaces

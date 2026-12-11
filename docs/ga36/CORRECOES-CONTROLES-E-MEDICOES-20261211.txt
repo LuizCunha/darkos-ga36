@@ -1,0 +1,46 @@
+Controles, laboratório FAT32 e medições — 11/12/2026
+
+Controles
+O fork lê e grava /etc/emulationstation/es_input.cfg. A imagem agora cria
+um link desse caminho para /home/player/.emulationstation/es_input.cfg,
+arquivo já existente e gravável pelo player. Alterados Dockerfile de controles
+e compositor offline. Arquivo existente inesperado não é sobrescrito.
+Select=8, Start=9, FN=10 preservados. Teste em contêiner ARM com usuário player:
+10 ciclos de escrita/releitura, em dois processos independentes, aprovados.
+Esse teste verifica persistência/permissões; retorno físico com SDL ainda pendente.
+
+FAT32
+Experimento isolado, não instalado no firmware. Arquivos regulares de 128 MiB,
+sem mount, loop ou dispositivos. Reproduz dirty bit no byte 65, backup limpo
+e desvio de dois clusters no FSInfo. Exige diagnóstico exato de fsck 4.2 e
+preserva cópia integral antes da alteração. Limita alterações ao byte dirty e
+contadores FSInfo já validados pelo código existente. Save recuperado com hash
+idêntico; segunda verificação não altera o volume. Cluster órfão e geometria
+de backup inconsistente recusados sem alterações.
+NÃO habilita reparo automático no console e não corrige o cartão atual.
+Para teste: python3 board/ga36/integration/tests/test-reset-lab.py --work-dir DIR
+Requer Linux, dosfstools e mtools. DIR deve ser pasta de laboratório com espaço.
+
+Medições preparadas
+Marcador opcional /roms/DESEMPENHO.txt aciona ga36-measure-run pelo lançador.
+Sem marcador, permanece a execução direta de RetroArch. Com marcador, adiciona
+--verbose e registra saída (até 4 MiB), saída do processo, CPU/proc, frequências
+CPU/GPU e temperatura quando legíveis. Amostras a cada 2 s, até 15 min; o jogo
+continua depois desse prazo. Guarda até cinco sessões e encaminha sinais.
+Dados em /home/player/.local/state/ga36-performance/session-*/. Não escreve
+relatórios na FAT32. Sem troca de governor, overclock, frameskip ou áudio.
+O log detalhado permite conferir renderer/refresh quando o RetroArch os expõe;
+não é uma medição direta de tempo de cada quadro. A amostragem tem custo e deve
+ser comparada a uma sessão sem marcador no teste físico.
+Testes ARM: limite de log, amostras, SIGTERM/retorno143, saída normal, marcador,
+perfil de saves, caminho com espaços e lançador antigo passaram.
+
+Próximo teste no aparelho
+Após gerar e gravar uma nova imagem, testar retorno ao menu cinco vezes,
+persistência dos controles após desligamento normal e uma sessão de 2 minutos
+por jogo (SNES e GBA), com e sem marcador. Recuperar os logs antes de nova
+gravação. O marcador não foi criado no cartão nesta etapa.
+
+Nenhum comando desta etapa acessou o cartão. Não foi gerada nova imagem.
+Testes feitos em arquivos de laboratório e contêiner sem rede/dispositivos.
+Evidências em evidence/gameplay-fixes-20261211.
