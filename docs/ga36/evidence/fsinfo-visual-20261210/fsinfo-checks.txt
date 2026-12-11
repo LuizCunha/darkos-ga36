@@ -1,0 +1,57 @@
+fsck.fat 4.2 (2021-01-31)
+/home/lcunha/ga36-build/fsinfo-tests-cpnas9hn/clean.fat: 3 files, 2050/258078 clusters
+fsck.fat 4.2 (2021-01-31)
+Free cluster summary wrong (256029 vs. really 256028)
+  Auto-correcting.
+
+Leaving filesystem unchanged.
+/home/lcunha/ga36-build/fsinfo-tests-cpnas9hn/drift-1.fat: 3 files, 2050/258078 clusters
+fsck.fat 4.2 (2021-01-31)
+/home/lcunha/ga36-build/fsinfo-tests-cpnas9hn/drift-1.fat: 3 files, 2050/258078 clusters
+FSInfo free-count normalized; FAT and data were not repaired
+fsck.fat 4.2 (2021-01-31)
+/home/lcunha/ga36-build/fsinfo-tests-cpnas9hn/drift-1.fat: 3 files, 2050/258078 clusters
+fsck.fat 4.2 (2021-01-31)
+Free cluster summary wrong (256027 vs. really 256028)
+  Auto-correcting.
+
+Leaving filesystem unchanged.
+/home/lcunha/ga36-build/fsinfo-tests-cpnas9hn/drift--1.fat: 3 files, 2050/258078 clusters
+fsck.fat 4.2 (2021-01-31)
+/home/lcunha/ga36-build/fsinfo-tests-cpnas9hn/drift--1.fat: 3 files, 2050/258078 clusters
+FSInfo free-count normalized; FAT and data were not repaired
+fsck.fat 4.2 (2021-01-31)
+/home/lcunha/ga36-build/fsinfo-tests-cpnas9hn/drift--1.fat: 3 files, 2050/258078 clusters
+fsck.fat 4.2 (2021-01-31)
+Reclaimed 1 unused cluster (512 bytes).
+Free cluster summary wrong (256029 vs. really 256028)
+  Auto-correcting.
+
+Leaving filesystem unchanged.
+/home/lcunha/ga36-build/fsinfo-tests-cpnas9hn/orphan.fat: 3 files, 2050/258078 clusters
+fsck.fat 4.2 (2021-01-31)
+There are differences between boot sector and its backup.
+This is mostly harmless. Differences: (offset:original/backup)
+  65:01/00
+  Not automatically fixing this.
+Dirty bit is set. Fs was not properly unmounted and some data may be corrupt.
+ Automatically removing dirty bit.
+Free cluster summary wrong (256029 vs. really 256028)
+  Auto-correcting.
+
+Leaving filesystem unchanged.
+/home/lcunha/ga36-build/fsinfo-tests-cpnas9hn/dirty.fat: 3 files, 2050/258078 clusters
+fsck.fat 4.2 (2021-01-31)
+FSINFO sector has bad magic number(s):
+  Offset 0: 0x21444142 != expected 0x41615252
+  Auto-correcting it.
+Free cluster summary uninitialized (should be 256028)
+
+Leaving filesystem unchanged.
+/home/lcunha/ga36-build/fsinfo-tests-cpnas9hn/bad-signature.fat: 3 files, 2050/258078 clusters
+fsck.fat 4.2 (2021-01-31)
+Free cluster summary wrong (256029 vs. really 256028)
+  Auto-correcting.
+
+Leaving filesystem unchanged.
+/home/lcunha/ga36-build/fsinfo-tests-cpnas9hn/bad-backup.fat: 3 files, 2050/258078 clusters

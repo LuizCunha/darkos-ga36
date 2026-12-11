@@ -1,0 +1,40 @@
+Correção restrita de FSInfo FAT32 — 10/12/2026
+
+A falha do segundo boot ocorreu ANTES do resize: fsck.vfat -n retornou 1
+por contador de clusters livres divergente. EmulationStation foi bloqueado.
+
+ga36-expand-roms agora aceita somente a saída completa de fsck.fat 4.2
+contendo um único diagnóstico de contador divergente. Força LC_ALL=C e -n.
+Qualquer aviso adicional, idioma/formato inesperado, versão diferente,
+erro estrutural ou código diferente de 1 impede escrita e expansão.
+Confere coerência da contagem com clusters usados/totais, geometria FAT32,
+boot primário/backup e assinaturas FSInfo. Reconfere os setores antes de gravar.
+
+Somente os quatro bytes do contador na FSInfo primária e seus quatro bytes
+na cópia reserva podem ser alterados. Grava os setores originais em JSON na
+raiz Linux antes da atualização, sincroniza e verifica o resultado; exige
+novo fsck -n com saída 0 antes de prosseguir. FATs, cadeias, diretórios e
+dados não são reparados automaticamente. O chamador mantém as verificações
+de identidade do layout, rótulo e ausência de montagem antes de chegar aqui.
+Backup local: /var/lib/darkos-ga36/fsinfo-last-correction.json.
+
+PASS em arquivos virtuais, fsck ARM32 via QEMU:
+- Volume limpo não alterado; divergência +1 e -1 corrigida somente nos campos
+  previstos; hash do save preservado e repetição sem escrita adicional.
+- Cluster órfão, dirty bit, assinatura FSInfo inválida e backup inválido
+  recusados sem alterar os arquivos de teste.
+- Fluxo com contador divergente seguido de expansão na geometria real de
+  62.534.975.488 bytes: FAT final 60.252.225.536 bytes, hashes de saves/jogo,
+  MBR e sentinelas preservados, nova escrita/leitura e fsck final aprovados.
+
+Testes: board/ga36/integration/tests/test-fsinfo.py e test-expand64.py
+com --stale-fsinfo e --fsck-command apontando ao fsck ARM da imagem.
+Evidências: docs/ga36/evidence/fsinfo-visual-20261210/.
+Não houve acesso ou alteração do cartão nesta etapa. A próxima imagem
+precisa incorporar a correção; o cartão conectado ainda contém a versão anterior.
+Normalização não é transacional contra perda de energia. Não permite
+reparação genérica de corrupção nem dispensa o teste físico posterior.
+
+Fonte consultada para o diagnóstico e campo atualizado:
+https://raw.githubusercontent.com/dosfstools/dosfstools/v4.2/src/fat.c
+https://raw.githubusercontent.com/dosfstools/dosfstools/v4.2/src/boot.c

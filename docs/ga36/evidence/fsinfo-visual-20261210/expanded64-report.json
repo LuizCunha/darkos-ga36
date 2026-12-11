@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "directory": "/home/lcunha/ga36-build/visual-test-20261210/expand64-zdtm9kif",
+  "disk_bytes": 62534975488,
+  "partition_bytes": 60253274112,
+  "fat_bytes": 60252225536,
+  "reserved_bytes": 1048576,
+  "resizer": [
+    "qemu-arm-static",
+    "-L",
+    "/home/lcunha/ga36-build/bootfix-display-20261210-r2/image-debian-ft88uksr/root",
+    "/home/lcunha/ga36-build/bootfix-display-20261210-r2/image-debian-ft88uksr/root/usr/local/sbin/ga36-fatresize"
+  ],
+  "payload_sha256": "b4100020e16d90f93d36619c1ba8419db66a3b3ad704475d1af86438d0040842",
+  "stale_fsinfo_corrected": true,
+  "allocated_disk_bytes": 151183360,
+  "checks": [
+    "exact physical-card geometry in sparse regular file",
+    "ARM or native resizer as requested",
+    "MBR growth and retry plan",
+    "boot/root sentinels and other MBR entries preserved",
+    "long filename and nested save hashes preserved",
+    "empty file preserved",
+    "write/read after expansion",
+    "fsck.vfat clean after resize and new file"
+  ],
+  "limitations": [
+    "No physical card accessed",
+    "Kernel partx refresh and boot service not exercised"
+  ]
+}

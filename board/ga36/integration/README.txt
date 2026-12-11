@@ -4,7 +4,9 @@ A expansão localiza o disco que contém /, exige a partição root 1 ext4 no
 layout GA36 e a partição 2 FAT32 EASYROMS. Recusa partições extras,
 redução de tamanho e volumes montados. Salva o MBR original em
 /var/lib/darkos-ga36/mbr-before-expand.bin. Executa fsck.vfat -n antes/depois;
-não repara automaticamente um volume danificado. Reserva menos de 2 MiB
+não repara automaticamente um volume danificado. A única exceção é a
+normalização estrita do contador FSInfo após diagnóstico isolado e validação
+dos setores; veja docs/ga36/CORRECAO-FSINFO-20261210.txt. Reserva menos de 2 MiB
 no final do FAT para acomodar arredondamento do libparted.
 
 O serviço é exigido por roms.mount. A entrada EASYROMS no fstab usa pass=0,

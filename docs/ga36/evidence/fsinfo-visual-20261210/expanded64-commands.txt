@@ -1,0 +1,28 @@
+mkfs.vfat -F 32 -n EASYROMS /home/lcunha/ga36-build/visual-test-20261210/expand64-zdtm9kif/games.fat
+mkfs.fat 4.2 (2021-01-31)
+mmd -i /home/lcunha/ga36-build/visual-test-20261210/expand64-zdtm9kif/games.fat ::/saves ::/saves/subfolder ::/nes
+mcopy -i /home/lcunha/ga36-build/visual-test-20261210/expand64-zdtm9kif/games.fat /home/lcunha/ga36-build/visual-test-20261210/expand64-zdtm9kif/payload.bin '::/saves/subfolder/save with long filename.srm'
+mcopy -i /home/lcunha/ga36-build/visual-test-20261210/expand64-zdtm9kif/games.fat /home/lcunha/ga36-build/visual-test-20261210/expand64-zdtm9kif/payload.bin '::/nes/test game.bin'
+mcopy -i /home/lcunha/ga36-build/visual-test-20261210/expand64-zdtm9kif/games.fat /home/lcunha/ga36-build/visual-test-20261210/expand64-zdtm9kif/empty ::/saves/empty.dat
+fsck.fat 4.2 (2021-01-31)
+Free cluster summary wrong (482357 vs. really 482356)
+  Auto-correcting.
+
+Leaving filesystem unchanged.
+/home/lcunha/ga36-build/visual-test-20261210/expand64-zdtm9kif/games.fat: 7 files, 8198/490554 clusters
+fsck.fat 4.2 (2021-01-31)
+/home/lcunha/ga36-build/visual-test-20261210/expand64-zdtm9kif/games.fat: 7 files, 8198/490554 clusters
+FSInfo free-count normalized; FAT and data were not repaired
+qemu-arm-static -L /home/lcunha/ga36-build/bootfix-display-20261210-r2/image-debian-ft88uksr/root /home/lcunha/ga36-build/bootfix-display-20261210-r2/image-debian-ft88uksr/root/usr/local/sbin/ga36-fatresize -n 2 -s 60252225536 /home/lcunha/ga36-build/visual-test-20261210/expand64-zdtm9kif/disk.img
+ga36-fatresize 1.1.0-ga36.1 (20261210)
+part(start=4456448, end=122138623, length=117682176)
+fatlabel /home/lcunha/ga36-build/visual-test-20261210/expand64-zdtm9kif/grown.fat EASYROMS
+fsck.fat 4.2 (2021-01-31)
+/home/lcunha/ga36-build/visual-test-20261210/expand64-zdtm9kif/grown.fat: 7 files, 8198/14681308 clusters
+mcopy -i /home/lcunha/ga36-build/visual-test-20261210/expand64-zdtm9kif/grown.fat '::/saves/subfolder/save with long filename.srm' /home/lcunha/ga36-build/visual-test-20261210/expand64-zdtm9kif/restored-0.bin
+mcopy -i /home/lcunha/ga36-build/visual-test-20261210/expand64-zdtm9kif/grown.fat '::/nes/test game.bin' /home/lcunha/ga36-build/visual-test-20261210/expand64-zdtm9kif/restored-1.bin
+mcopy -i /home/lcunha/ga36-build/visual-test-20261210/expand64-zdtm9kif/grown.fat ::/saves/empty.dat /home/lcunha/ga36-build/visual-test-20261210/expand64-zdtm9kif/restored-empty
+mcopy -i /home/lcunha/ga36-build/visual-test-20261210/expand64-zdtm9kif/grown.fat /home/lcunha/ga36-build/visual-test-20261210/expand64-zdtm9kif/payload.bin '::/saves/new save after expansion.srm'
+mcopy -i /home/lcunha/ga36-build/visual-test-20261210/expand64-zdtm9kif/grown.fat '::/saves/new save after expansion.srm' /home/lcunha/ga36-build/visual-test-20261210/expand64-zdtm9kif/new-save
+fsck.fat 4.2 (2021-01-31)
+/home/lcunha/ga36-build/visual-test-20261210/expand64-zdtm9kif/grown.fat: 8 files, 12295/14681308 clusters

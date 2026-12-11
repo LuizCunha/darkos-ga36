@@ -1,6 +1,6 @@
 #!/usr/bin/python3
 """Grow only the known GA36 EASYROMS partition on the current root disk."""
-import json, os, pathlib, stat, struct, subprocess
+import json, os, pathlib, re, stat, struct, subprocess
 
 def run(*args):
     return subprocess.check_output(args, text=True).strip()
@@ -40,6 +40,101 @@ def grow_partition(disk, expected_mbr, disk_bytes):
         if f.read(512) != grown:
             raise IOError('MBR verification failed')
 
+def counter_only_error(result, games):
+    """Accept only the complete, pinned fsck -n diagnostic for one cached count."""
+    lines = [line.strip() for line in result.stdout.splitlines() if line.strip()]
+    if result.returncode != 1 or len(lines) != 5:
+        raise RuntimeError('FAT check failed; not an isolated free-count discrepancy')
+    header = re.fullmatch(r'fsck\.fat 4\.2 \(2021-01-31\)', lines[0])
+    count = re.fullmatch(r'Free cluster summary wrong \((\d+) vs\. really (\d+)\)', lines[1])
+    summary = re.fullmatch(re.escape(str(games)) + r': \d+ files, (\d+)/(\d+) clusters', lines[4])
+    if not (header and count and summary and lines[2] == 'Auto-correcting.'
+            and lines[3] == 'Leaving filesystem unchanged.'):
+        raise RuntimeError('FAT check has additional or unrecognized errors; refusing writes')
+    old, new = map(int, count.groups())
+    used, total = map(int, summary.groups())
+    if not (old != new and 0 <= new <= total and used <= total and new == total-used):
+        raise RuntimeError('Inconsistent free-cluster diagnostic')
+    return old, new, total
+
+def normalize_free_count(games, old, new, clusters, backup_dir):
+    """Update only four cached FSInfo bytes in each validated reserved copy."""
+    with games.open('rb') as f:
+        boot = f.read(512)
+        if len(boot) != 512 or boot[510:] != b'\x55\xaa':
+            raise RuntimeError('Invalid FAT boot sector')
+        bps, spc, reserved, fats = struct.unpack_from('<HBHB', boot, 11)
+        root_entries = struct.unpack_from('<H', boot, 17)[0]
+        short_total = struct.unpack_from('<H', boot, 19)[0]
+        fat16 = struct.unpack_from('<H', boot, 22)[0]
+        total, fat_sectors = struct.unpack_from('<II', boot, 32)
+        flags, version = struct.unpack_from('<HH', boot, 40)
+        info, backup_boot = struct.unpack_from('<HH', boot, 48)
+        if (bps != 512 or spc not in (1,2,4,8,16,32,64,128) or fats != 2
+                or root_entries or short_total or fat16 or flags or version
+                or not 0 < info < backup_boot < backup_boot+info < reserved
+                or total <= reserved+fats*fat_sectors or fat_sectors == 0):
+            raise RuntimeError('Unsupported FAT32 geometry; refusing count update')
+        actual_clusters = (total-reserved-fats*fat_sectors)//spc
+        if actual_clusters != clusters or clusters < 65525 or fat_sectors*512//4 < clusters+2:
+            raise RuntimeError('FAT cluster geometry does not match fsck')
+        f.seek(backup_boot*512); backup = f.read(512)
+        if len(backup) != 512 or backup[11:64] != boot[11:64] or backup[510:] != b'\x55\xaa':
+            raise RuntimeError('Backup FAT boot geometry differs')
+        sectors = {}
+        for offset in (info*512, (backup_boot+info)*512):
+            f.seek(offset); data = f.read(512)
+            if (len(data) != 512 or struct.unpack_from('<I', data, 0)[0] != 0x41615252
+                    or struct.unpack_from('<I', data, 484)[0] != 0x61417272
+                    or struct.unpack_from('<I', data, 508)[0] != 0xaa550000):
+                raise RuntimeError('Invalid FSInfo signature; refusing count update')
+            sectors[offset] = data
+        if struct.unpack_from('<I', sectors[info*512], 488)[0] != old:
+            raise RuntimeError('FSInfo changed since fsck')
+    backup_dir.mkdir(parents=True, exist_ok=True)
+    record = {'volume':str(games), 'old_count':old, 'new_count':new,
+              'sectors':{str(offset):data.hex() for offset,data in sectors.items()}}
+    # Persist evidence before the first metadata write; never a general fsck repair.
+    tmp = backup_dir/'fsinfo-last-correction.json.tmp'
+    with tmp.open('w') as f:
+        json.dump(record, f); f.write('\n'); f.flush(); os.fsync(f.fileno())
+    tmp.replace(backup_dir/'fsinfo-last-correction.json')
+    with games.open('r+b', buffering=0) as f:
+        if f.read(512) != boot:
+            raise RuntimeError('Boot sector changed before FSInfo update')
+        for offset,data in sectors.items():
+            f.seek(offset)
+            if f.read(512) != data:
+                raise RuntimeError('FSInfo changed before update')
+        for offset,data in sectors.items():
+            f.seek(offset+488)
+            if f.write(struct.pack('<I',new)) != 4:
+                raise IOError('Short FSInfo write')
+        os.fsync(f.fileno())
+        for offset,data in sectors.items():
+            expected = data[:488]+struct.pack('<I',new)+data[492:]
+            f.seek(offset)
+            if f.read(512) != expected:
+                raise IOError('FSInfo verification failed')
+
+def check_fat(games, state, fsck_command=('fsck.vfat',)):
+    env = dict(os.environ, LC_ALL='C')
+    def inspect():
+        result = subprocess.run([*fsck_command, '-n', str(games)], stdin=subprocess.DEVNULL,
+                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env=env)
+        print(result.stdout, end='', flush=True)
+        return result
+    result = inspect()
+    if result.returncode == 0:
+        return False
+    old, new, clusters = counter_only_error(result, games)
+    normalize_free_count(games, old, new, clusters, state)
+    if inspect().returncode != 0:
+        raise RuntimeError('FAT still fails verification after isolated count update')
+    print('FSInfo free-count normalized; FAT and data were not repaired', flush=True)
+    return True
+
+
 def main():
     if os.geteuid() != 0:
         raise RuntimeError('Root required')
@@ -74,8 +169,9 @@ def main():
     if not backup.exists():
         with backup.open('xb') as f:
             f.write(mbr); f.flush(); os.fsync(f.fileno())
-    # Refuse a damaged filesystem; never run automatic repair here.
-    subprocess.run(['fsck.vfat', '-n', str(games)], check=True)
+    # Only the isolated FSInfo count discrepancy may be normalized.
+    # Structural errors still block startup; never invoke general automatic repair.
+    check_fat(games, state)
     grow_partition(disk, mbr, disk_bytes)
     # Retry kernel update and filesystem growth even after an interrupted run.
     subprocess.run(['partx', '-u', '--nr', '2', str(disk)], check=True)
@@ -99,7 +195,7 @@ def main():
     final_bytes = struct.unpack_from('<I', final_boot, 32)[0] * bps
     if not 0 <= actual-final_bytes < 2*1024*1024:
         raise RuntimeError('FAT size verification failed')
-    subprocess.run(['fsck.vfat', '-n', str(games)], check=True)
+    check_fat(games, state)
     os.sync()
     (state/'expand-last.json').write_text(json.dumps({'disk':str(disk), 'old_sectors':old, 'new_sectors':new})+'\n')
     print('EASYROMS expansion verified', old, new, flush=True)

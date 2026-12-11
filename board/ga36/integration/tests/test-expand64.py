@@ -1,14 +1,17 @@
 """Integration test: regular sparse files only, no loop devices or mounts."""
-import argparse, hashlib, json, os, pathlib, runpy, shlex, struct, subprocess, tempfile
+import argparse, contextlib, hashlib, json, os, pathlib, runpy, shlex, struct, subprocess, tempfile
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--repo', required=True)
 parser.add_argument('--resizer', required=True, help='Command, optionally prefixed by qemu-arm-static -L ROOT')
 parser.add_argument('--work-dir', required=True)
+parser.add_argument('--stale-fsinfo', action='store_true')
+parser.add_argument('--fsck-command', default='fsck.vfat')
 args = parser.parse_args()
 repo = pathlib.Path(args.repo)
 plan = runpy.run_path(str(repo/'board/ga36/integration/overlay/usr/local/sbin/ga36-expand-roms'))['plan']
 grow_partition = runpy.run_path(str(repo/'board/ga36/integration/overlay/usr/local/sbin/ga36-expand-roms'))['grow_partition']
+check_fat = runpy.run_path(str(repo/'board/ga36/integration/overlay/usr/local/sbin/ga36-expand-roms'))['check_fat']
 copy_sparse = runpy.run_path(str(repo/'board/ga36/image/assemble.py'))['copy_sparse']
 work = pathlib.Path(tempfile.mkdtemp(prefix='expand64-', dir=args.work_dir))
 disk, fat = work/'disk.img', work/'games.fat'
@@ -35,6 +38,15 @@ paths = ['::/saves/subfolder/save with long filename.srm', '::/nes/test game.bin
 for name in paths: run('mcopy', '-i', fat, payload, name)
 empty = work/'empty'; empty.touch()
 run('mcopy', '-i', fat, empty, '::/saves/empty.dat')
+if args.stale_fsinfo:
+    with fat.open('r+b') as f:
+        boot = f.read(512)
+        offset = struct.unpack_from('<H', boot, 48)[0]*512+488
+        f.seek(offset); count = struct.unpack('<I', f.read(4))[0]
+        f.seek(offset); f.write(struct.pack('<I', count+1))
+with (work/'commands.log').open('a') as log, contextlib.redirect_stdout(log):
+    corrected = check_fat(fat, work/'state', shlex.split(args.fsck_command))
+assert corrected == args.stale_fsinfo
 with disk.open('xb') as f:
     f.truncate(total); f.write(mbr)
     f.seek(4096); f.write(b'BOOT-PRESERVE')
@@ -72,7 +84,8 @@ with disk.open('rb') as src, grown_fat.open('xb') as dst:
             dst.write(data); a += len(data)
         pos = b
 run('fatlabel', grown_fat, 'EASYROMS')
-run('fsck.vfat', '-n', grown_fat)
+with (work/'commands.log').open('a') as log, contextlib.redirect_stdout(log):
+    check_fat(grown_fat, work/'state', shlex.split(args.fsck_command))
 for index, name in enumerate(paths):
     restored = work/f'restored-{index}.bin'
     run('mcopy', '-i', grown_fat, name, restored)
@@ -82,10 +95,11 @@ assert (work/'restored-empty').stat().st_size == 0
 run('mcopy', '-i', grown_fat, payload, '::/saves/new save after expansion.srm')
 run('mcopy', '-i', grown_fat, '::/saves/new save after expansion.srm', work/'new-save')
 assert hashlib.sha256((work/'new-save').read_bytes()).hexdigest() == expected
-run('fsck.vfat', '-n', grown_fat)
+with (work/'commands.log').open('a') as log, contextlib.redirect_stdout(log):
+    check_fat(grown_fat, work/'state', shlex.split(args.fsck_command))
 report = dict(status='PASS', directory=str(work), disk_bytes=total, partition_bytes=new*512,
               fat_bytes=fat_bytes, reserved_bytes=new*512-fat_bytes,
-              resizer=resizer, payload_sha256=expected,
+              resizer=resizer, payload_sha256=expected, stale_fsinfo_corrected=corrected,
               allocated_disk_bytes=disk.stat().st_blocks*512,
               checks=['exact physical-card geometry in sparse regular file', 'ARM or native resizer as requested',
                       'MBR growth and retry plan', 'boot/root sentinels and other MBR entries preserved',
