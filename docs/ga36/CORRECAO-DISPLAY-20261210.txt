@@ -1,0 +1,69 @@
+Correção da preparação do display — 10/12/2026
+
+Nenhum cartão, disco físico ou backup original foi alterado. Nenhuma nova
+imagem de instalação foi gerada. Somente arquivos do projeto, fixtures de
+testes e uma cópia da raiz ARM32 anterior foram usados.
+
+Evidência já recuperada do primeiro boot:
+- lima inicializou no DRM minor 0 (GPU); sun4i-drm no minor 1 (saída).
+- card1-DSI-1 estava connected e anunciava modo 640x480.
+- O driver jd9366 concluiu prepare e o kernel criou framebuffer fb0.
+- Brilho solicitado 1, máximo 10 (10%); brilho físico não confirmado.
+- EmulationStation não iniciou devido à falha da expansão de EASYROMS.
+
+Não foi comprovado que a escolha automática da SDL causou a tela preta.
+O código SDL 2.32.4 já busca saídas DRM com conectores e modos. O teste
+fixo de card0 do firmware, porém, não comprovava que a tela estava pronta.
+RetroArch 1.20.0 também percorre dispositivos até encontrar recursos,
+conector e encoder; sua configuração KMS foi preservada.
+
+Implementação em board/ga36/display (commit 01245dd):
+- Camada final após boot-review; substitui o teste card0 e o ExecStart
+  pelos comandos ga36-display launch/recovery.
+- Seleção do único painel DSI conectado, 640x480, nó de caractere acessível;
+  aguarda até 15 segundos por prontidão e registra erro/seleção no journal.
+- SDL_KMSDRM_DEVICE_INDEX é definido dinamicamente; DRM master continua
+  exigido. Não fixa card1 nem confunde o índice de renderização com saída.
+- RECOVERY.txt, falha de montagem de /roms, autenticação, OnFailure,
+  OnSuccess e proteção durante desligamento permanecem preservados.
+- Primeiro boot sem preferência salva: eleva brilho abaixo de 50% para
+  pelo menos 50% após a restauração do systemd-backlight. Marca inicialização;
+  próximos boots e preferências salvas não são sobrescritos.
+- Diagnósticos incluem escolha DRM, brilho real/solicitado, bl_power,
+  framebuffer, terminal ativo e journal dos serviços de display/recuperação.
+- A camada recusa base sem a correção de expansão ga36-fatresize.
+
+Validação efetivamente executada:
+python3 board/ga36/display/tests/test-display.py
+  PASS: 16 testes, fixtures de arquivos regulares.
+PYTHONHOME=[root ARM]/usr qemu-arm-static -L [root ARM]
+  [root ARM]/usr/bin/python3.13 board/ga36/display/tests/test-display.py
+  PASS: os mesmos 16 testes com Python ARM32 do firmware.
+cp -a --reflink=auto [root ARM] /home/lcunha/ga36-build/display-20261210/root
+  Overlay aplicado só à cópia; entradas e scripts conferidos.
+systemctl --root=[cópia] enable ga36-display-brightness.service
+  Apenas cria link de habilitação na cópia; não inicia serviço no Ubuntu.
+qemu-arm-static -L [root ARM] [root ARM]/usr/bin/systemd-analyze
+  --root=[cópia] --man=no verify multi-user.target emulationstation.service
+  ga36-recovery-select.service ga36-recovery-console.service
+  ga36-display-brightness.service ga36-expand-roms.service
+  ga36-diagnostics.service getty@tty2.service
+  PASS: saída 0, sem avisos. Validação estática, não boot emulado.
+sh -n [cópia]/usr/local/sbin/ga36-diagnostics
+  PASS; variável de seleção também encontrada na biblioteca SDL instalada.
+
+Comandos completos com caminhos reais: evidence/display-20261210/executed-validation.sh.
+Relatórios nativo/ARM, grafo systemd e SHA256: evidence/display-20261210/.
+Script reproduzível parametrizado: board/ga36/display/tests/validate-root.sh.
+
+Limites e próxima imagem:
+Não foram testados pixels, DRM master real, EGL/GBM, temporização ou brilho
+físico. Nenhuma troca de perfil panel1/panel2 ou parâmetro elétrico foi feita.
+O teste no console continua necessário; correções de software preparadas
+não equivalem a tela fisicamente confirmada.
+A próxima imagem deve reconstruir expansion/integration e demais camadas,
+aplicar display por último e usar assemble.py atualizado (sem .dockerenv).
+As imagens antigas não contêm estas correções. Build Docker completo não
+executado nesta etapa; a integração WSL apresentou distro proxy exit status 1.
+
+Referências técnicas e ordem de build em board/ga36/display/README.txt.

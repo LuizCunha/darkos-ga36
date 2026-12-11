@@ -1,0 +1,1 @@
+Created symlink /home/lcunha/ga36-build/display-20261210/root/etc/systemd/system/multi-user.target.wants/ga36-display-brightness.service → /etc/systemd/system/ga36-display-brightness.service.

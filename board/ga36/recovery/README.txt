@@ -27,3 +27,7 @@ sucesso com a senha gerada sem registra-la nos logs. A proposta inicial de
 autologin administrativo foi rejeitada e nao foi aplicada.
 As imagens contem boot pessoal e credenciais locais: nao publica-las.
 Somente receitas e testes sem segredos entram no Git.
+Atualização de 10/12/2026: aplicar board/ga36/display como camada final.
+Ela substitui a checagem fixa de card0 por seleção do painel DSI e prepara
+o brilho do primeiro boot. Ver display/README.txt e o relatório
+docs/ga36/CORRECAO-DISPLAY-20261210.txt antes de gerar a próxima imagem.

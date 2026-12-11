@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-10",
+  "status": "PASS-offline",
+  "implementation_commit": "01245dd",
+  "native_tests": 16,
+  "arm32_qemu_tests": 16,
+  "systemd_verify_exit": 0,
+  "systemd_version": "257.13-1~deb13u1",
+  "sdl_version": "2.32.4+dfsg-1",
+  "selector_sha256": "44003f19fce60ce03bf496d1ae99aff8fdf79a9d00759675ebc6ed73a4918aab",
+  "validated_root": "/home/lcunha/ga36-build/display-20261210/root",
+  "physical_card_accessed": false,
+  "new_image_generated": false,
+  "physical_display_verified": false,
+  "docker_build_executed": false
+}

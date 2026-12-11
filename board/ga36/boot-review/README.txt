@@ -41,3 +41,7 @@ Primeiro teste no aparelho quando houver cartao separado:
 6. Testar brilho, bateria e desligamento seguro; salvar logs antes de trocar painel.
 Se nao houver tela, nao concluir que o boot funcionou: avaliar a outra variante
 com procedimento controlado e, se necessario, diagnostico serial apropriado.
+Atualização de 10/12/2026: aplicar board/ga36/display como camada final.
+Ela substitui a checagem fixa de card0 por seleção do painel DSI e prepara
+o brilho do primeiro boot. Ver display/README.txt e o relatório
+docs/ga36/CORRECAO-DISPLAY-20261210.txt antes de gerar a próxima imagem.

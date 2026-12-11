@@ -1,0 +1,26 @@
+test_ambiguous_panels_fail (__main__.DisplayTests.test_ambiguous_panels_fail) ... ok
+test_delayed_panel_and_bounded_timeout (__main__.DisplayTests.test_delayed_panel_and_bounded_timeout) ... ok
+test_disconnected_or_missing_mode_is_not_ready (__main__.DisplayTests.test_disconnected_or_missing_mode_is_not_ready) ... ok
+test_existing_brightness_and_saved_preference_preserved (__main__.DisplayTests.test_existing_brightness_and_saved_preference_preserved) ... ok
+test_first_boot_brightness_and_user_changes (__main__.DisplayTests.test_first_boot_brightness_and_user_changes) ... ok
+test_gpu_card0_does_not_hide_panel_card1 (__main__.DisplayTests.test_gpu_card0_does_not_hide_panel_card1) ... ok
+test_hdmi_is_not_internal_panel (__main__.DisplayTests.test_hdmi_is_not_internal_panel) ... ok
+test_invalid_backlight_does_not_mark_initialized (__main__.DisplayTests.test_invalid_backlight_does_not_mark_initialized) ... ok
+test_launch_passes_selected_device_and_propagates_failure (__main__.DisplayTests.test_launch_passes_selected_device_and_propagates_failure) ... {"connector": "card1-DSI-1", "device": "/tmp/tmpu0cdszq7/dev/card1", "event": "display-selected", "index": 1, "internal": true, "modes": ["640x480"], "status": "connected", "usable": true}
+ok
+test_missing_or_inaccessible_node (__main__.DisplayTests.test_missing_or_inaccessible_node) ... ok
+test_missing_status_file (__main__.DisplayTests.test_missing_status_file) ... ok
+test_normal_boot_does_not_switch_to_recovery (__main__.DisplayTests.test_normal_boot_does_not_switch_to_recovery) ... {"connector": "card1-DSI-1", "device": "/tmp/tmpl7etxgdz/dev/card1", "event": "display-ready", "index": 1, "internal": true, "modes": ["640x480"], "status": "connected", "usable": true}
+ok
+test_panel_on_card0_and_card12 (__main__.DisplayTests.test_panel_on_card0_and_card12) ... ok
+test_recovery_flag_overrides_ready_display (__main__.DisplayTests.test_recovery_flag_overrides_ready_display) ... {"event": "recovery-console", "reason": "RECOVERY.txt requested"}
+ok
+test_recovery_on_missing_roms_or_display (__main__.DisplayTests.test_recovery_on_missing_roms_or_display) ... {"event": "recovery-console", "reason": "EASYROMS not mounted"}
+{"event": "recovery-console", "reason": "No panel"}
+ok
+test_saved_brightness_without_device_id_is_preserved (__main__.DisplayTests.test_saved_brightness_without_device_id_is_preserved) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.069s
+
+OK
