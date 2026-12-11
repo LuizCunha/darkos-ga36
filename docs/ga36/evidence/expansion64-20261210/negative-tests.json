@@ -4,27 +4,27 @@
     {
       "case": "wrong-partition",
       "returncode": 1,
-      "output": "GA36 requires explicit partition 2\nga36-fatresize 1.1.0-ga36.1 (20261210)",
+      "output": "ga36-fatresize 1.1.0-ga36.1 (20261210)\n\n                                                            \n0%\t(time left 00:00)GA36 requires explicit partition 2\nped_device_get(/home/lcunha/ga36-build/fat64-20261210/expand64-2hwppx3l/disk.img)\nped_device_open()",
       "allocated_extents_unchanged": true
     },
     {
       "case": "shrink",
       "returncode": 1,
-      "output": "Unsafe or unsupported FAT growth geometry\nga36-fatresize 1.1.0-ga36.1 (20261210)\npart(start=4456448, end=122138623, length=117682176)",
+      "output": "ga36-fatresize 1.1.0-ga36.1 (20261210)\n\n                                                            \n0%\t(time left 00:00)Unsafe or unsupported FAT growth geometry\nped_device_get(/home/lcunha/ga36-build/fat64-20261210/expand64-2hwppx3l/disk.img)\nped_device_open()\nped_disk_new()\nped_disk_get_partition(2)\npart(start=4456448, end=122138623, length=117682176)\nped_geometry_new(4456448)\nped_geometry_duplicate()\nped_geometry_init(4456448, 3932160)\nsnap_to_boundaries()\nped_file_system_open()\nconstraint_intersect_and_destroy()",
       "allocated_extents_unchanged": true
     },
     {
-      "case": "past-boundary",
+      "case": "past-partition-boundary",
       "returncode": 1,
-      "output": "Invalid or out-of-device size\nga36-fatresize 1.1.0-ga36.1 (20261210)\npart(start=4456448, end=122138623, length=117682176)",
+      "output": "ga36-fatresize 1.1.0-ga36.1 (20261210)\n\n                                                            \n0%\t(time left 00:00)Invalid or out-of-device size\nped_device_get(/home/lcunha/ga36-build/fat64-20261210/expand64-2hwppx3l/disk.img)\nped_device_open()\nped_disk_new()\nped_disk_get_partition(2)\npart(start=4456448, end=122138623, length=117682176)\nped_geometry_new(4456448)",
       "allocated_extents_unchanged": true
     },
     {
       "case": "unaligned",
       "returncode": 1,
-      "output": "Invalid or out-of-device size\nga36-fatresize 1.1.0-ga36.1 (20261210)\npart(start=4456448, end=122138623, length=117682176)",
+      "output": "ga36-fatresize 1.1.0-ga36.1 (20261210)\n\n                                                            \n0%\t(time left 00:00)Invalid or out-of-device size\nped_device_get(/home/lcunha/ga36-build/fat64-20261210/expand64-2hwppx3l/disk.img)\nped_device_open()\nped_disk_new()\nped_disk_get_partition(2)\npart(start=4456448, end=122138623, length=117682176)\nped_geometry_new(4456448)",
       "allocated_extents_unchanged": true
     }
   ],
-  "arm_fsck": "fsck.fat 4.2 (2021-01-31)\n/home/lcunha/ga36-build/fat64-20261210/expand64-lxehosyq/grown.fat: 8 files, 12295/14681308 clusters"
+  "arm_fsck": "fsck.fat 4.2 (2021-01-31)\n/home/lcunha/ga36-build/fat64-20261210/expand64-2hwppx3l/grown.fat: 8 files, 12295/14681308 clusters"
 }

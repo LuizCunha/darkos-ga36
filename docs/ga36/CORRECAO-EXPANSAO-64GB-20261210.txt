@@ -42,17 +42,26 @@ apt-get update -qq
 apt-get install -y --no-install-recommends libparted-dev
 git clone https://github.com/ya-mouse/fatresize.git [diretório local de testes]
 sh board/ga36/integration/fatresize/build.sh [saída ARM local]
-  CC=arm-linux-gnueabihf-gcc; _FILE_OFFSET_BITS=64;
-  headers libparted Ubuntu 3.4; bibliotecas ARM do rootfs Debian;
+  CC=arm-linux-gnueabihf-gcc; _FILE_OFFSET_BITS=64; _TIME_BITS=64;
+  headers e bibliotecas libparted Debian 3.6-5+deb13u1 ARM;
   link cruzado permite símbolos das bibliotecas resolvidos pelo libc do alvo.
 python3 board/ga36/integration/tests/test-expand.py
 python3 board/ga36/integration/tests/test-expand64.py --repo [repo] --work-dir
   /home/lcunha/ga36-build/fat64-20261210 --resizer
   'qemu-arm-static -L /home/lcunha/ga36-build/image-debian-u1k1cyo4/root
   /home/lcunha/ga36-build/fat64-20261210/ga36-fatresize'
-python3 [workspace]/work/check-resizer-rejections.py
+python3 board/ga36/integration/tests/test-resizer-rejections.py
+  --report /home/lcunha/ga36-build/fat64-20261210/final-arm-test.json
+  --arm-root /home/lcunha/ga36-build/image-debian-u1k1cyo4/root
+  --output /home/lcunha/ga36-build/fat64-20261210/negative-tests.json
 
 Limites: teste não comprova partx/udev do kernel do console, consumo máximo de
 RAM no aparelho, resistência à perda de energia ou painel físico. A operação
 continua não transacional. Não remover alimentação durante expansão real.
 Evidências técnicas e SHA256 em docs/ga36/evidence/expansion64-20261210.
+
+Compilação e teste final completos: evidence/expansion64-20261210/compile-and-test.sh.
+Comandos de manipulação do FAT: evidence/expansion64-20261210/commands.txt.
+A exibição de progresso também foi exercitada com time_t de 64 bits.
+Nenhuma nova imagem de instalação foi gerada nesta etapa; as imagens anteriores
+ainda contêm o redimensionador antigo. Gerar nova imagem antes do próximo flash.

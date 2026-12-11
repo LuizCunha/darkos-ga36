@@ -1,6 +1,6 @@
 {
   "status": "PASS",
-  "directory": "/home/lcunha/ga36-build/fat64-20261210/expand64-lxehosyq",
+  "directory": "/home/lcunha/ga36-build/fat64-20261210/expand64-2hwppx3l",
   "disk_bytes": 62534975488,
   "partition_bytes": 60253274112,
   "fat_bytes": 60252225536,
@@ -9,7 +9,11 @@
     "qemu-arm-static",
     "-L",
     "/home/lcunha/ga36-build/image-debian-u1k1cyo4/root",
-    "/home/lcunha/ga36-build/fat64-20261210/ga36-fatresize"
+    "/home/lcunha/ga36-build/fat64-20261210/ga36-fatresize",
+    "-p",
+    "-v",
+    "-v",
+    "-v"
   ],
   "payload_sha256": "b4100020e16d90f93d36619c1ba8419db66a3b3ad704475d1af86438d0040842",
   "allocated_disk_bytes": 151183360,

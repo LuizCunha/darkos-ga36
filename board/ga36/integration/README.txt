@@ -21,17 +21,28 @@ EASYROMS estiver montada. Inclui kernel, journal, input, ALSA, DRM,
 brilho e bateria. Não captura teclas nem copia ROMs, saves ou credenciais.
 Logs podem conter caminhos e identificadores do dispositivo.
 
-Testes: tests/test-expand.py usa arquivos regulares, nunca dispositivos.
-Requer python3, parted, dosfstools, mtools e fatresize. Há Dockerfile.test
-ARM32 para repetir o teste com as ferramentas Debian da imagem.
-tests/check-integration.sh valida unidades em container, sintaxe, recusa
-ante raiz incompatível, retenção e bloqueio de exportação sem montagem.
+Testes atuais (10/12/2026):
+ tests/test-expand.py: valida layouts, preservação do MBR e repetição.
+ tests/test-expand64.py: geometria exata do cartão de 62.534.975.488 bytes,
+ em arquivo esparso. Requer Python3, dosfstools, mtools e ga36-fatresize.
+ --repo aponta para a raiz deste repositório; --work-dir para pasta de testes;
+ --resizer recebe o comando nativo ou QEMU com as bibliotecas ARM do rootfs.
+ tests/test-resizer-rejections.py verifica recusa sem escrita de operações
+ inseguras e fsck ARM. --report é o JSON produzido pelo teste de 64 GB,
+ --arm-root a raiz extraída ARM e --output o JSON de resultado.
+ tests/check-integration.sh valida unidades e diagnósticos em container.
 
-PASS: Ubuntu nativo e Debian ARM32 emulado, crescimento 4 GiB -> 6 GiB de
-imagem virtual, FAT32 1.875 GiB -> ~3.875 GiB, hash do save preservado,
-fsck limpo, quatro layouts inválidos recusados, boot/root preservados.
-A unidade foi validada estaticamente; ainda não houve boot no GA36.
-Atualização da tabela no kernel com root montada e hardware continuam pendentes.
+PASS em QEMU ARM32: FAT32 1,875 GiB -> 60.252.225.536 bytes, hashes de
+saves/jogo sintéticos preservados, nomes longos/subpastas, nova escrita,
+fsck nativo/ARM limpo. MBR preservado exceto tamanho de p2; sentinelas de
+boot/root intactas. Código, licença e patch do redimensionador em fatresize/.
+O wrapper cresce só FAT32 dentro de p2 e não grava a tabela de partições.
+A rotina Python altera apenas o campo de tamanho de p2 após validar o MBR.
+
+O primeiro boot físico ocorreu, mas falhou no redimensionador anterior.
+A correção ainda exige nova imagem e teste no aparelho; atualização da
+tabela no kernel e recuperação após falta de energia não foram simuladas.
+Relatório: docs/ga36/CORRECAO-EXPANSAO-64GB-20261210.txt.
 
 Reproduzir camada:
  docker buildx build --platform linux/arm/v7 --load -t darkos-ga36:integration-prototype .

@@ -10,5 +10,5 @@ patch -s -d "$tmp" -p1 < "$source_dir/ga36.patch"
 parted_cflags=${PARTED_CFLAGS-$(pkg-config --cflags libparted)}
 parted_libs=${PARTED_LIBS--lparted-fs-resize $(pkg-config --libs libparted)}
 # Compiler flag variables intentionally undergo word splitting, as in make.
-${CC:-cc} ${CFLAGS:--O2} -D_FILE_OFFSET_BITS=64 $parted_cflags -I"$tmp" \
+${CC:-cc} ${CFLAGS:--O2} -D_FILE_OFFSET_BITS=64 -D_TIME_BITS=64 $parted_cflags -I"$tmp" \
     "$tmp/fatresize.c" ${LDFLAGS:-} $parted_libs -ldl -o "$output"

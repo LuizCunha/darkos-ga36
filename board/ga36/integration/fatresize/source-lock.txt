@@ -7,3 +7,5 @@ Explicit whole-disk path; no partition-name inference. Exact sector arithmetic.
 The caller validates GA36 layout, unmounted state and fsck before invocation.
 Build: sh build.sh /absolute/path/to/ga36-fatresize
 Requires compiler, pkg-config, patch, libparted-dev; large file offsets enabled.
+Source SHA256: 5207cc207390effb857b31f5b36cceb507b8f371c8473dc2a0252aaf9c5eddb1
+ARM validation: Debian libparted 3.6-5+deb13u1 headers and libraries; _TIME_BITS=64 and _FILE_OFFSET_BITS=64.

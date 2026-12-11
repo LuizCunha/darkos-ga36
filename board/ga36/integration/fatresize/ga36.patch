@@ -1,5 +1,5 @@
 diff --git a/fatresize.c b/fatresize.c
-index cdc2640..aec8cd4 100644
+index cdc2640..e5cd84f 100644
 --- a/fatresize.c
 +++ b/fatresize.c
 @@ -137,84 +137,17 @@ static PedSector get_size(char *s) {
@@ -94,6 +94,17 @@ index cdc2640..aec8cd4 100644
  }
  
  static void resize_handler(PedTimer *timer, void *ctx) {
+@@ -242,8 +175,8 @@ static void resize_handler(PedTimer *timer, void *ctx) {
+     if (timer->state_name) {
+       printf("%s... ", timer->state_name);
+     }
+-    printf("%0.f%%\t(time left %.2ld:%.2ld)", 100.0 * timer->frac,
+-           tctx->predicted_time_left / 60, tctx->predicted_time_left % 60);
++    printf("%0.f%%\t(time left %.2lld:%.2lld)", 100.0 * timer->frac,
++           (long long)(tctx->predicted_time_left / 60), (long long)(tctx->predicted_time_left % 60));
+ 
+     fflush(stdout);
+   }
 @@ -459,8 +392,6 @@ int main(int argc, char **argv) {
    PedPartition *part;
    PedTimer *timer = NULL;

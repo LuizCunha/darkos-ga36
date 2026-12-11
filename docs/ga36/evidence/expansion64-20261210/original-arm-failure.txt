@@ -1,0 +1,2 @@
+Bug: Assertion (ped_geometry_test_sector_inside(range, *sector)) at fatresize.c:347 in function snap() failed.
+qemu: uncaught target signal 6 (Aborted) - core dumped
