@@ -1,0 +1,139 @@
+#!/usr/bin/python3
+"""Select the GA36 internal display from connected DRM outputs, not card order."""
+import argparse
+import json
+import os
+from pathlib import Path
+import re
+import stat
+import subprocess
+import sys
+import time
+
+DRM = Path('/sys/class/drm')
+DEV = Path('/dev/dri')
+BACKLIGHT = Path('/sys/class/backlight/backlight')
+STATE = Path('/var/lib/darkos-ga36/display-brightness-initialized')
+
+def readable(path):
+    try:
+        return path.read_text().strip()
+    except OSError:
+        return None
+
+def usable_node(path):
+    try:
+        return stat.S_ISCHR(path.stat().st_mode) and os.access(path, os.R_OK | os.W_OK)
+    except OSError:
+        return False
+
+def outputs(drm=DRM, dev=DEV, usable=usable_node):
+    result = []
+    for connector in sorted(drm.glob('card*-*')):
+        match = re.fullmatch(r'card([0-9]{1,2})-(.+)', connector.name)
+        if not match:
+            continue
+        index, name = int(match[1]), match[2]
+        node = dev / ('card' + match[1])
+        modes = (readable(connector / 'modes') or '').splitlines()
+        result.append({'connector': connector.name, 'index': index,
+                       'device': str(node), 'status': readable(connector / 'status'),
+                       'modes': modes, 'usable': usable(node),
+                       'internal': re.fullmatch(r'DSI-[0-9]+', name) is not None})
+    return result
+
+def choose(candidates):
+    panels = [p for p in candidates if p['internal'] and p['status'] == 'connected'
+              and '640x480' in p['modes'] and p['usable']]
+    if len(panels) > 1:
+        raise RuntimeError('Multiple usable GA36 DSI panels; refusing an ambiguous selection')
+    return panels[0] if panels else None
+
+def wait_panel(timeout, scan=outputs, clock=time.monotonic, sleep=time.sleep):
+    deadline = clock() + timeout
+    while True:
+        candidates = scan()
+        selected = choose(candidates)
+        if selected:
+            return selected
+        remaining = deadline - clock()
+        if remaining <= 0:
+            raise RuntimeError('No accessible connected DSI panel with 640x480 mode: ' +
+                               json.dumps(candidates, sort_keys=True))
+        sleep(min(0.25, remaining))
+
+def launch_environment(panel, inherited):
+    env = dict(inherited)
+    env['SDL_VIDEODRIVER'] = 'kmsdrm'
+    env['SDL_KMSDRM_DEVICE_INDEX'] = str(panel['index'])
+    # Keep DRM master enforcement enabled; do not hide permissions failures.
+    env['SDL_KMSDRM_REQUIRE_DRM_MASTER'] = '1'
+    return env
+
+def log(event, **details):
+    print(json.dumps({'event': event, **details}, sort_keys=True), file=sys.stderr, flush=True)
+
+def initialize_brightness(backlight=BACKLIGHT, marker=STATE,
+                          saved=Path('/var/lib/systemd/backlight')):
+    maximum = int((backlight/'max_brightness').read_text())
+    current = int((backlight/'brightness').read_text())
+    if maximum <= 0 or not 0 <= current <= maximum:
+        raise RuntimeError('Invalid backlight range')
+    # Respect previous initialization and the user's systemd-saved setting.
+    saved_setting = (saved/'backlight:backlight').exists() or any(saved.glob('*:backlight:backlight'))
+    changed = False
+    if not marker.exists() and not saved_setting:
+        target = max(1, (maximum + 1)//2)
+        if current < target:
+            (backlight/'brightness').write_text(str(target)+'\n')
+            current = int((backlight/'brightness').read_text())
+            if current != target:
+                raise RuntimeError('Backlight initialization did not take effect')
+            changed = True
+    if not marker.exists():
+        marker.parent.mkdir(parents=True, exist_ok=True)
+        marker.write_text('First boot brightness initialized or saved setting preserved.\n')
+    return {'raw': current, 'maximum': maximum, 'changed': changed,
+            'saved_setting_preserved': saved_setting}
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('action', choices=['status', 'check', 'launch', 'recovery', 'initialize-brightness'])
+    parser.add_argument('--timeout', type=int, choices=range(0, 31), default=15)
+    args = parser.parse_args()
+    if args.action == 'status':
+        print(json.dumps({'outputs': outputs(), 'brightness': readable(BACKLIGHT/'brightness'),
+                          'actual_brightness': readable(BACKLIGHT/'actual_brightness'),
+                          'max_brightness': readable(BACKLIGHT/'max_brightness'),
+                          'bl_power': readable(BACKLIGHT/'bl_power')}))
+        return
+    if args.action == 'initialize-brightness':
+        log('brightness', **initialize_brightness())
+        return
+    if args.action == 'recovery':
+        reason = None
+        if Path('/roms/RECOVERY.txt').exists():
+            reason = 'RECOVERY.txt requested'
+        elif subprocess.run(['mountpoint', '-q', '/roms']).returncode:
+            reason = 'EASYROMS not mounted'
+        else:
+            try:
+                log('display-ready', **wait_panel(args.timeout))
+            except RuntimeError as exc:
+                reason = str(exc)
+        if reason:
+            log('recovery-console', reason=reason)
+            os.execv('/usr/bin/chvt', ['chvt', '2'])
+        return
+    panel = wait_panel(args.timeout)
+    log('display-selected', **panel)
+    if args.action == 'launch':
+        os.execve('/opt/emulationstation/emulationstation', ['emulationstation'],
+                  launch_environment(panel, os.environ))
+
+if __name__ == '__main__':
+    try:
+        main()
+    except (OSError, ValueError, RuntimeError) as exc:
+        log('display-error', message=str(exc))
+        sys.exit(1)

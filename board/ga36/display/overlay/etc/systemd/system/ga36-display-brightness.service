@@ -1,0 +1,15 @@
+[Unit]
+Description=Initialize visible GA36 backlight on first boot
+Wants=systemd-backlight@backlight:backlight.service
+After=systemd-backlight@backlight:backlight.service
+Before=emulationstation.service ga36-recovery-select.service
+ConditionPathExists=/sys/class/backlight/backlight/brightness
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+UMask=0022
+ExecStart=/usr/local/bin/ga36-display initialize-brightness
+
+[Install]
+WantedBy=multi-user.target
