@@ -1,0 +1,13 @@
+Select, FN + Start e boot direto — 11/12/2026
+Perfis conferidos tanto no repositório quanto no rootfs da imagem panel2
+anterior: Select=8, Start=9, FN=10; RetroArch hotkey=10 e exit=9.
+Não há Select ausente nos perfis padrão. Não remapear Select para FN.
+Usuário confirmou saída com FN + Start; mapeamento será preservado.
+O cartão em uso pode conter configuração refeita no menu: não foi lido.
+Resposta física do Select não foi inferida nem comprovada por esta auditoria.
+
+Nova composição usa --visual-test ausente. O arquivo visual-test-enabled
+não será criado, portanto ConditionPathExists impede o teste de 90 segundos.
+Serviço diagnóstico permanece disponível, sem bloquear a inicialização.
+Volume físico será instalado e habilitado pelo compositor, conforme 71f4489.
+Nenhuma alteração do kernel ou dos perfis de botões nesta etapa.

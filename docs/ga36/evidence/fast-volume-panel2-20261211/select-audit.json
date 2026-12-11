@@ -1,0 +1,10 @@
+{
+  "select_es": 8,
+  "select_retroarch": 8,
+  "start": 9,
+  "fn_hotkey": 10,
+  "exit": "FN + Start",
+  "physical_select_test": "pending",
+  "physical_exit": "confirmed by user",
+  "profile_changed": false
+}
