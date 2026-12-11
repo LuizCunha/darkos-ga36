@@ -1,0 +1,44 @@
+Imagem panel2 — Master System, Game Gear e Game Boy Color — 11/12/2026
+
+Arquivo Windows:
+C:/Users/Luiz Henrique/Desktop/projeto_firmware/ga36-lab/images/extra-systems-panel2-20261211/darkos-ga36-panel2-novos-consoles-20261211.img
+Tamanho: 4294967296 bytes (4 GiB).
+SHA256: b8685a5fd1dd1c3ec2cf0787f5b6fa4a0e5f8a24a05ee0ae5c93b31453259864
+Revisão de implementação: 96793e7.
+
+Novas entradas no menu, além das seis existentes:
+Master System: /roms/mastersystem, .sms/.zip, PicoDrive.
+Game Gear: /roms/gamegear, .gg/.zip, PicoDrive.
+Game Boy Color: /roms/gbc, .gbc/.zip, Gambatte.
+Extensões maiúsculas também aceitas. Núcleos já compilados foram reutilizados.
+Nenhum jogo, BIOS ou fixture de teste incluído na imagem.
+
+Saves dos novos sistemas ficam em /roms/saves/<sistema>, e estados em
+/roms/states/<sistema>. Isso evita conflito entre nomes iguais de jogos.
+Game Boy continua aceitando GBC na pasta antiga; nada foi movido. Se mover
+um jogo já usado para /roms/gbc, copiar seu save conscientemente para o novo
+diretório, sem sobrescrever outro save por engano.
+
+Mantidos: FN + Start, Select=8, volume físico, brilho, bateria, saída manual
+de fones, português, expansão FAT32 e boot sem padrão de cores de 90 s.
+
+Validação:
+- Núcleos ARM com programas mínimos criados localmente: 125 quadros cada,
+  callbacks de vídeo/áudio, serialização e restauração de estado aprovados.
+- RetroArch ARM real: 120 quadros por programa, encerramento sem erro com
+  drivers nulos, sem placa de vídeo/som ou cartão conectado ao contêiner.
+- Lançador: argumentos, espaços em caminhos, escopo inválido, saves separados
+  e retrocompatibilidade; perfis não substituem controles ou hotkeys.
+- Rootfs final: menu em português, pasta vazia e fixtures dos novos sistemas,
+  encerramento normal e permissões do player. Fixtures só no contêiner.
+- Nove entradas XML e três pastas FAT conferidas no arquivo final; hashes,
+  partições, região de boot, bibliotecas, gzip e cópia Windows verificados.
+
+Limites: não é teste de desempenho. A frequência FPS informada pelos núcleos
+é nominal. Vídeo, som, controles, jogos reais e persistência no aparelho
+continuam pendentes de validação física.
+
+Cartão, backup original e jogos extraídos não foram alterados. A imagem
+anterior foi preservada. Antes de Rufus, guardar jogos e saves: a gravação
+substitui o cartão. Imagem privada com credenciais anteriores preservadas;
+apenas código e evidências técnicas enviados ao GitHub.

@@ -1,0 +1,2 @@
+empty exit=124
+fixture exit=124
