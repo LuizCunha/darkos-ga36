@@ -14,10 +14,21 @@ case "$scope:$1" in
 esac
 [ -f "$core" ] && [ -f "$2" ] || exit 66
 mkdir -p /roms/saves /roms/states /roms/screenshots
+# A marker opts into measurements for the next hardware session.
+runner=/usr/bin/retroarch
+if [ -f /roms/DESEMPENHO.txt ]; then
+ runner=/usr/local/bin/ga36-measure-run
+fi
+run_core() {
+ if [ "$runner" = /usr/bin/retroarch ]; then
+  exec /usr/bin/retroarch "$@"
+ fi
+ exec "$runner" /usr/bin/retroarch "$@"
+}
 if [ -n "$scope" ]; then
  profile="/etc/retroarch/ga36/$scope.cfg"
  [ -f "$profile" ] || exit 66
  mkdir -p "/roms/saves/$scope" "/roms/states/$scope"
- exec /usr/bin/retroarch --config /home/player/.config/retroarch/retroarch.cfg --appendconfig "$profile" -L "$core" "$2"
+ run_core --config /home/player/.config/retroarch/retroarch.cfg --appendconfig "$profile" -L "$core" "$2"
 fi
-exec /usr/bin/retroarch --config /home/player/.config/retroarch/retroarch.cfg -L "$core" "$2"
+run_core --config /home/player/.config/retroarch/retroarch.cfg -L "$core" "$2"

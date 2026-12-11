@@ -46,3 +46,5 @@ RUN chmod 644 /etc/systemd/system/emulationstation.service /etc/emulationstation
     mkdir -p /roms/bios /roms/saves /roms/states /roms/screenshots /roms/nes /roms/snes /roms/gb /roms/gba /roms/megadrive /roms/psx /roms/mastersystem /roms/gamegear /roms/gbc && \
     systemctl enable emulationstation.service && visudo -cf /etc/sudoers.d/ga36-power
 RUN chmod 644 /etc/retroarch/ga36/*.cfg
+
+RUN chmod 755 /usr/local/bin/ga36-measure-run

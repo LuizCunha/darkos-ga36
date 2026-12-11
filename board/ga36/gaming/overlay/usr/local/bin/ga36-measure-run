@@ -1,0 +1,60 @@
+#!/usr/bin/python3
+"""Opt-in, bounded gameplay telemetry. Never changes CPU/GPU policy or inputs."""
+import json,os,signal,subprocess,sys,threading,time
+from pathlib import Path
+LIMIT=4*1024*1024
+def snapshot(pid):
+    data={'elapsed_monotonic':time.monotonic(),'pid':pid}
+    patterns=['/sys/devices/system/cpu/cpufreq/policy*/scaling_cur_freq',
+              '/sys/devices/system/cpu/cpufreq/policy*/scaling_governor',
+              '/sys/class/devfreq/*/cur_freq','/sys/class/thermal/thermal_zone*/temp',
+              '/sys/class/drm/card*-*/modes']
+    import glob
+    for pattern in patterns:
+        for name in glob.glob(pattern):
+            try:data[name]=Path(name).read_text()[:2048].strip()
+            except OSError:pass
+    for name in [f'/proc/{pid}/stat','/proc/stat','/proc/meminfo']:
+        try:data[name]=Path(name).read_text()[:4096].strip()
+        except OSError:pass
+    return data
+def main():
+    if len(sys.argv)<2 or sys.argv[1]!="/usr/bin/retroarch": return 64
+    base=Path.home()/'.local/state/ga36-performance'
+    base.mkdir(parents=True,exist_ok=True,mode=0o700)
+    # Keep five previous sessions; only directories created by this helper.
+    import shutil
+    sessions=sorted((p for p in base.glob('session-*') if p.is_dir() and not p.is_symlink()), key=lambda p:p.stat().st_mtime_ns)
+    for p in sessions[:-4]:
+        if (p/'ga36-session.json').is_file():shutil.rmtree(p)
+    import tempfile
+    dest=Path(tempfile.mkdtemp(prefix='session-',dir=base))
+    command=sys.argv[1:]
+    if command[0]!='/usr/bin/retroarch':return 64
+    command=command+['--verbose']
+    (dest/'ga36-session.json').write_text(json.dumps({'argv':command,'sample_seconds':2,
+       'sample_limit':450,'log_byte_limit':LIMIT,'clock_ticks':os.sysconf('SC_CLK_TCK'),
+       'hardware_policy_changed':False},indent=2)+'\n')
+    child=subprocess.Popen(command,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+    def forward(sig,frame):
+        if child.poll() is None:child.send_signal(sig)
+    for sig in (signal.SIGTERM,signal.SIGINT,signal.SIGHUP):signal.signal(sig,forward)
+    def drain():
+        with (dest/'retroarch.log').open('wb') as log:
+            count=0
+            while True:
+                chunk=child.stdout.read(8192)
+                if not chunk:break
+                remaining=max(0,LIMIT-count)
+                log.write(chunk[:remaining]);count+=min(remaining,len(chunk))
+    thread=threading.Thread(target=drain,daemon=True);thread.start()
+    with (dest/'samples.jsonl').open('w') as samples:
+        for _ in range(450):
+            samples.write(json.dumps(snapshot(child.pid))+'\n');samples.flush()
+            try:child.wait(timeout=2);break
+            except subprocess.TimeoutExpired:pass
+    result=child.wait();thread.join(timeout=5)
+    (dest/'exit.json').write_text(json.dumps({'returncode':result})+'\n')
+    print('GA36 performance logs: '+str(dest),flush=True)
+    return result if result>=0 else 128-result
+if __name__=='__main__':sys.exit(main())

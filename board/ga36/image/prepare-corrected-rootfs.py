@@ -56,6 +56,8 @@ def main():
         changes[relative]={'sha256':digest(target),'mode':oct(mode)}
     install(repo/'board/ga36/gaming/overlay/etc/emulationstation/es_systems.cfg',
             'etc/emulationstation/es_systems.cfg',0o644)
+    install(repo/'board/ga36/gaming/overlay/usr/local/bin/ga36-measure-run',
+            'usr/local/bin/ga36-measure-run',0o755)
     install(repo/'board/ga36/gaming/overlay/usr/local/bin/ga36-run-core',
             'usr/local/bin/ga36-run-core',0o755)
     for system in ['mastersystem','gamegear','gbc']:
