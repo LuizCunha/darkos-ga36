@@ -9,4 +9,4 @@ Free cluster summary wrong (256030 vs. really 256028)
   Auto-correcting.
 
 Leaving filesystem unchanged.
-/home/lcunha/ga36-build/reset-fat-n_slhtyr/bad-backup.fat: 3 files, 2050/258078 clusters
+/home/lcunha/ga36-build/reset-fat-0_hugdn6/bad-backup.fat: 3 files, 2050/258078 clusters
