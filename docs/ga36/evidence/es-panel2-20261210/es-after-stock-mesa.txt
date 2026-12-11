@@ -1,0 +1,7 @@
+2026-12-10 23:04:22	INFO	EmulationStation - v2.13.0.0 CHMOD, built Dec 10 2026 - 23:02:50
+2026-12-10 23:04:22	INFO	Window::init
+2026-12-10 23:04:22	INFO	Creating window...
+2026-12-10 23:04:22	INFO	Created window successfully.
+2026-12-10 23:04:23	ERROR	GA36: SDL_GL_CreateContext failed: Could not create EGL context (call to eglCreateContext failed, reporting an error of EGL_BAD_ALLOC)
+2026-12-10 23:04:23	ERROR	Renderer failed to initialize!
+2026-12-10 23:04:23	ERROR	Window failed to initialize!

@@ -1,0 +1,31 @@
+Mesa GLES1 para o EmulationStation — 11/12/2026
+
+Confirmado no fonte Debian 25.0.7-2+deb13u1, debian/rules linha 179:
+confflags_GLES = -Dgles1=disabled -Dgles2=enabled.
+O menu usa renderer GLES1. A biblioteca libGLESv1_CM (GLVND) presente não
+garante que o fornecedor Mesa consiga criar esse contexto.
+
+Build ARM cruzado em contêiner Debian amd64, fonte obtido via apt assinado,
+mesma versão Mesa, GLES1 habilitado, drivers lima e softpipe, EGL/GBM/GLVND.
+Compilação e arquivos privados ficam em /home/lcunha/ga36-build/es-fix-panel2-20261210.
+Instalação isolada em /opt/ga36-mesa; drop-in aplica ambiente ao menu.
+Não se força software no console. Não se substituem bibliotecas do Windows,
+do Ubuntu nem os pacotes gráficos globais da imagem. A seleção Lima continua
+dependendo do driver/hardware e será validada no teste físico.
+
+Teste A/B ARM: Mesa original rejeita contexto com EGL_BAD_ALLOC; nova versão
+cria OpenGL ES-CM 1.1, renderer softpipe, erro GL zero. Menu corrigido com
+recursos e configuração reais executou 25 s, terminou pelo timeout de teste
+com mensagem de encerramento normal, sem o aborto anterior. Fixture .nes
+é apenas texto para listar um sistema, não um jogo, e não vai na imagem.
+O primeiro ensaio sem recursos/configuração falhou mais adiante e foi
+descartado como teste completo; o ensaio registrado inclui ambos.
+
+Isso valida inicialização e renderização em software, não tela física,
+desempenho, áudio ou execução de jogos. Não atribuir a tela preta inteira
+ao Mesa: o padrão fb0 anterior ao menu também não apareceu com panel1.
+Panel2 será testado com padrão de 90 s e o mesmo rootfs corrigido de panel1.
+
+Referências:
+https://bugs-devel.debian.org/cgi-bin/bugreport.cgi?bug=1073812
+https://sources.debian.org/src/mesa/25.0.7-2%2Bdeb13u1/debian/rules/

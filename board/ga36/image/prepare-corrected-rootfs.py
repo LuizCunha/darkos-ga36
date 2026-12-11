@@ -29,6 +29,9 @@ def main():
     parser.add_argument('--emulationstation-binary')
     parser.add_argument('--emulationstation-sha256')
     parser.add_argument('--visual-test',action='store_true')
+    parser.add_argument('--mesa-root')
+    parser.add_argument('--mesa-manifest')
+    parser.add_argument('--mesa-manifest-sha256')
     args=parser.parse_args()
     repo=Path(args.repo).resolve(strict=True)
     archive, resizer=regular(args.base_rootfs), regular(args.resizer)
@@ -83,6 +86,37 @@ def main():
         if f.is_file() and '__pycache__' not in f.parts and f.suffix != '.pyc':
             relative=f.relative_to(overlay).as_posix()
             install(f,relative,0o755 if relative.startswith('usr/local/') else 0o644)
+    mesa_links={}
+    if any([args.mesa_root,args.mesa_manifest,args.mesa_manifest_sha256]):
+        if not all([args.mesa_root,args.mesa_manifest,args.mesa_manifest_sha256]):
+            raise ValueError('Mesa root, manifest and hash must be supplied together')
+        mesa=Path(args.mesa_root).resolve(strict=True)
+        manifest_file=regular(args.mesa_manifest)
+        if digest(manifest_file)!=args.mesa_manifest_sha256: raise ValueError('Unexpected Mesa manifest hash')
+        manifest=json.loads(manifest_file.read_text())
+        for name,entry in manifest.items():
+            relative=Path(name)
+            if relative.is_absolute() or '..' in relative.parts: raise ValueError('Invalid Mesa path')
+            source=mesa/relative
+            if not source.resolve(strict=True).is_relative_to(mesa): raise ValueError('Mesa path escapes prefix')
+            if 'link' in entry:
+                if not source.is_symlink() or str(source.readlink())!=entry['link']: raise ValueError('Mesa link mismatch')
+                link=Path(entry['link'])
+                if link.is_absolute(): raise ValueError('Absolute Mesa link')
+            elif not source.is_file() or source.is_symlink() or digest(source)!=entry['sha256']:
+                raise ValueError('Mesa file hash mismatch: '+name)
+        target=root/'opt/ga36-mesa'
+        if target.exists() or target.is_symlink(): raise ValueError('Mesa destination already exists')
+        target.mkdir()
+        for name,entry in manifest.items():
+            relative='opt/ga36-mesa/'+name
+            if 'link' not in entry:
+                install(mesa/name,relative,0o644)
+        for name,entry in manifest.items():
+            if 'link' in entry:
+                dest=target/name;dest.parent.mkdir(parents=True,exist_ok=True)
+                dest.symlink_to(entry['link']);mesa_links['opt/ga36-mesa/'+name]=entry['link']
+        install(repo/'board/ga36/graphics/mesa.conf','etc/systemd/system/emulationstation.service.d/mesa.conf',0o644)
     subprocess.run(['systemctl','--root='+str(root),'enable','ga36-display-brightness.service','ga36-screen-test.service'],check=True)
     marker=root/'etc/darkos-ga36/visual-test-enabled'
     if args.visual_test:
@@ -97,7 +131,8 @@ def main():
                 'method':'offline overlay on verified private ARM export; no Docker rebuild',
                 'arm_resizer_sha256':expected,'screen_test_sha256':screen_hash,
                 'visual_test_enabled':args.visual_test,'player_home_owner':[uid,gid],
-                'emulationstation_sha256':args.emulationstation_sha256,'changed_files':changes}
+                'emulationstation_sha256':args.emulationstation_sha256,
+                'mesa_manifest_sha256':args.mesa_manifest_sha256,'mesa_links':mesa_links,'changed_files':changes}
     (root/'usr/share/darkos-ga36/bootfix-build.json').write_text(json.dumps(provenance,indent=2)+'\n')
     target=work/'rootfs-armhf.tar'
     subprocess.run(['tar','--numeric-owner','-cf',str(target),'-C',str(root),'.'],check=True)

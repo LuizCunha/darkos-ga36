@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-11",
+  "mesa_version": "25.0.7-2+deb13u1",
+  "debian_original_option": "gles1=disabled",
+  "build_options": {
+    "gles1": "enabled",
+    "drivers": [
+      "lima",
+      "softpipe"
+    ],
+    "llvm": "disabled"
+  },
+  "source_files": {
+    "mesa_25.0.7-2+deb13u1.debian.tar.xz": "7ea51db6f4c6a39d28269975b7f652e37333a283819557c5901cbd3eccee446a",
+    "mesa_25.0.7.orig.tar.xz": "592272df3cf01e85e7db300c449df5061092574d099da275d19e97ef0510f8a6"
+  },
+  "runtime_manifest_sha256": "9ea5f1f82bf449d92e71d5fa75b673537b146596808c02017287a53e6a1a024f",
+  "arm_probe": "OpenGL ES-CM 1.1 Mesa 25.0.7 / softpipe / error=0",
+  "es_offscreen": "ran 25 seconds; test timeout sent SIGTERM; clean shutdown logged",
+  "hardware_lima_test": "pending",
+  "panel2_test": "pending",
+  "physical_card_accessed": false
+}

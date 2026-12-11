@@ -1,0 +1,1 @@
+GL version=OpenGL ES-CM 1.1 Mesa 25.0.7 renderer=softpipe error=0

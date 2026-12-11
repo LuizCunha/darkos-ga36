@@ -1,0 +1,3 @@
+create: exit=1
+current: exit=1
+query: exit=1

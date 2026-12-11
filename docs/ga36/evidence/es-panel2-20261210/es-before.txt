@@ -1,0 +1,8 @@
+2026-12-10 23:04:20	INFO	EmulationStation - v2.13.0.0 CHMOD, built Dec  9 2026 - 12:50:01
+2026-12-10 23:04:20	INFO	Window::init
+2026-12-10 23:04:20	INFO	Creating window...
+2026-12-10 23:04:21	INFO	Created window successfully.
+terminate called after throwing an instance of 'std::logic_error'
+  what():  basic_string: construction from null is not valid
+qemu: uncaught target signal 6 (Aborted) - core dumped
+Aborted (core dumped)

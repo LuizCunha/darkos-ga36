@@ -1,0 +1,50 @@
+{
+  "include/EGL/eglext_angle.h": {
+    "sha256": "df92523469632129b6b0c37bcade9fa8cc449e23e487beda2cc130b4e4bd1df5"
+  },
+  "include/EGL/eglmesaext.h": {
+    "sha256": "e9119482f23bfa6a4fd006278d16434328fa91abcb6c55033959c262644d85f4"
+  },
+  "include/GL/internal/dri_interface.h": {
+    "sha256": "03a91da7f918a5a70643ec64b750f19a90832230235d6b66076daf3fbf489149"
+  },
+  "include/gbm.h": {
+    "sha256": "95f3b4a6ee5175c7cc5d47368d4efb100063fe49e5a6f5b19030ac2ceed73b81"
+  },
+  "lib/gbm/dri_gbm.so": {
+    "sha256": "4f1e0148b9fab6a7ce88d985f09fb1f364190ca2f31654083f0b1c39f0d1a492"
+  },
+  "lib/libEGL_mesa.so": {
+    "link": "libEGL_mesa.so.0"
+  },
+  "lib/libEGL_mesa.so.0": {
+    "link": "libEGL_mesa.so.0.0.0"
+  },
+  "lib/libEGL_mesa.so.0.0.0": {
+    "sha256": "f6c31a6b5bc73f70f44b64ea9fbc4a00b478e1768f6798a18456e0d4fd9de39f"
+  },
+  "lib/libgallium-25.0.7.so": {
+    "sha256": "5fd88fafeee5017814417529f858216b334fffd316e0a60bc3bcfb4765218e53"
+  },
+  "lib/libgbm.so": {
+    "link": "libgbm.so.1"
+  },
+  "lib/libgbm.so.1": {
+    "link": "libgbm.so.1.0.0"
+  },
+  "lib/libgbm.so.1.0.0": {
+    "sha256": "b660ba6856ef39b07d506d74564fc48d522ad479eeff9834fc7fed2356090b99"
+  },
+  "lib/pkgconfig/dri.pc": {
+    "sha256": "7610d4437410a2adb4baa9d8e0aaf881f5c61a63cb5b992c31f6eb60c2521d79"
+  },
+  "lib/pkgconfig/gbm.pc": {
+    "sha256": "08ca72ee1656f64e6160e7307bd2163883e4910d7ebc7599b75a7add99702deb"
+  },
+  "share/drirc.d/00-mesa-defaults.conf": {
+    "sha256": "47d92a9ea932d92a14e01d5936b24812112e207127749f0d92dd7ce0cf4e9132"
+  },
+  "share/glvnd/egl_vendor.d/50_mesa.json": {
+    "sha256": "cd3881df4227c13ca7f9cfe6c78820f21d5f7a00a41b299214f6f827e63be369"
+  }
+}
