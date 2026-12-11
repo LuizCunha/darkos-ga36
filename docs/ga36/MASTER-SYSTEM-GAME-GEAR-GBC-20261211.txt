@@ -1,0 +1,36 @@
+Novos sistemas — 11/12/2026
+
+Master System: /roms/mastersystem; .sms/.SMS/.zip/.ZIP; PicoDrive.
+Game Gear: /roms/gamegear; .gg/.GG/.zip/.ZIP; PicoDrive.
+Game Boy Color: /roms/gbc; .gbc/.GBC/.zip/.ZIP; Gambatte.
+Os binários já presentes foram verificados; nenhuma biblioteca nova foi
+baixada ou instalada. PicoDrive declara sms/gg e Gambatte declara gb/gbc.
+Há agora nove entradas de sistemas no es_systems.cfg.
+
+Retrocompatibilidade: /roms/gb continua aceitando .gbc e ZIP. Nenhum jogo
+ou save existente foi movido. GBC extraído anteriormente em gb/gbc pode
+continuar ali; para entrada própria no menu, copiar jogos para /roms/gbc.
+Ao mover jogos, saves antigos precisam ser copiados conscientemente para
+o novo diretório; não sobrescrever saves existentes automaticamente.
+
+Saves novos: /roms/saves/{mastersystem,gamegear,gbc}; estados em
+/roms/states/{mastersystem,gamegear,gbc}. Perfil --appendconfig altera apenas
+esses caminhos; FN + Start e controles permanecem no arquivo principal.
+Lançador aceita escopo opcional restrito às combinações de sistema/núcleo
+suportadas. Chamadas antigas de dois argumentos mantêm comportamento.
+
+Validação em ARM emulado, sem hardware e sem ROM comercial:
+- Fixtures geradas localmente, com programas mínimos Z80/LR35902 em loop.
+- Cada núcleo executou 125 quadros, chamou saídas de vídeo/áudio, serializou
+  e restaurou estado. SMS 248x192 (recorte padrão), GG/GBC 160x144.
+- RetroArch real executou cada fixture por 120 quadros e encerrou sem erro,
+  com drivers de vídeo/áudio nulos para o teste sem dispositivos.
+- Testes do lançador cobriram nove entradas, caminhos com espaços, rejeição
+  de escopos inválidos, saves separados e preservação de FN + Start.
+FPS dos relatórios é frequência nominal do núcleo, não benchmark.
+Esses testes não validam imagem/som físicos, mapeamento no aparelho,
+desempenho ou compatibilidade de cada jogo. Teste físico permanece pendente.
+
+Integração no Dockerfile gaming, compositor offline e criação das pastas
+FAT32. Nenhum cartão físico, backup ou pasta de jogos foi alterado.
+Fixtures são exclusivas dos testes e não serão incluídas na imagem final.

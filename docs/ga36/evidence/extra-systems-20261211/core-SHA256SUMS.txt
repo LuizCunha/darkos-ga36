@@ -1,0 +1,2 @@
+459275bbcfb6e68dc7a72bfb49552db6d9bfd9a521b2ea92ea05ad95e6d1eda8  /usr/local/lib/libretro/picodrive_libretro.so
+e9dc0b41516be3afc1715bb3bf1a30baf286e1aed3fdb71fa073af36130d402a  /usr/lib/arm-linux-gnueabihf/libretro/gambatte_libretro.so

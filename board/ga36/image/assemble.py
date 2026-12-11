@@ -93,7 +93,7 @@ def main():
     run('mkfs.ext4', '-F', '-L', 'linux', '-m', '0', '-d', str(root), str(rootimg))
     run('e2fsck', '-fn', str(rootimg))
     run('mkfs.vfat', '-F', '32', '-n', 'EASYROMS', str(gamesimg))
-    for name in ['bios', 'nes', 'snes', 'gb', 'gba', 'megadrive', 'psx', 'saves', 'states', 'screenshots']:
+    for name in ['bios', 'nes', 'snes', 'gb', 'gba', 'megadrive', 'psx', 'mastersystem', 'gamegear', 'gbc', 'saves', 'states', 'screenshots']:
         run('mmd', '-i', str(gamesimg), '::/' + name)
     readme = build / 'LEIA-ME.txt'
     readme.write_text('Imagem experimental dArkOS-GA36. Consulte o manifesto do rootfs para componentes. Nao testada no console.\n')

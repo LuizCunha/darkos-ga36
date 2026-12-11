@@ -1,0 +1,85 @@
+[WARN] [GameMode]: GameMode cannot be enabled on this system ("dlopen failed - libgamemode.so: cannot open shared object file: No such file or directory.") https://github.com/FeralInteractive/gamemode needs to be installed.
+[WARN] [Config]: GameMode unsupported - disabling..
+[INFO] RetroArch 1.20.0 (Git b2ceb50)
+[INFO] === Build =======================================
+[INFO] CPU Model Name: Intel(R) Core(TM) i7-14700
+
+[INFO] Capacidades:
+[INFO] Version: 1.20.0
+[INFO] Git: b2ceb50
+[INFO] Built: Feb 21 2025
+[INFO] =================================================
+[INFO] [Input]: Found input driver: "null".
+[INFO] [Core]: Loading dynamic libretro core from: "/usr/local/lib/libretro/picodrive_libretro.so"
+[INFO] [Config]: Loading config: "/home/player/.config/retroarch/retroarch.cfg".
+[INFO] [Config]: Appending config: "/tmp/test.cfg".
+[INFO] [Overrides]: Redirecionando arquivo dados da memória do jogo em "/tmp/ra-saves/PicoDrive/ga36-test.srm".
+[INFO] [Overrides]: Redirecionando o jogo salvo em "/tmp/ra-states/PicoDrive/ga36-test.state".
+[INFO] [Environ]: GET_CORE_OPTIONS_VERSION.
+[INFO] [Environ]: GET_LANGUAGE: "7".
+[INFO] [Environ]: RETRO_ENVIRONMENT_SET_CORE_OPTIONS_V2_INTL.
+[INFO] [Environ]: RETRO_ENVIRONMENT_SET_CONTENT_INFO_OVERRIDE.
+[INFO] [Content Override]: File Extension: 'bin' - need_fullpath: FALSE, persistent_data: FALSE
+[INFO] [Content Override]: File Extension: 'gen' - need_fullpath: FALSE, persistent_data: FALSE
+[INFO] [Content Override]: File Extension: 'smd' - need_fullpath: FALSE, persistent_data: FALSE
+[INFO] [Content Override]: File Extension: ' md' - need_fullpath: FALSE, persistent_data: FALSE
+[INFO] [Content Override]: File Extension: '32x' - need_fullpath: FALSE, persistent_data: FALSE
+[INFO] [Content Override]: File Extension: 'cue' - need_fullpath: FALSE, persistent_data: FALSE
+[INFO] [Content Override]: File Extension: 'iso' - need_fullpath: FALSE, persistent_data: FALSE
+[INFO] [Content Override]: File Extension: 'chd' - need_fullpath: FALSE, persistent_data: FALSE
+[INFO] [Content Override]: File Extension: 'm3u' - need_fullpath: FALSE, persistent_data: FALSE
+[INFO] [Content Override]: File Extension: 'sms' - need_fullpath: FALSE, persistent_data: FALSE
+[INFO] [Content Override]: File Extension: ' gg' - need_fullpath: FALSE, persistent_data: FALSE
+[INFO] [Content Override]: File Extension: ' sg' - need_fullpath: FALSE, persistent_data: FALSE
+[INFO] [Content Override]: File Extension: ' sc' - need_fullpath: FALSE, persistent_data: FALSE
+[INFO] [Content Override]: File Extension: '68k' - need_fullpath: FALSE, persistent_data: FALSE
+[INFO] [Content Override]: File Extension: 'sgd' - need_fullpath: FALSE, persistent_data: FALSE
+[INFO] [Content Override]: File Extension: 'pco' - need_fullpath: FALSE, persistent_data: FALSE
+[INFO] [Content Override]: File Extension: 'vgm' - need_fullpath: FALSE, persistent_data: FALSE
+[INFO] [Content Override]: File Extension: 'vgz' - need_fullpath: FALSE, persistent_data: FALSE
+[INFO] [Environ]: GET_VFS_INTERFACE. Core requested version >= V2, providing V3.
+[INFO] [Environ]: PERFORMANCE_LEVEL: 0.
+[INFO] [Environ]: GET_LOG_INTERFACE.
+[INFO] [Environ]: SET_DISK_CONTROL_INTERFACE.
+[INFO] [Environ]: GET_DISK_CONTROL_INTERFACE_VERSION.
+[INFO] [Environ]: SET_DISK_CONTROL_EXT_INTERFACE.
+[INFO] [Content]: Carregando arquivo de conteúdo: "/out/fixtures/ga36-test.sms".
+[INFO] [Environ]: RETRO_ENVIRONMENT_GET_GAME_INFO_EXT.
+[INFO] [Environ]: SET_PIXEL_FORMAT: RGB565.
+[INFO] [Environ]: SYSTEM_DIRECTORY: "/roms/bios".
+[libretro INFO] detected SMS ROM
+[INFO] [Environ]: SET_INPUT_DESCRIPTORS:
+[INFO] [Environ]: SET_AUDIO_BUFFER_STATUS_CALLBACK.
+[INFO] [SRAM]: Ignorando carregamento da SRAM.
+[INFO] [Core]: Versão da API libretro: 1, Compilado contra a API: 1
+[INFO] [Core]: Geometry: 320x240, Aspect: 1.333, FPS: 60.00, Sample rate: 44100.00 Hz.
+[INFO] [Video]: Set video size to: fullscreen.
+[INFO] [Video]: Graphics driver did not initialize an input driver. Attempting to pick a suitable driver.
+[INFO] [Joypad]: Found joypad driver: "udev".
+[INFO] [Video]: Found display server: "null".
+[INFO] [Audio]: Set audio input rate to: 44100.00 Hz.
+[ERROR] Failed to initialize audio driver. Will continue without audio.
+[INFO] [ALSA] Using ALSA version 1.2.14
+[INFO] [Microphone]: Initialized microphone driver.
+ALSA lib seq_hw.c:540:(snd_seq_hw_open) open /dev/snd/seq failed: No such file or directory
+[ERROR] [MIDI]: snd_seq_open failed with error -2.
+[ERROR] [MIDI]: Initialization failed.
+[INFO] [Playlist]: Carregando arquivo de histórico: "/home/player/.config/retroarch/content_history.lpl".
+[INFO] [Playlist]: Carregando arquivo de histórico: "/home/player/.config/retroarch/content_music_history.lpl".
+[INFO] [Playlist]: Carregando arquivo de histórico: "/home/player/.config/retroarch/content_video_history.lpl".
+[INFO] [Playlist]: Carregando arquivo de histórico: "/home/player/.config/retroarch/content_image_history.lpl".
+[INFO] [Playlist]: Carregando o arquivo de favoritos: "/home/player/.config/retroarch/content_favorites.lpl".
+[ERROR] Falha em iniciar o driver de áudio. Prosseguindo sem áudio.
+[INFO] [Playlist]: Written to playlist file: "/home/player/.config/retroarch/content_history.lpl".
+[INFO] [Environ]: RETRO_ENVIRONMENT_SET_MINIMUM_AUDIO_LATENCY.
+[INFO] [Environ]: SET_GEOMETRY: 248x192, Aspect: 1.292.
+[ERROR] Falha em iniciar o driver de áudio. Prosseguindo sem áudio.
+[INFO] [Core]: Content ran for a total of: 00 hours, 00 minutes, 01 seconds.
+[INFO] [Core]: Unloading game..
+[INFO] [Core]: Unloading core..
+[INFO] [Core]: Unloading core symbols..
+[INFO] [Core]: Saved core options file to "/root/.config/retroarch/config/PicoDrive/PicoDrive.opt".
+[INFO] [Playlist]: Written to playlist file: "/home/player/.config/retroarch/content_music_history.lpl".
+[INFO] [Playlist]: Written to playlist file: "/home/player/.config/retroarch/content_video_history.lpl".
+[INFO] [Playlist]: Written to playlist file: "/home/player/.config/retroarch/content_image_history.lpl".
+FM polyphase FIR ratio=39/44 error=0.074%

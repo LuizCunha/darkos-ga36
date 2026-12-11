@@ -1,11 +1,23 @@
 #!/bin/sh
 set -eu
-[ "$#" -eq 2 ] || exit 64
+[ "$#" -eq 2 ] || [ "$#" -eq 3 ] || exit 64
 case "$1" in
  nestopia|gambatte|mgba) core="/usr/lib/arm-linux-gnueabihf/libretro/${1}_libretro.so" ;;
  snes9x2005|picodrive|pcsx_rearmed) core="/usr/local/lib/libretro/${1}_libretro.so" ;;
  *) exit 64 ;;
 esac
+scope="${3:-}"
+case "$scope:$1" in
+ :*) ;;
+ mastersystem:picodrive|gamegear:picodrive|gbc:gambatte) ;;
+ *) exit 64 ;;
+esac
 [ -f "$core" ] && [ -f "$2" ] || exit 66
 mkdir -p /roms/saves /roms/states /roms/screenshots
+if [ -n "$scope" ]; then
+ profile="/etc/retroarch/ga36/$scope.cfg"
+ [ -f "$profile" ] || exit 66
+ mkdir -p "/roms/saves/$scope" "/roms/states/$scope"
+ exec /usr/bin/retroarch --config /home/player/.config/retroarch/retroarch.cfg --appendconfig "$profile" -L "$core" "$2"
+fi
 exec /usr/bin/retroarch --config /home/player/.config/retroarch/retroarch.cfg -L "$core" "$2"

@@ -1,0 +1,5 @@
+Plain ROM loaded.
+cgb: 1
+rambanks: 0
+rombanks: 2
+{"core":"Gambatte","version":"v0.5.0","extension":"gbc","video_frames":125,"audio_frames":68577,"width":160,"height":144,"fps":59.728,"state_bytes":51220,"state_roundtrip":true}

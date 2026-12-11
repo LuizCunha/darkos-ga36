@@ -1,0 +1,3 @@
+sms: RetroArch exited successfully after 120 frames
+gg: RetroArch exited successfully after 120 frames
+gbc: RetroArch exited successfully after 120 frames

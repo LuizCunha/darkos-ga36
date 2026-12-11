@@ -54,6 +54,14 @@ def main():
         if target.is_symlink(): raise ValueError('Unexpected destination symlink')
         shutil.copyfile(src,target);target.chmod(mode);os.chown(target,0,0)
         changes[relative]={'sha256':digest(target),'mode':oct(mode)}
+    install(repo/'board/ga36/gaming/overlay/etc/emulationstation/es_systems.cfg',
+            'etc/emulationstation/es_systems.cfg',0o644)
+    install(repo/'board/ga36/gaming/overlay/usr/local/bin/ga36-run-core',
+            'usr/local/bin/ga36-run-core',0o755)
+    for system in ['mastersystem','gamegear','gbc']:
+        install(repo/('board/ga36/gaming/overlay/etc/retroarch/ga36/'+system+'.cfg'),
+                'etc/retroarch/ga36/'+system+'.cfg',0o644)
+        (root/'roms'/system).mkdir(parents=True,exist_ok=True)
     install(repo/'board/ga36/integration/overlay/usr/local/sbin/ga36-expand-roms',
             'usr/local/sbin/ga36-expand-roms',0o755)
     install(resizer,'usr/local/sbin/ga36-fatresize',0o755)

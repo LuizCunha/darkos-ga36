@@ -1,0 +1,1 @@
+PASS: 9 systems; new save directories isolated; legacy launches and FN + Start preserved; paths with spaces and invalid scope checked
