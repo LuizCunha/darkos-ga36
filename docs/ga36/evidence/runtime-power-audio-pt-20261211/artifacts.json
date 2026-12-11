@@ -1,0 +1,8 @@
+{
+  "emulationstation_sha256": "172a90442971be9ff2814230557329f94caf7f72236d0ab27cfea0d852fce43a",
+  "catalog_sha256": "2fc4293502c161a10d1bb6f2019ced4e6510a48a48123917258403da827fcc29",
+  "source_es": "644e5a834cba571293ecaa8f187a33967f385e7c",
+  "gles_context_checks_preserved": true,
+  "battery_patch_reapplied": true,
+  "hardware_validation": "pending"
+}

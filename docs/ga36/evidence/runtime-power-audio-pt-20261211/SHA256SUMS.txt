@@ -1,0 +1,2 @@
+172a90442971be9ff2814230557329f94caf7f72236d0ab27cfea0d852fce43a  /home/lcunha/ga36-build/runtime-power-audio-pt-20261211/emulationstation
+2fc4293502c161a10d1bb6f2019ced4e6510a48a48123917258403da827fcc29  /home/lcunha/ga36-build/runtime-power-audio-pt-20261211/emulationstation2.po

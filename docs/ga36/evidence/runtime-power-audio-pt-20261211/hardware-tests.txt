@@ -1,0 +1,1 @@
+PASS: brightness minimum/maximum/invalid input and battery low/charging/unknown

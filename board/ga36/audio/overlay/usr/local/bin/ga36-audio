@@ -19,8 +19,8 @@ def status():
     return {'volume':int(volumes[0]), 'muted':'[off]' in text, 'output':'speaker' if value[1]=='on' else 'headphones'}
 
 def main(args):
-    if len(args) != 1 or args[0] not in ('status','up','down','mute','speaker','headphones','initialize','store'):
-        raise ValueError('Usage: ga36-audio status|up|down|mute|speaker|headphones|initialize|store')
+    if len(args) != 1 or args[0] not in ('status','output','up','down','mute','speaker','headphones','initialize','store'):
+        raise ValueError('Usage: ga36-audio status|output|up|down|mute|speaker|headphones|initialize|store')
     action = args[0]
     if action == 'initialize':
         subprocess.run(['udevadm','settle','--timeout=30'],check=True)
@@ -54,6 +54,8 @@ def main(args):
         temp=STATE.with_suffix('.tmp')
         subprocess.run(['alsactl','-f',str(temp),'store',CARD],check=True)
         temp.replace(STATE)
+    elif action == 'output':
+        print(status()['output'])
     elif action in ('speaker','headphones'):
         amixer('cset','name=Speaker Switch','on' if action=='speaker' else 'off')
     elif action == 'mute':

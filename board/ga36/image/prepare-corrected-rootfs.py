@@ -29,6 +29,8 @@ def main():
     parser.add_argument('--emulationstation-binary')
     parser.add_argument('--emulationstation-sha256')
     parser.add_argument('--visual-test',action='store_true')
+    parser.add_argument('--frontend-catalog')
+    parser.add_argument('--frontend-catalog-sha256')
     parser.add_argument('--mesa-root')
     parser.add_argument('--mesa-manifest')
     parser.add_argument('--mesa-manifest-sha256')
@@ -86,6 +88,19 @@ def main():
         if f.is_file() and '__pycache__' not in f.parts and f.suffix != '.pyc':
             relative=f.relative_to(overlay).as_posix()
             install(f,relative,0o755 if relative.startswith('usr/local/') else 0o644)
+    install(repo/'board/ga36/audio/overlay/usr/local/bin/ga36-audio',
+            'usr/local/bin/ga36-audio',0o755)
+    install(repo/'board/ga36/power/overlay/usr/local/bin/ga36-power',
+            'usr/local/bin/ga36-power',0o755)
+    install(repo/'board/ga36/power/overlay/etc/udev/rules.d/70-ga36-backlight.rules',
+            'etc/udev/rules.d/70-ga36-backlight.rules',0o644)
+    if args.frontend_catalog or args.frontend_catalog_sha256:
+        if not args.frontend_catalog or not args.frontend_catalog_sha256:
+            raise ValueError('Frontend catalog and its hash are required together')
+        catalog=regular(args.frontend_catalog)
+        if digest(catalog)!=args.frontend_catalog_sha256:
+            raise ValueError('Unexpected frontend catalog hash')
+        install(catalog,'opt/emulationstation/resources/locale/pt/emulationstation2.po',0o644)
     install(repo/'board/ga36/audio/overlay/usr/local/bin/ga36-volume-keys',
             'usr/local/bin/ga36-volume-keys',0o755)
     install(repo/'board/ga36/audio/overlay/etc/systemd/system/ga36-volume-keys.service',
@@ -137,6 +152,7 @@ def main():
                 'arm_resizer_sha256':expected,'screen_test_sha256':screen_hash,
                 'visual_test_enabled':args.visual_test,'player_home_owner':[uid,gid],
                 'emulationstation_sha256':args.emulationstation_sha256,
+                'frontend_catalog_sha256':args.frontend_catalog_sha256,
                 'mesa_manifest_sha256':args.mesa_manifest_sha256,'mesa_links':mesa_links,'changed_files':changes}
     (root/'usr/share/darkos-ga36/bootfix-build.json').write_text(json.dumps(provenance,indent=2)+'\n')
     target=work/'rootfs-armhf.tar'

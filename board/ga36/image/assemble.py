@@ -57,6 +57,7 @@ def sanitize_rootfs(root):
 
 def main():
     parser = argparse.ArgumentParser()
+    parser.add_argument('--panels',nargs='+',type=int,choices=[1,2],default=[1,2])
     parser.add_argument('--rootfs', required=True)
     parser.add_argument('--kernel-dir', required=True)
     parser.add_argument('--stock-prefix', required=True)
@@ -104,7 +105,7 @@ def main():
         struct.pack_into('<B3sB3sII', mbr, 446 + slot * 16, 0, b'\xfe\xff\xff', typ, b'\xfe\xff\xff', start, size)
     mbr[510:] = b'\x55\xaa'
     manifest = {'status': 'experimental-not-device-tested', 'removed_container_markers': removed_markers, 'kernel_release': release, 'rootfs_input_sha256': digest(rootfs), 'kernel_modules_sha256': digest(modules), 'stock_prefix_sha256': digest(prefix), 'rootfs_partition_sha256': digest(rootimg), 'games_partition_sha256': digest(gamesimg), 'root_start': 134217728, 'games_start': 2281701376, 'image_size': 4294967296, 'variants': []}
-    for panel in (1, 2):
+    for panel in dict.fromkeys(args.panels):
         kernel = regular(kernel_dir / f'android_boot_a33_panel{panel}.img')
         if kernel.stat().st_size > 134217728 - 88080384:
             raise ValueError('Kernel exceeds reserved region')
