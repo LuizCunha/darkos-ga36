@@ -40,6 +40,21 @@ def copy_sparse(source, target, offset):
                 remaining -= len(data)
             pos = end
 
+def sanitize_rootfs(root):
+    """Remove build-container markers before the firmware's first real boot."""
+    root = root.resolve(strict=True)
+    removed = []
+    for name in ('.dockerenv', 'run/.containerenv', 'run/systemd/container'):
+        candidate = root / name
+        if not candidate.parent.resolve().is_relative_to(root):
+            raise ValueError(f'Container marker parent escapes rootfs: {name}')
+        if candidate.exists() or candidate.is_symlink():
+            if candidate.is_dir() and not candidate.is_symlink():
+                raise ValueError(f'Container marker is unexpectedly a directory: {name}')
+            candidate.unlink()
+            removed.append(name)
+    return removed
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--rootfs', required=True)
@@ -61,6 +76,7 @@ def main():
     root, modroot = build / 'root', build / 'modules'
     root.mkdir(); modroot.mkdir()
     run('tar', '--numeric-owner', '-xf', str(rootfs), '-C', str(root))
+    removed_markers = sanitize_rootfs(root)
     run('tar', '--numeric-owner', '-xf', str(modules), '-C', str(modroot))
     shutil.copytree(modroot / 'lib/modules', root / 'usr/lib/modules', dirs_exist_ok=True, symlinks=True)
     run('depmod', '-b', str(root), release)
@@ -69,7 +85,7 @@ def main():
     (root / 'etc/systemd/journald.conf.d/ga36.conf').write_text('[Journal]\nStorage=persistent\nSystemMaxUse=32M\n')
     (root / 'var/log/journal').mkdir(parents=True, exist_ok=True)
     shutil.copy2(kernel_dir / 'kernel_config.txt', root / 'usr/share/darkos-ga36/kernel.config')
-    (root / 'usr/share/darkos-ga36/image-status.txt').write_text('EXPERIMENTAL: no device boot test; panel profile unresolved; components and expansion depend on rootfs input; accounts locked.\n')
+    (root / 'usr/share/darkos-ga36/image-status.txt').write_text('EXPERIMENTAL: this build requires a new device boot test; panel profile unresolved; recovery credentials are managed separately.\n')
     rootimg, gamesimg = build / 'root.ext4', build / 'games.fat32'
     with rootimg.open('xb') as f: f.truncate(2 * 1024**3)
     with gamesimg.open('xb') as f: f.truncate(1920 * 1024**2)
@@ -87,7 +103,7 @@ def main():
     for slot, typ, start, size in [(0, 0x83, 262144, 4194304), (1, 0x0b, 4456448, 3932160)]:
         struct.pack_into('<B3sB3sII', mbr, 446 + slot * 16, 0, b'\xfe\xff\xff', typ, b'\xfe\xff\xff', start, size)
     mbr[510:] = b'\x55\xaa'
-    manifest = {'status': 'experimental-not-device-tested', 'kernel_release': release, 'rootfs_input_sha256': digest(rootfs), 'kernel_modules_sha256': digest(modules), 'stock_prefix_sha256': digest(prefix), 'rootfs_partition_sha256': digest(rootimg), 'games_partition_sha256': digest(gamesimg), 'root_start': 134217728, 'games_start': 2281701376, 'image_size': 4294967296, 'variants': []}
+    manifest = {'status': 'experimental-not-device-tested', 'removed_container_markers': removed_markers, 'kernel_release': release, 'rootfs_input_sha256': digest(rootfs), 'kernel_modules_sha256': digest(modules), 'stock_prefix_sha256': digest(prefix), 'rootfs_partition_sha256': digest(rootimg), 'games_partition_sha256': digest(gamesimg), 'root_start': 134217728, 'games_start': 2281701376, 'image_size': 4294967296, 'variants': []}
     for panel in (1, 2):
         kernel = regular(kernel_dir / f'android_boot_a33_panel{panel}.img')
         if kernel.stat().st_size > 134217728 - 88080384:

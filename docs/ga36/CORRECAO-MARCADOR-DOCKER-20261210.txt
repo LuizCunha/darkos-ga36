@@ -1,0 +1,16 @@
+Correção do contexto de inicialização — 10/12/2026
+
+A cópia somente-leitura da raiz do primeiro boot continha /.dockerenv.
+O journal registrou condições !container não satisfeitas. O marcador é
+inadequado para uma imagem que deve inicializar em hardware real.
+
+assemble.py agora remove .dockerenv, run/.containerenv e run/systemd/container
+da árvore temporária extraída, antes de mkfs.ext4. Não modifica o tar original.
+O manifesto registra quais marcadores foram removidos. Recusa um diretório
+inesperado no lugar do marcador ou pais que escapem da raiz por symlink.
+
+Executado: python3 board/ga36/image/tests/test-sanitize-rootfs.py
+PASS: remoção, repetição sem efeitos extras, outros arquivos preservados,
+recusa de pai externo e remoção de symlink sem alterar seu alvo externo.
+
+Ainda exige novo teste no aparelho para confirmar tty2 e recuperação visual.
