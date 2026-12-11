@@ -152,13 +152,25 @@ def main():
         marker.write_text('Controlled framebuffer test: 90 seconds at each boot.\n')
     elif marker.exists():
         marker.unlink()
+    # This ES fork reads/writes /etc; preserve the writable player-owned mapping.
+    input_link = root/'etc/emulationstation/es_input.cfg'
+    input_target = '/home/player/.emulationstation/es_input.cfg'
+    if input_link.is_symlink():
+        if str(input_link.readlink()) != input_target:
+            raise ValueError('Unexpected input mapping link')
+    elif input_link.exists():
+        raise ValueError('Refusing to replace an existing input mapping')
+    else:
+        input_link.symlink_to(input_target)
+    if not (root/input_target.lstrip('/')).is_file():
+        raise ValueError('Player input mapping missing')
     # Enabling an offline root changes symlinks only; no services are started.
     for link in ['usr/lib/arm-linux-gnueabihf/libparted.so.2','usr/lib/arm-linux-gnueabihf/libparted-fs-resize.so.0']:
         if not (root/link).exists(): raise ValueError('Missing ARM resizer dependency: '+link)
     provenance={'base_export_sha256':BASE_SHA256,'repo_revision':args.repo_revision,
                 'method':'offline overlay on verified private ARM export; no Docker rebuild',
                 'arm_resizer_sha256':expected,'screen_test_sha256':screen_hash,
-                'visual_test_enabled':args.visual_test,'player_home_owner':[uid,gid],
+                'input_mapping_link':input_target,'visual_test_enabled':args.visual_test,'player_home_owner':[uid,gid],
                 'emulationstation_sha256':args.emulationstation_sha256,
                 'frontend_catalog_sha256':args.frontend_catalog_sha256,
                 'mesa_manifest_sha256':args.mesa_manifest_sha256,'mesa_links':mesa_links,'changed_files':changes}
