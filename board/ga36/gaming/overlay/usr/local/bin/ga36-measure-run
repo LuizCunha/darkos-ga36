@@ -18,45 +18,80 @@ def snapshot(pid):
         try:data[name]=Path(name).read_text()[:4096].strip()
         except OSError:pass
     return data
+SESSION_LIMIT=20
+SYSTEM_CORES={'snes':'snes9x2005','gba':'mgba','gb':'gambatte','gbc':'gambatte',
+              'nes':'nestopia','megadrive':'picodrive','mastersystem':'picodrive',
+              'gamegear':'picodrive','psx':'pcsx_rearmed'}
+
+def new_session(base):
+    import tempfile,shutil
+    sessions=[]
+    for p in base.glob('session-*'):
+        if p.is_symlink() or not p.is_dir():continue
+        meta=p/'ga36-session.json'
+        if not meta.is_file() or meta.is_symlink():continue
+        try:
+            sequence=int(json.loads(meta.read_text()).get('sequence',0))
+        except (ValueError,TypeError,AttributeError,OSError):
+            continue
+        sessions.append((sequence,p.stat().st_mtime_ns,p))
+    sessions.sort()
+    sequence=sessions[-1][0]+1 if sessions else 1
+    dest=Path(tempfile.mkdtemp(prefix='session-',dir=base))
+    for _,_,p in sessions[:1-SESSION_LIMIT]:shutil.rmtree(p)
+    return dest,sequence
+
+def system_for(command):
+    if '-L' not in command:return None
+    idx=command.index('-L')
+    if idx+2>=len(command):return None
+    core=Path(command[idx+1]).name
+    game=Path(command[idx+2])
+    if len(game.parts)<4 or game.parts[:2]!=('/','roms'):return None
+    system=game.parts[2]
+    if system in SYSTEM_CORES and core==SYSTEM_CORES[system]+'_libretro.so':return system
+    return None
+
+def panel_option(system,roms):
+    if system=='snes':
+        if (roms/'PREVIA60.TXT').is_file():return 'preview'
+        marker='60HZ.TXT'
+    else:marker='60HZ-'+system.upper()+'.TXT'
+    return '60' if (roms/marker).is_file() else 'original'
+
 def main():
     if len(sys.argv)<2 or sys.argv[1]!="/usr/bin/retroarch": return 64
     base=Path.home()/'.local/state/ga36-performance'
     base.mkdir(parents=True,exist_ok=True,mode=0o700)
-    # Keep five previous sessions; only directories created by this helper.
-    import shutil
-    sessions=sorted((p for p in base.glob('session-*') if p.is_dir() and not p.is_symlink()), key=lambda p:p.stat().st_mtime_ns)
-    for p in sessions[:-4]:
-        if (p/'ga36-session.json').is_file():shutil.rmtree(p)
-    import tempfile
-    dest=Path(tempfile.mkdtemp(prefix='session-',dir=base))
+    dest,sequence=new_session(base)
     command=sys.argv[1:]
     if command[0]!='/usr/bin/retroarch':return 64
     command=command+['--verbose']
-    (dest/'ga36-session.json').write_text(json.dumps({'argv':command,'sample_seconds':2,
-       'sample_limit':450,'log_byte_limit':LIMIT,'clock_ticks':os.sysconf('SC_CLK_TCK'),
+    (dest/'ga36-session.json').write_text(json.dumps({'sequence':sequence,'argv':command,'sample_seconds':2,
+       'sample_limit':1200,'log_byte_limit':LIMIT,'clock_ticks':os.sysconf('SC_CLK_TCK'),
        'hardware_policy_changed':False},indent=2)+'\n')
     env=os.environ.copy()
     probe='/usr/local/lib/ga36-flip.so'
-    if (Path(probe).is_file() and not env.get('LD_PRELOAD') and
-            any(Path(arg).name in ('mgba_libretro.so','snes9x2005_libretro.so') for arg in command)):
-        snes='/usr/local/lib/libretro/snes9x2005_libretro.so'
+    system=system_for(command)
+    if system and Path(probe).is_file() and not env.get('LD_PRELOAD'):
         proxy=Path('/usr/local/lib/snes9x2005_libretro.so')
         extended=Path('/usr/local/lib/ga36-snes.so')
-        if ('-L' in command and command[command.index('-L')+1:][:1]==[snes]
-                and proxy.is_file() and extended.is_file()):
+        option=panel_option(system,Path('/roms'))
+        if system=='snes' and proxy.is_file() and extended.is_file():
             command[command.index('-L')+1]=str(proxy)
             probe=extended
-            preview=Path('/roms/PREVIA60.TXT')
-            if preview.is_file():
+            if option=='preview':
                 try:
-                    preview.replace('/roms/TESTADO.TXT')
+                    Path('/roms/PREVIA60.TXT').replace('/roms/TESTADO.TXT')
                     os.sync()
                     env['GA36_PANEL']='preview'
                 except OSError:
                     pass
-            elif Path('/roms/60HZ.TXT').is_file():
-                env['GA36_PANEL']='60'
-            (dest/'panel.txt').write_text(env.get('GA36_PANEL','original'))
+            elif option=='60':env['GA36_PANEL']='60'
+        elif system!='snes' and option=='60' and extended.is_file():
+            probe=extended
+            env['GA36_PANEL']='60'
+        (dest/'panel.txt').write_text(env.get('GA36_PANEL','original'))
         env.update(LD_PRELOAD=probe,GA36_FLIP_REPORT=str(dest/'flips.json'))
     child=subprocess.Popen(command,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
     def forward(sig,frame):
@@ -72,7 +107,7 @@ def main():
                 log.write(chunk[:remaining]);count+=min(remaining,len(chunk))
     thread=threading.Thread(target=drain,daemon=True);thread.start()
     with (dest/'samples.jsonl').open('w') as samples:
-        for tick in range(450):
+        for tick in range(1200):
             if tick==38 and env.get('GA36_PANEL')=='preview':
                 try:
                     restored=json.loads((dest/'flips.json').read_text())['mode'] in (2,-1,-2)
