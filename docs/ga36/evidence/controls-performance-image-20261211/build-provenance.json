@@ -1,0 +1,197 @@
+{
+  "base_export_sha256": "ac10ec3a43dc2d46001f6ece2d2d8f29d0358bcdf3da1ccff99620c92dca0da3",
+  "repo_revision": "d21d59d5390e220a1579f78a091253969ff9eb65",
+  "method": "offline overlay on verified private ARM export; no Docker rebuild",
+  "arm_resizer_sha256": "698d0e21be1395fd876685a516bc55bf021847261a33ce56a00122332dd8696b",
+  "screen_test_sha256": "a9fc4ee28d6fd99bcd5664ce71ae426052d80973ccd83cda52d8a0db7d718ea1",
+  "input_mapping_link": "/home/player/.emulationstation/es_input.cfg",
+  "visual_test_enabled": false,
+  "player_home_owner": [
+    1000,
+    1000
+  ],
+  "emulationstation_sha256": "172a90442971be9ff2814230557329f94caf7f72236d0ab27cfea0d852fce43a",
+  "frontend_catalog_sha256": "2fc4293502c161a10d1bb6f2019ced4e6510a48a48123917258403da827fcc29",
+  "mesa_manifest_sha256": "9ea5f1f82bf449d92e71d5fa75b673537b146596808c02017287a53e6a1a024f",
+  "mesa_links": {
+    "opt/ga36-mesa/lib/libEGL_mesa.so": "libEGL_mesa.so.0",
+    "opt/ga36-mesa/lib/libEGL_mesa.so.0": "libEGL_mesa.so.0.0.0",
+    "opt/ga36-mesa/lib/libgbm.so": "libgbm.so.1",
+    "opt/ga36-mesa/lib/libgbm.so.1": "libgbm.so.1.0.0"
+  },
+  "changed_files": {
+    "etc/emulationstation/es_systems.cfg": {
+      "sha256": "cc0b88f92efafadd5b1afa551ae971e2abfcb16ef6e8b30df9baa69f31ca2c6b",
+      "mode": "0o644"
+    },
+    "usr/local/bin/ga36-measure-run": {
+      "sha256": "7b180624fd20ca3a28aaab9cb2a61fe85df7c2deaa05b249521dbccae4415cee",
+      "mode": "0o755"
+    },
+    "usr/local/bin/ga36-run-core": {
+      "sha256": "cd287aa215d3c5d61d8605a5646baf7ae704e8c0b5f7da00383bd77c9e17f4d5",
+      "mode": "0o755"
+    },
+    "etc/retroarch/ga36/mastersystem.cfg": {
+      "sha256": "0eac73b27c162b11196087b3694f62a8ed7de02e10aceddf34c306711eb1b5aa",
+      "mode": "0o644"
+    },
+    "etc/retroarch/ga36/gamegear.cfg": {
+      "sha256": "c6474b9783210a2e9f2cfad6bbaa5e34010a6b2e5171838fd260efe01c389441",
+      "mode": "0o644"
+    },
+    "etc/retroarch/ga36/gbc.cfg": {
+      "sha256": "5f6de0dc8fa81e228f54cc8f1c2122c721d609cbf9f0c94a37148225874c98b2",
+      "mode": "0o644"
+    },
+    "usr/local/sbin/ga36-expand-roms": {
+      "sha256": "7c608062f0d72c8197a24e33e60e376b054e7300b30f356fad5e452753496816",
+      "mode": "0o755"
+    },
+    "usr/local/sbin/ga36-fatresize": {
+      "sha256": "698d0e21be1395fd876685a516bc55bf021847261a33ce56a00122332dd8696b",
+      "mode": "0o755"
+    },
+    "usr/local/sbin/ga36-screen-test": {
+      "sha256": "a9fc4ee28d6fd99bcd5664ce71ae426052d80973ccd83cda52d8a0db7d718ea1",
+      "mode": "0o755"
+    },
+    "usr/share/darkos-ga36/sources/ga36-screen-test.c": {
+      "sha256": "167d1cbe3d5b930718db0f8593ab05b4257e5f596a7b48c5389df8aea2861707",
+      "mode": "0o644"
+    },
+    "opt/emulationstation/emulationstation": {
+      "sha256": "172a90442971be9ff2814230557329f94caf7f72236d0ab27cfea0d852fce43a",
+      "mode": "0o755"
+    },
+    "usr/share/darkos-ga36/sources/fatresize/COPYING": {
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+      "mode": "0o644"
+    },
+    "usr/share/darkos-ga36/sources/fatresize/build.sh": {
+      "sha256": "7bd73c9ee0d0a9932ea58ba5359c0e91e549436dc13d4ef24d5bb8f5d3d74b34",
+      "mode": "0o644"
+    },
+    "usr/share/darkos-ga36/sources/fatresize/config.h": {
+      "sha256": "fc80dfcd150037a03c5327520101b252ed03aca850065a8e45d74e3099a891ab",
+      "mode": "0o644"
+    },
+    "usr/share/darkos-ga36/sources/fatresize/fatresize.c": {
+      "sha256": "5207cc207390effb857b31f5b36cceb507b8f371c8473dc2a0252aaf9c5eddb1",
+      "mode": "0o644"
+    },
+    "usr/share/darkos-ga36/sources/fatresize/ga36.patch": {
+      "sha256": "f45cfcba99591074e63386d0f9f7b517941fab21036702db8a1204e902bf3a10",
+      "mode": "0o644"
+    },
+    "usr/share/darkos-ga36/sources/fatresize/source-lock.txt": {
+      "sha256": "5cc07af41d0ccdedf35a5709352c368a6a0048808d915b76ef0efe6671e48e09",
+      "mode": "0o644"
+    },
+    "etc/systemd/system/emulationstation.service.d/display.conf": {
+      "sha256": "21be8f1085783429d95d76c83e878b7f772cff9a8aea0a429f324c047c9fd560",
+      "mode": "0o644"
+    },
+    "etc/systemd/system/ga36-display-brightness.service": {
+      "sha256": "caec9622961d8f51deafdd9336650f0986c16da027d0fc118e886f461cf4a244",
+      "mode": "0o644"
+    },
+    "etc/systemd/system/ga36-recovery-console.service.d/visual-test.conf": {
+      "sha256": "9c9a52384eaa8033488d80a428c77f6d8ffb08019096b553c74c9f7a5a4bb3de",
+      "mode": "0o644"
+    },
+    "etc/systemd/system/ga36-recovery-select.service.d/display.conf": {
+      "sha256": "11db61730c08821f9e2af5790d29873717a1ab9786ae69d97da9d0e374e5294e",
+      "mode": "0o644"
+    },
+    "etc/systemd/system/ga36-screen-test.service": {
+      "sha256": "0823cde489b936376b2e6b76e5d0c9760cc4b7ed1c4020a703b332ad8cd5ff68",
+      "mode": "0o644"
+    },
+    "usr/local/bin/ga36-display": {
+      "sha256": "990ba98ca493be492fe6c92b4b53e5570f0b7db4c26e78e8cd2fa82eec634ed3",
+      "mode": "0o755"
+    },
+    "usr/local/sbin/ga36-diagnostics": {
+      "sha256": "e27b32694b15db7dee577cb42a406df391f3afcbe525b582f3a87dcb212c8339",
+      "mode": "0o755"
+    },
+    "usr/local/bin/ga36-audio": {
+      "sha256": "da618b2525c340798028b8be4f8bc6064cdc29221c02f7767733d504d6693914",
+      "mode": "0o755"
+    },
+    "usr/local/bin/ga36-power": {
+      "sha256": "c810b1fb8560cda0f7195593940712d8055103646d3e340870aca39c7bf47fd2",
+      "mode": "0o755"
+    },
+    "etc/udev/rules.d/70-ga36-backlight.rules": {
+      "sha256": "11499bf34f7528e3c5c0ef99175632b76b8accccc595865c65e2e1df492c5d5f",
+      "mode": "0o644"
+    },
+    "opt/emulationstation/resources/locale/pt/emulationstation2.po": {
+      "sha256": "2fc4293502c161a10d1bb6f2019ced4e6510a48a48123917258403da827fcc29",
+      "mode": "0o644"
+    },
+    "usr/local/bin/ga36-volume-keys": {
+      "sha256": "c8233d94d7b7a3780d4cfc756226199f5981c0f99a9ff7b0820ef312d999079d",
+      "mode": "0o755"
+    },
+    "etc/systemd/system/ga36-volume-keys.service": {
+      "sha256": "b31ab1e0a7567e07d9a1c53b2fe3814611ff92a248634afb114bf3bfb6207a22",
+      "mode": "0o644"
+    },
+    "opt/ga36-mesa/include/EGL/eglext_angle.h": {
+      "sha256": "df92523469632129b6b0c37bcade9fa8cc449e23e487beda2cc130b4e4bd1df5",
+      "mode": "0o644"
+    },
+    "opt/ga36-mesa/include/EGL/eglmesaext.h": {
+      "sha256": "e9119482f23bfa6a4fd006278d16434328fa91abcb6c55033959c262644d85f4",
+      "mode": "0o644"
+    },
+    "opt/ga36-mesa/include/GL/internal/dri_interface.h": {
+      "sha256": "03a91da7f918a5a70643ec64b750f19a90832230235d6b66076daf3fbf489149",
+      "mode": "0o644"
+    },
+    "opt/ga36-mesa/include/gbm.h": {
+      "sha256": "95f3b4a6ee5175c7cc5d47368d4efb100063fe49e5a6f5b19030ac2ceed73b81",
+      "mode": "0o644"
+    },
+    "opt/ga36-mesa/lib/gbm/dri_gbm.so": {
+      "sha256": "4f1e0148b9fab6a7ce88d985f09fb1f364190ca2f31654083f0b1c39f0d1a492",
+      "mode": "0o644"
+    },
+    "opt/ga36-mesa/lib/libEGL_mesa.so.0.0.0": {
+      "sha256": "f6c31a6b5bc73f70f44b64ea9fbc4a00b478e1768f6798a18456e0d4fd9de39f",
+      "mode": "0o644"
+    },
+    "opt/ga36-mesa/lib/libgallium-25.0.7.so": {
+      "sha256": "5fd88fafeee5017814417529f858216b334fffd316e0a60bc3bcfb4765218e53",
+      "mode": "0o644"
+    },
+    "opt/ga36-mesa/lib/libgbm.so.1.0.0": {
+      "sha256": "b660ba6856ef39b07d506d74564fc48d522ad479eeff9834fc7fed2356090b99",
+      "mode": "0o644"
+    },
+    "opt/ga36-mesa/lib/pkgconfig/dri.pc": {
+      "sha256": "7610d4437410a2adb4baa9d8e0aaf881f5c61a63cb5b992c31f6eb60c2521d79",
+      "mode": "0o644"
+    },
+    "opt/ga36-mesa/lib/pkgconfig/gbm.pc": {
+      "sha256": "08ca72ee1656f64e6160e7307bd2163883e4910d7ebc7599b75a7add99702deb",
+      "mode": "0o644"
+    },
+    "opt/ga36-mesa/share/drirc.d/00-mesa-defaults.conf": {
+      "sha256": "47d92a9ea932d92a14e01d5936b24812112e207127749f0d92dd7ce0cf4e9132",
+      "mode": "0o644"
+    },
+    "opt/ga36-mesa/share/glvnd/egl_vendor.d/50_mesa.json": {
+      "sha256": "cd3881df4227c13ca7f9cfe6c78820f21d5f7a00a41b299214f6f827e63be369",
+      "mode": "0o644"
+    },
+    "etc/systemd/system/emulationstation.service.d/mesa.conf": {
+      "sha256": "75b29fdd5bb5ebc42e8915fbddea4f3fc88ea0c958737c0c2cd5bc7fefaa626e",
+      "mode": "0o644"
+    }
+  },
+  "corrected_export_sha256": "e466274506408878458c950e580ea4b9206751a9176c038cceadb2b2eb4f5edf"
+}

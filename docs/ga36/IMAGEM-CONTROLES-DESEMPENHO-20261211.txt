@@ -1,0 +1,35 @@
+Imagem panel2 com controles corrigidos e coleta de desempenho — 11/12/2026
+
+Arquivo: C:/Users/Luiz Henrique/Desktop/projeto_firmware/ga36-lab/images/controls-performance-panel2-20261211/darkos-ga36-panel2-controles-desempenho-20261211.img
+Tamanho: 4294967296 bytes (4 GiB).
+SHA256: cb472e02897d7341a4f2a6914fab4fb0640ad453d42b4ca3ac6e7993006e7129
+Revisão de implementação: d21d59d.
+
+O ES agora grava e relê o mapeamento do usuário pelo caminho esperado no fork.
+Coleta ativa pelo arquivo DESEMPENHO.txt na partição de jogos; remover esse
+arquivo desativa. Logs na partição Linux, em
+/home/player/.local/state/ga36-performance/session-*/.
+Log RetroArch limitado a 4 MiB por sessão; amostras a cada 2 segundos, até
+15 minutos, máximo de cinco sessões. Não altera governor ou overclock.
+Mantidos nove sistemas, FN + Start, volume físico, brilho, bateria, português
+e ausência do teste de cores de 90 segundos. Sem jogos ou BIOS nesta imagem.
+
+Validação de arquivos, hashes, partições, link de controles, marcador FAT32,
+permissões do player e menu ARM em software concluída. Ainda requer teste
+no console. Coleta de desempenho não significa lentidão corrigida.
+Recuperação automática FAT32 não habilitada: o experimento continua isolado.
+
+Antes de Rufus, copiar jogos e saves para o PC. A gravação substitui o cartão.
+No teste: conferir se dispensa configuração inicial; entrar e sair de jogos
+com FN + Start cinco vezes; testar SNES/GBA cerca de dois minutos cada;
+desligar pelo menu ou Power, sem Reset, e guardar os logs antes de regravar.
+A primeira inicialização ainda expande a partição e leva mais tempo.
+
+Nenhum acesso ao cartão físico nesta geração. Imagem anterior preservada.
+Imagem privada, com credenciais preservadas; não publicar o arquivo .img.
+Código e evidências técnicas registrados no Git.
+
+Entrega Windows: tentativa por WSL falhou por espaço; somente o parcial foi
+removido. Cópia final por FileStream Windows com arquivo NTFS esparso, que
+preserva tamanho e bytes lógicos do .img. SHA256 conferido no Windows e Linux.
+Arquivo final não comprimido, SparseFile; imagens anteriores preservadas.

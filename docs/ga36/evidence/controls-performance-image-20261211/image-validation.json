@@ -1,0 +1,14 @@
+{
+  "status": "file-level-validation-passed-not-hardware-boot-tested",
+  "systemd_unit_static_validation": "PASS (--man=no)",
+  "variants": [
+    {
+      "panel": 2,
+      "partition_bounds": "PASS",
+      "preserved_boot_region": "PASS",
+      "partition_full_hashes": "PASS",
+      "gzip_decompress_hash": "PASS",
+      "compressed_bytes": 629806859
+    }
+  ]
+}
