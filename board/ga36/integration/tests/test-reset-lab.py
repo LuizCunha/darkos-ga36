@@ -21,27 +21,7 @@ def recover_virtual(p):
  assert p.parent==work and not p.is_symlink() and stat.S_ISREG(p.stat().st_mode)
  before=p.read_bytes();check=subprocess.run(['fsck.vfat','-n',str(p)],capture_output=True,text=True)
  (work/(p.stem+'-before.txt')).write_text(check.stdout)
- # Exact known diagnostic only; validate remaining count message using production parser.
- lines=check.stdout.splitlines();prefix=['There are differences between boot sector and its backup.',
- 'This is mostly harmless. Differences: (offset:original/backup)','  65:01/00',
- '  Not automatically fixing this.',
- 'Dirty bit is set. Fs was not properly unmounted and some data may be corrupt.',
- ' Automatically removing dirty bit.']
- stripped=[x.strip() for x in lines]
- assert stripped[1:7]==[x.strip() for x in prefix],check.stdout
- synthetic=subprocess.CompletedProcess([],check.returncode,'\n'.join([lines[0]]+lines[7:]))
- remainder=[x.strip() for x in lines[7:] if x.strip()]
- if len(remainder)==2 and remainder[0]=='Leaving filesystem unchanged.':
-  assert lines[0]=='fsck.fat 4.2 (2021-01-31)' and check.returncode==1
-  summary=re.fullmatch(re.escape(str(p))+r': \d+ files, (\d+)/(\d+) clusters',remainder[1])
-  assert summary and 0<=int(summary[1])<=int(summary[2])
- else:
-  api['counter_only_error'](synthetic,p) # rejects additional structural errors
- assert before[65]==1 and before[backup:backup+512]==before[:65]+b'\0'+before[66:512]
- # Preserve entire experiment fixture before mutation; do not overwrite it.
- with (work/(p.stem+'-original.fat')).open('xb') as f:f.write(before)
- with p.open('r+b') as f:f.seek(65);f.write(b'\0')
- api['check_fat'](p,work/(p.stem+'-state'))
+ assert api['check_fat'](p,work/(p.stem+'-state'),allow_reset=True)
  after=p.read_bytes();allowed={65}|set(range(info+488,info+492))|set(range(backup+info+488,backup+info+492))
  assert {i for i,(a,b) in enumerate(zip(before,after)) if a!=b}<=allowed
  run('fsck.vfat','-n',p)
@@ -59,12 +39,14 @@ for case in ('dirty-count','dirty-only','orphan','bad-backup','dirty-only-orphan
   if case=='unknown-dirty-flags':f.seek(65);f.write(b'\x03')
  old=sha(p)
  try:result=recover_virtual(p)
- except (AssertionError,RuntimeError):
+ except RuntimeError:
   assert case not in ('dirty-count','dirty-only');assert sha(p)==old
   results.append(case+': rejected unchanged')
  else:
   assert case in ('dirty-count','dirty-only');assert result!=old
+  if case=='dirty-only':assert result==sha(base)
+  assert (work/(case+'-state')/'fsinfo-last-correction.json').is_file()
   assert api['check_fat'](p,work/'retry-state') is False;assert sha(p)==result
   results.append(case+': restricted metadata recovery, save preserved, retry unchanged')
-report={'status':'PASS','results':results,'physical_devices_used':False,'production_recovery_enabled':False,'directory':str(work)}
+report={'status':'PASS','results':results,'physical_devices_used':False,'tested_production_check_fat':True,'directory':str(work)}
 (work/'report.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))

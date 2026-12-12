@@ -57,7 +57,7 @@ def counter_only_error(result, games):
         raise RuntimeError('Inconsistent free-cluster diagnostic')
     return old, new, total
 
-def normalize_free_count(games, old, new, clusters, backup_dir):
+def normalize_free_count(games, old, new, clusters, backup_dir, dirty=False):
     """Update only four cached FSInfo bytes in each validated reserved copy."""
     with games.open('rb') as f:
         boot = f.read(512)
@@ -91,6 +91,21 @@ def normalize_free_count(games, old, new, clusters, backup_dir):
             sectors[offset] = data
         if struct.unpack_from('<I', sectors[info*512], 488)[0] != old:
             raise RuntimeError('FSInfo changed since fsck')
+        if dirty:
+            if (boot[65] != 1 or backup != boot[:65]+b'\0'+boot[66:]
+                    or boot[71:82] != b'EASYROMS   ' or boot[82:90] != b'FAT32   '):
+                raise RuntimeError('Unexpected FAT flags, backup or label')
+            # Independently compare both FAT copies before allowing a dirty reset.
+            length = fat_sectors*512
+            for start in range(0, length, 1048576):
+                size = min(1048576, length-start)
+                f.seek(reserved*512+start)
+                first = f.read(size)
+                f.seek(reserved*512+length+start)
+                if len(first) != size or first != f.read(size):
+                    raise RuntimeError('FAT copies differ')
+            sectors[0] = boot
+            sectors[backup_boot*512] = backup
     backup_dir.mkdir(parents=True, exist_ok=True)
     record = {'volume':str(games), 'old_count':old, 'new_count':new,
               'sectors':{str(offset):data.hex() for offset,data in sectors.items()}}
@@ -99,6 +114,13 @@ def normalize_free_count(games, old, new, clusters, backup_dir):
     with tmp.open('w') as f:
         json.dump(record, f); f.write('\n'); f.flush(); os.fsync(f.fileno())
     tmp.replace(backup_dir/'fsinfo-last-correction.json')
+    fd = os.open(backup_dir, os.O_DIRECTORY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+    # Counts first. Preserve the dirty flag until other metadata is durable.
+    counts = (info*512, (backup_boot+info)*512) if old != new else ()
     with games.open('r+b', buffering=0) as f:
         if f.read(512) != boot:
             raise RuntimeError('Boot sector changed before FSInfo update')
@@ -106,18 +128,49 @@ def normalize_free_count(games, old, new, clusters, backup_dir):
             f.seek(offset)
             if f.read(512) != data:
                 raise RuntimeError('FSInfo changed before update')
-        for offset,data in sectors.items():
+        for offset in counts:
             f.seek(offset+488)
             if f.write(struct.pack('<I',new)) != 4:
                 raise IOError('Short FSInfo write')
         os.fsync(f.fileno())
-        for offset,data in sectors.items():
+        for offset in counts:
+            data = sectors[offset]
             expected = data[:488]+struct.pack('<I',new)+data[492:]
             f.seek(offset)
             if f.read(512) != expected:
                 raise IOError('FSInfo verification failed')
+        if dirty:
+            f.seek(0)
+            if f.read(512) != boot:
+                raise RuntimeError('Boot changed before flag update')
+            f.seek(65)
+            if f.write(b'\0') != 1:
+                raise IOError('Short flag write')
+            os.fsync(f.fileno())
+            f.seek(0)
+            if f.read(512) != backup:
+                raise IOError('Reset flag verification failed')
 
-def check_fat(games, state, fsck_command=('fsck.vfat',)):
+def reset_diagnostic(result, games):
+    lines = [s.strip() for s in result.stdout.splitlines() if s.strip()]
+    prefix = ['fsck.fat 4.2 (2021-01-31)',
+              'There are differences between boot sector and its backup.',
+              'This is mostly harmless. Differences: (offset:original/backup)',
+              '65:01/00', 'Not automatically fixing this.',
+              'Dirty bit is set. Fs was not properly unmounted and some data may be corrupt.',
+              'Automatically removing dirty bit.']
+    if result.returncode != 1 or lines[:7] != prefix:
+        raise RuntimeError('Unknown FAT diagnostic')
+    if len(lines) == 9 and lines[7] == 'Leaving filesystem unchanged.':
+        summary = re.fullmatch(re.escape(str(games))+r': \d+ files, (\d+)/(\d+) clusters', lines[8])
+        if not summary or int(summary[1]) > int(summary[2]):
+            raise RuntimeError('Invalid cluster summary')
+        free = int(summary[2])-int(summary[1])
+        return free, free, int(summary[2])
+    rest = subprocess.CompletedProcess([],1,'\n'.join(lines[:1]+lines[7:]))
+    return counter_only_error(rest, games)
+
+def check_fat(games, state, fsck_command=('fsck.vfat',), *, allow_reset=False):
     env = dict(os.environ, LC_ALL='C')
     def inspect():
         result = subprocess.run([*fsck_command, '-n', str(games)], stdin=subprocess.DEVNULL,
@@ -127,11 +180,13 @@ def check_fat(games, state, fsck_command=('fsck.vfat',)):
     result = inspect()
     if result.returncode == 0:
         return False
-    old, new, clusters = counter_only_error(result, games)
-    normalize_free_count(games, old, new, clusters, state)
+    dirty = allow_reset and 'Dirty bit is set.' in result.stdout
+    parser = reset_diagnostic if dirty else counter_only_error
+    old, new, clusters = parser(result, games)
+    normalize_free_count(games, old, new, clusters, state, dirty)
     if inspect().returncode != 0:
-        raise RuntimeError('FAT still fails verification after isolated count update')
-    print('FSInfo free-count normalized; FAT and data were not repaired', flush=True)
+        raise RuntimeError('FAT still fails verification after metadata update')
+    print('Verified FAT metadata update', 'reset' if dirty else 'count', flush=True)
     return True
 
 
@@ -169,9 +224,9 @@ def main():
     if not backup.exists():
         with backup.open('xb') as f:
             f.write(mbr); f.flush(); os.fsync(f.fileno())
-    # Only the isolated FSInfo count discrepancy may be normalized.
+    # Only allow known reset diagnostics on already expanded media.
     # Structural errors still block startup; never invoke general automatic repair.
-    check_fat(games, state)
+    check_fat(games, state, allow_reset=(old == new))
     grow_partition(disk, mbr, disk_bytes)
     # Retry kernel update and filesystem growth even after an interrupted run.
     subprocess.run(['partx', '-u', '--nr', '2', str(disk)], check=True)
