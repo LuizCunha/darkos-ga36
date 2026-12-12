@@ -1,0 +1,18 @@
+{
+  "free_c_before": 404111360,
+  "free_c_after": 6497075200,
+  "removed_windows": [
+    "panel1-flash.img",
+    "darkos-ga36-panel2-controles-desempenho-20261211.img",
+    "darkos-ga36-panel2-sincronia-20261212.img"
+  ],
+  "older_panel2_copies_verified_in_ubuntu": true,
+  "docker_build_cache_reclaimed_gb": 5.567,
+  "docker_build_cache_remaining_bytes": 0,
+  "ubuntu_temporary_builds_removed": [
+    "tmpc6zssrs5",
+    "tmpz38t_qau"
+  ],
+  "mode_c_preserved": true,
+  "card_accessed": false
+}
