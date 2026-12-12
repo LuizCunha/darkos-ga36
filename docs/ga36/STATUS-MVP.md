@@ -21,3 +21,9 @@ SNES em 60 Hz aprovado no teste curto pelo jogador, com imagem mais fluida e áu
 ## Rodada com SNES a 60 Hz contínuos
 
 SNES validado por 30 minutos no jogo testado. GBC com melhora de áudio relatada. PSX com BIOS original entrou na corrida e salvou SRAM, mas o áudio continua picotado. NES segue sem teste físico registrado. Ver [resultados](evidence/full60-test-20261212/README.md).
+
+## NES aprovado e PSX ainda no modo original
+
+O jogador confirmou o NES. As sessões 6 a 9 terminaram normalmente, sem falhas de submissão DRM. O PSX carregou a BIOS e manteve o áudio picotado a 55,13 Hz. O arquivo 60HZ - PSX.TXT contém espaços e não ativa o modo de 60 Hz. Repetir com 60HZ-PSX.TXT. GBA atingiu 59,40 trocas/s a 59,97 Hz. Mega Drive permaneceu a 55,13 Hz. Nenhuma nova sessão de GBC. [Medições da rodada](evidence/psx-nes-20261212/stats.json).
+
+Leitura sem escrita no cartão. Cópia temporária de 2 GiB removida após conferência. Logs preservados.
