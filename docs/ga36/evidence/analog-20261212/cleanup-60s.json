@@ -1,0 +1,9 @@
+{
+  "applied": true,
+  "kept": "analogico-panel2-20261212\\darkos-ga36-panel2-analogico-60s-20261212.img",
+  "kept_sha256": "7c184ae08283dd109535fee4198283156c26ad7ce34635cd90b930f18bf2f3b2",
+  "obsolete": "analogico-panel2-20261212\\darkos-ga36-panel2-analogico-20261212.img",
+  "obsolete_sha256": "246e6ebd545a1e9e6a30847060d297aba0e0707f3ff9bc6a8a5ccc43557d9190",
+  "free_before": 35955228672,
+  "free_after": 40249999360
+}

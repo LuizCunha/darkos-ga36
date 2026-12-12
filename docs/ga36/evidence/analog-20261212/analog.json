@@ -1,0 +1,29 @@
+{
+  "revision": "c884c5fb1bed5777d5722b7c817ae2346059f569",
+  "base_sha256": "c9f0d5cbf6934079d8b52835bd57178f2292dc13a67b217820ac61664b8b58b4",
+  "sha256": "246e6ebd545a1e9e6a30847060d297aba0e0707f3ff9bc6a8a5ccc43557d9190",
+  "size": 4294967296,
+  "root_sha256": "1b3b14818d1a273c9912737e7efa7aadd90ad51fbd5cce9f5dab2897b1d2132a",
+  "fat_sha256": "e22f5742e2d20274f6083620584bd698b147b5b4477abeed2703a96e4e561c14",
+  "files": {
+    "usr/local/bin/ga36-run-core": "bfe974a49d99438705552560ad70f45dc52d312479feebe57ef4294d5af5c856",
+    "usr/local/bin/ga36-measure-run": "f0fa783bbfd6ff086f66e2eb3d807f201e2d49c88fa6965ce0cd6309a9e1350e",
+    "etc/retroarch/ga36/mgba-sync-thread.cfg": "50e446240005949c6aa831d4572111b9f0875c27d8082784ea8106f30ff9e667",
+    "etc/retroarch/ga36/sync-audio-thread.cfg": "ee842ef774947b3cd973f3ec5cf7a59917165c61ae42b8d56f62aac30cb71b64",
+    "usr/local/lib/ga36-flip.so": "feabd73f9f45595a7081e8d9eaa77aace7a12bd3a2c6bbebf5929e2c47863e52",
+    "usr/local/lib/ga36-snes.so": "d70ddee61262a7bc7e784c3f677ee64687f2323a7850051c48b48613748fd3b6",
+    "usr/local/lib/snes9x2005_libretro.so": "ce7cb3e222c31b635db0bf7e4ade21f41a684f676b896f6f4f1e958424db79cf",
+    "etc/retroarch/ga36/mgba-sync.cfg": "ba7e34911daab1578b65958822362ad02dedd2da3cf9943de7c3d317df186ff3",
+    "etc/retroarch/ga36/mgba-log.cfg": "80b849ba32c824d74adf13cae3f867553ff181d0acec7045628459df201eb45f",
+    "etc/retroarch/ga36/sync-audio.cfg": "440dde1a92ed102284fb623bc02db1944b12fda2bdfcf1ae2ebe4b170db7f975",
+    "etc/retroarch/ga36/snes-dpad.cfg": "960461705a9648a738377e812c9737f9abbccb3669a6ce0b444b8f6d64803415",
+    "opt/emulationstation/resources/locale/pt/emulationstation2.po": "cdab0b23a9b73cb586d97e4f00e3ed6cd547b3d09e11d81ef30af20296e65223",
+    "usr/local/sbin/ga36-expand-roms": "1b8f4ab5572e8b32a1ac44f4dffd832dee7853f5b0828175d923dc522391a8dc"
+  },
+  "boot_prefix_unchanged": true,
+  "markers": [
+    "DESEMPENHO.txt",
+    "PREVIA60.TXT"
+  ],
+  "physical_test": "pending"
+}
