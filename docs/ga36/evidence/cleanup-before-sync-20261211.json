@@ -1,0 +1,17 @@
+{
+  "free_after": 11203223552,
+  "latest_image_preserved": true,
+  "nvidia_changed": false,
+  "free_before": 2613284864,
+  "card_accessed": false,
+  "removed": [
+    {
+      "bytes": 4294967296,
+      "path": "C:\\Users\\Luiz Henrique\\Desktop\\projeto_firmware\\ga36-lab\\images\\extra-systems-panel2-20261211\\darkos-ga36-panel2-novos-consoles-20261211.img"
+    },
+    {
+      "bytes": 4294967296,
+      "path": "C:\\Users\\Luiz Henrique\\Desktop\\projeto_firmware\\ga36-lab\\images\\runtime-panel2-20261211\\darkos-ga36-panel2-brilho-audio-pt-20261211.img"
+    }
+  ]
+}
