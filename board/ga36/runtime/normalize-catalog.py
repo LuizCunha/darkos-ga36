@@ -1,6 +1,10 @@
 from pathlib import Path
+def game_count(text):
+    return (text.replace('msgstr[0] "%i JEU DISPONIBLE"', 'msgstr[0] "%i JOGO DISPONÍVEL"')
+                .replace('msgstr[1] "%i JEUX DISPONIBLES"', 'msgstr[1] "%i JOGOS DISPONÍVEIS"'))
+
 def normalize(path):
-    lines=Path(path).read_text().splitlines();out=[];skip=False
+    lines=Path(path).read_text(encoding="utf-8").splitlines();out=[];skip=False
     for line in lines:
         if skip:
             skip=False
@@ -13,7 +17,7 @@ def normalize(path):
             line=line.replace('msgid ','msgstr ',1)
         if line=='msgstr "IMAGEM DE CARREGAMENTO DO JOGO""':line=line[:-1]
         out.append(line)
-    Path(path).write_text('\n'.join(out)+'\n')
+    Path(path).write_text(game_count('\n'.join(out)+'\n'),encoding='utf-8')
 if __name__=='__main__':
     import sys
     normalize(sys.argv[1])

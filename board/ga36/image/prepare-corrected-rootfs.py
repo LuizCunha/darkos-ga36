@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Apply verified GA36 boot fixes to the private, previously exported ARM rootfs."""
 import argparse
+import runpy
 import hashlib
 import json
 import os
@@ -116,6 +117,15 @@ def main():
         if digest(catalog)!=args.frontend_catalog_sha256:
             raise ValueError('Unexpected frontend catalog hash')
         install(catalog,'opt/emulationstation/resources/locale/pt/emulationstation2.po',0o644)
+    relative='opt/emulationstation/resources/locale/pt/emulationstation2.po'
+    pt=root/relative
+    if pt.is_file() and not pt.is_symlink():
+        fix_count=runpy.run_path(str(repo/'board/ga36/runtime/normalize-catalog.py'))['game_count']
+        original=pt.read_text(encoding='utf-8')
+        corrected=fix_count(original)
+        if original!=corrected:
+            pt.write_text(corrected,encoding='utf-8')
+            changes[relative]={'sha256':digest(pt),'mode':oct(stat.S_IMODE(pt.stat().st_mode))}
     install(repo/'board/ga36/audio/overlay/usr/local/bin/ga36-volume-keys',
             'usr/local/bin/ga36-volume-keys',0o755)
     install(repo/'board/ga36/audio/overlay/etc/systemd/system/ga36-volume-keys.service',
