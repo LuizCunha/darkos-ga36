@@ -25,10 +25,24 @@ run_core() {
  fi
  exec "$runner" /usr/bin/retroarch "$@"
 }
+profile=""
 if [ -n "$scope" ]; then
  profile="/etc/retroarch/ga36/$scope.cfg"
  [ -f "$profile" ] || exit 66
  mkdir -p "/roms/saves/$scope" "/roms/states/$scope"
+fi
+# Only GBA/SNES participate; the normal launch keeps vsync unchanged.
+if [ "$1" = mgba ]; then
+ profile=/etc/retroarch/ga36/mgba-log.cfg
+fi
+if [ -f /roms/TESTE-SINCRONIA.txt ]; then
+ case "$1" in
+  mgba) profile=/etc/retroarch/ga36/mgba-sync.cfg ;;
+  snes9x2005) profile=/etc/retroarch/ga36/sync-audio.cfg ;;
+ esac
+fi
+if [ -n "$profile" ]; then
+ [ -f "$profile" ] || exit 66
  run_core --config /home/player/.config/retroarch/retroarch.cfg --appendconfig "$profile" -L "$core" "$2"
 fi
 run_core --config /home/player/.config/retroarch/retroarch.cfg -L "$core" "$2"

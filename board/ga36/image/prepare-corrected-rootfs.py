@@ -60,10 +60,11 @@ def main():
             'usr/local/bin/ga36-measure-run',0o755)
     install(repo/'board/ga36/gaming/overlay/usr/local/bin/ga36-run-core',
             'usr/local/bin/ga36-run-core',0o755)
-    for system in ['mastersystem','gamegear','gbc']:
+    for system in ['mastersystem','gamegear','gbc','mgba-log','mgba-sync','sync-audio']:
         install(repo/('board/ga36/gaming/overlay/etc/retroarch/ga36/'+system+'.cfg'),
                 'etc/retroarch/ga36/'+system+'.cfg',0o644)
-        (root/'roms'/system).mkdir(parents=True,exist_ok=True)
+        if system in ('mastersystem','gamegear','gbc'):
+            (root/'roms'/system).mkdir(parents=True,exist_ok=True)
     install(repo/'board/ga36/integration/overlay/usr/local/sbin/ga36-expand-roms',
             'usr/local/sbin/ga36-expand-roms',0o755)
     install(resizer,'usr/local/sbin/ga36-fatresize',0o755)
