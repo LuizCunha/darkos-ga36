@@ -1,0 +1,31 @@
+Teste físico A/B de sincronização, 12/12/2026
+
+Antes da coleta, docker image prune --all removeu 27 imagens sem contêiner e
+informou 7,15 GB recuperados no Docker. Restaram duas imagens referenciadas.
+Sem exclusão de contêineres, volumes ou cache de compilação.
+EASYROMS Healthy. Leitura administrativa FileAccess.Read, sem reparos.
+SHA256 da cópia ext4 local de 2 GiB
+0fa74b39bba6a76606f88b805818e7ebf79b37a0ba11038e8ff4b2ae1c67ed96
+Extração por debugfs na cópia. Perfis identificados por argv de cada sessão.
+Três boots com ES iniciado aos 44,6 / 27,4 / 27,6 s e desligamento normal.
+Quatro saídas com código 0, sem mensagens DMA do mGBA.
+
+Jogo / modo | tempo RetroArch / intervalo amostrado | razão | CPU mediana
+SNES A | 424 / 425,85 s | 99,6% | 40,4%
+SNES B | 124 / 138,60 s | 89,5% | 35,9%
+GBA  A | 173 / 174,68 s | 99,0% | 56,3%
+GBA  B |  79 /  88,36 s | 89,4% | 56,8%
+
+A desliga VSync e mantém áudio síncrono. B mantém VSync normal.
+CPU em % de um núcleo. Medianas de 1,2 GHz CPU e 144 MHz GPU.
+Mali400, 640x480, modo DRM de 55,687557 Hz nos quatro testes.
+A razão é indicativa. As amostras a cada 2 s incluem inicialização, podem
+omitir a última fração da sessão e o tempo do conteúdo é inteiro. As cenas
+e durações não foram controladas. Não é medição de FPS ou de quadros perdidos.
+O usuário percebeu áudio perfeito e saltos visuais em A e som picotado com
+imagem mais fluida em B. O modo reportado permite menos atualizações que os
+59,92 e 59,73 FPS nominais. É compatível com cadência irregular em A e espera
+pelo vídeo em B. Sem contadores diretos de underrun ou apresentação por quadro.
+Não se observou mudança de resolução. Avaliar A como referência e testar
+vídeo em thread separada com áudio síncrono, medindo a cadência real.
+Nenhuma mudança de firmware ou cartão nesta rodada.

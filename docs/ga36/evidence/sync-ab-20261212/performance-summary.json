@@ -1,0 +1,213 @@
+{
+  "sessions": [
+    {
+      "session": "session-4508d0i3",
+      "core": "/usr/local/lib/libretro/snes9x2005_libretro.so",
+      "samples": 213,
+      "invalid_sample_lines": 0,
+      "sample_duration_seconds": 425.85,
+      "process_cpu_percent_one_core_100": {
+        "min": 27.884846028776014,
+        "median": 40.357144518411104,
+        "max": 46.74242195744109
+      },
+      "cpu_khz": {
+        "min": 480000.0,
+        "median": 1200000.0,
+        "max": 1200000.0
+      },
+      "gpu_hz": {
+        "min": 144000000.0,
+        "median": 144000000.0,
+        "max": 144000000.0
+      },
+      "temperature_millicelsius": {
+        "min": 34506.0,
+        "median": 44388.0,
+        "max": 48762.0
+      },
+      "governors": [
+        "schedutil"
+      ],
+      "refresh_lines": [
+        "[INFO] [DRM]: Mode 0: (640x480) 640 x 480, 55.687557 Hz"
+      ],
+      "renderer_lines": [
+        "[INFO] [GL]: Vendor: Mesa, Renderer: Mali400."
+      ],
+      "log_bytes": 6130,
+      "nul_bytes": 0,
+      "gba_dma_log_lines": 0,
+      "exit": {
+        "returncode": 0
+      },
+      "mode": "A",
+      "profile": "sync-audio.cfg",
+      "game": "Super Mario All-Stars + Super Mario World (USA).sfc",
+      "timing": [
+        "[INFO] [Core]: Geometry: 256x224, Aspect: 1.333, FPS: 59.92, Sample rate: 32040.00 Hz.",
+        "[INFO] [Audio]: Set audio input rate to: 32081.31 Hz.",
+        "[INFO] [ALSA]: Buffer size: 3072 frames (24576 bytes)",
+        "[INFO] [Audio]: Started synchronous audio driver.",
+        "[INFO] [Core]: Content ran for a total of: 00 hours, 07 minutes, 04 seconds."
+      ]
+    },
+    {
+      "session": "session-836z4jy2",
+      "core": "/usr/local/lib/libretro/snes9x2005_libretro.so",
+      "samples": 70,
+      "invalid_sample_lines": 0,
+      "sample_duration_seconds": 138.6,
+      "process_cpu_percent_one_core_100": {
+        "min": 25.405959308095937,
+        "median": 35.866503368071164,
+        "max": 43.17996803975604
+      },
+      "cpu_khz": {
+        "min": 648000.0,
+        "median": 1200000.0,
+        "max": 1200000.0
+      },
+      "gpu_hz": {
+        "min": 144000000.0,
+        "median": 144000000.0,
+        "max": 144000000.0
+      },
+      "temperature_millicelsius": {
+        "min": 44226.0,
+        "median": 48276.0,
+        "max": 50220.0
+      },
+      "governors": [
+        "schedutil"
+      ],
+      "refresh_lines": [
+        "[INFO] [DRM]: Mode 0: (640x480) 640 x 480, 55.687557 Hz"
+      ],
+      "renderer_lines": [
+        "[INFO] [GL]: Vendor: Mesa, Renderer: Mali400."
+      ],
+      "log_bytes": 5614,
+      "nul_bytes": 0,
+      "gba_dma_log_lines": 0,
+      "exit": {
+        "returncode": 0
+      },
+      "mode": "B",
+      "profile": null,
+      "game": "Super Mario All-Stars + Super Mario World (USA).sfc",
+      "timing": [
+        "[INFO] [Core]: Geometry: 256x224, Aspect: 1.333, FPS: 59.92, Sample rate: 32040.00 Hz.",
+        "[INFO] [Audio]: Set audio input rate to: 32081.31 Hz.",
+        "[INFO] [ALSA]: Buffer size: 3072 frames (24576 bytes)",
+        "[INFO] [Audio]: Started synchronous audio driver.",
+        "[INFO] [Core]: Content ran for a total of: 00 hours, 02 minutes, 04 seconds."
+      ]
+    },
+    {
+      "session": "session-j8ikn13k",
+      "core": "/usr/lib/arm-linux-gnueabihf/libretro/mgba_libretro.so",
+      "samples": 45,
+      "invalid_sample_lines": 0,
+      "sample_duration_seconds": 88.36,
+      "process_cpu_percent_one_core_100": {
+        "min": 25.870808722580296,
+        "median": 56.77051347969424,
+        "max": 76.74914537995221
+      },
+      "cpu_khz": {
+        "min": 912000.0,
+        "median": 1200000.0,
+        "max": 1200000.0
+      },
+      "gpu_hz": {
+        "min": 144000000.0,
+        "median": 144000000.0,
+        "max": 144000000.0
+      },
+      "temperature_millicelsius": {
+        "min": 48924.0,
+        "median": 51354.0,
+        "max": 52974.0
+      },
+      "governors": [
+        "schedutil"
+      ],
+      "refresh_lines": [
+        "[INFO] [DRM]: Mode 0: (640x480) 640 x 480, 55.687557 Hz"
+      ],
+      "renderer_lines": [
+        "[INFO] [GL]: Vendor: Mesa, Renderer: Mali400."
+      ],
+      "log_bytes": 5508,
+      "nul_bytes": 0,
+      "gba_dma_log_lines": 0,
+      "exit": {
+        "returncode": 0
+      },
+      "mode": "B",
+      "profile": "mgba-log.cfg",
+      "game": "Pokemon - Emerald Version (USA, Europe).gba",
+      "timing": [
+        "[INFO] [Core]: Geometry: 240x160, Aspect: 1.500, FPS: 59.73, Sample rate: 32768.00 Hz.",
+        "[INFO] [Audio]: Set audio input rate to: 32917.50 Hz.",
+        "[INFO] [ALSA]: Buffer size: 3072 frames (24576 bytes)",
+        "[INFO] [Audio]: Started synchronous audio driver.",
+        "[INFO] [Core]: Content ran for a total of: 00 hours, 01 minutes, 19 seconds."
+      ]
+    },
+    {
+      "session": "session-zmoou4zx",
+      "core": "/usr/lib/arm-linux-gnueabihf/libretro/mgba_libretro.so",
+      "samples": 88,
+      "invalid_sample_lines": 0,
+      "sample_duration_seconds": 174.68,
+      "process_cpu_percent_one_core_100": {
+        "min": 29.368888091099368,
+        "median": 56.32044450925824,
+        "max": 84.17066992292358
+      },
+      "cpu_khz": {
+        "min": 1008000.0,
+        "median": 1200000.0,
+        "max": 1200000.0
+      },
+      "gpu_hz": {
+        "min": 144000000.0,
+        "median": 144000000.0,
+        "max": 144000000.0
+      },
+      "temperature_millicelsius": {
+        "min": 46494.0,
+        "median": 49653.0,
+        "max": 52326.0
+      },
+      "governors": [
+        "schedutil"
+      ],
+      "refresh_lines": [
+        "[INFO] [DRM]: Mode 0: (640x480) 640 x 480, 55.687557 Hz"
+      ],
+      "renderer_lines": [
+        "[INFO] [GL]: Vendor: Mesa, Renderer: Mali400."
+      ],
+      "log_bytes": 5556,
+      "nul_bytes": 0,
+      "gba_dma_log_lines": 0,
+      "exit": {
+        "returncode": 0
+      },
+      "mode": "A",
+      "profile": "mgba-sync.cfg",
+      "game": "Pokemon - Emerald Version (USA, Europe).gba",
+      "timing": [
+        "[INFO] [Core]: Geometry: 240x160, Aspect: 1.500, FPS: 59.73, Sample rate: 32768.00 Hz.",
+        "[INFO] [Audio]: Set audio input rate to: 32917.50 Hz.",
+        "[INFO] [ALSA]: Buffer size: 3072 frames (24576 bytes)",
+        "[INFO] [Audio]: Started synchronous audio driver.",
+        "[INFO] [Core]: Content ran for a total of: 00 hours, 02 minutes, 53 seconds."
+      ]
+    }
+  ],
+  "note": "CPU is process utime+stime delta, 100%=one core. No measured frame times. Interrupted logs may be incomplete."
+}
