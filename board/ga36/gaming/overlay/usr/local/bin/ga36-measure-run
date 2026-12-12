@@ -35,7 +35,12 @@ def main():
     (dest/'ga36-session.json').write_text(json.dumps({'argv':command,'sample_seconds':2,
        'sample_limit':450,'log_byte_limit':LIMIT,'clock_ticks':os.sysconf('SC_CLK_TCK'),
        'hardware_policy_changed':False},indent=2)+'\n')
-    child=subprocess.Popen(command,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+    env=os.environ.copy()
+    probe='/usr/local/lib/ga36-flip.so'
+    if (Path(probe).is_file() and not env.get('LD_PRELOAD') and
+            any(Path(arg).name in ('mgba_libretro.so','snes9x2005_libretro.so') for arg in command)):
+        env.update(LD_PRELOAD=probe,GA36_FLIP_REPORT=str(dest/'flips.json'))
+    child=subprocess.Popen(command,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
     def forward(sig,frame):
         if child.poll() is None:child.send_signal(sig)
     for sig in (signal.SIGTERM,signal.SIGINT,signal.SIGHUP):signal.signal(sig,forward)

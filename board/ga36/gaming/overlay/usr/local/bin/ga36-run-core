@@ -35,7 +35,12 @@ fi
 if [ "$1" = mgba ]; then
  profile=/etc/retroarch/ga36/mgba-log.cfg
 fi
-if [ -f /roms/TESTE-SINCRONIA.txt ]; then
+if [ -f /roms/MODO-C.txt ]; then
+ case "$1" in
+  mgba) profile=/etc/retroarch/ga36/mgba-sync-thread.cfg ;;
+  snes9x2005) profile=/etc/retroarch/ga36/sync-audio-thread.cfg ;;
+ esac
+elif [ -f /roms/TESTE-SINCRONIA.txt ]; then
  case "$1" in
   mgba) profile=/etc/retroarch/ga36/mgba-sync.cfg ;;
   snes9x2005) profile=/etc/retroarch/ga36/sync-audio.cfg ;;

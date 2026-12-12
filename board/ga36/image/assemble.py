@@ -58,6 +58,7 @@ def sanitize_rootfs(root):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--panels',nargs='+',type=int,choices=[1,2],default=[1,2])
+    parser.add_argument('--mode-c', action='store_true')
     parser.add_argument('--sync-test', action='store_true')
     parser.add_argument('--performance-test', action='store_true')
     parser.add_argument('--rootfs', required=True)
@@ -104,6 +105,10 @@ def main():
         marker = build/'DESEMPENHO.txt'
         marker.write_text('Coleta de desempenho ativa. Remova este arquivo para desativar.\n')
         run('mcopy', '-i', str(gamesimg), str(marker), '::/DESEMPENHO.txt')
+    if args.mode_c:
+        marker=build/'MODO-C.txt'
+        marker.write_text('Video em thread separada. Renomeie para OFF-C.txt para comparar com A.\n')
+        run('mcopy','-i',str(gamesimg),str(marker),'::/MODO-C.txt')
     if args.sync_test:
         sync_marker = build/'TESTE-SINCRONIA.txt'
         sync_marker.write_text('GBA e SNES com VSync desligado. Renomeie para SINCRONIA-OFF.txt para comparar com o modo normal.\n')
@@ -114,7 +119,7 @@ def main():
     for slot, typ, start, size in [(0, 0x83, 262144, 4194304), (1, 0x0b, 4456448, 3932160)]:
         struct.pack_into('<B3sB3sII', mbr, 446 + slot * 16, 0, b'\xfe\xff\xff', typ, b'\xfe\xff\xff', start, size)
     mbr[510:] = b'\x55\xaa'
-    manifest = {'sync_test_enabled':args.sync_test, 'performance_test_enabled':args.performance_test, 'status': 'experimental-not-device-tested', 'removed_container_markers': removed_markers, 'kernel_release': release, 'rootfs_input_sha256': digest(rootfs), 'kernel_modules_sha256': digest(modules), 'stock_prefix_sha256': digest(prefix), 'rootfs_partition_sha256': digest(rootimg), 'games_partition_sha256': digest(gamesimg), 'root_start': 134217728, 'games_start': 2281701376, 'image_size': 4294967296, 'variants': []}
+    manifest = {'mode_c':args.mode_c, 'sync_test_enabled':args.sync_test, 'performance_test_enabled':args.performance_test, 'status': 'experimental-not-device-tested', 'removed_container_markers': removed_markers, 'kernel_release': release, 'rootfs_input_sha256': digest(rootfs), 'kernel_modules_sha256': digest(modules), 'stock_prefix_sha256': digest(prefix), 'rootfs_partition_sha256': digest(rootimg), 'games_partition_sha256': digest(gamesimg), 'root_start': 134217728, 'games_start': 2281701376, 'image_size': 4294967296, 'variants': []}
     for panel in dict.fromkeys(args.panels):
         kernel = regular(kernel_dir / f'android_boot_a33_panel{panel}.img')
         if kernel.stat().st_size > 134217728 - 88080384:
