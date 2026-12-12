@@ -39,6 +39,13 @@ def main():
     probe='/usr/local/lib/ga36-flip.so'
     if (Path(probe).is_file() and not env.get('LD_PRELOAD') and
             any(Path(arg).name in ('mgba_libretro.so','snes9x2005_libretro.so') for arg in command)):
+        snes='/usr/local/lib/libretro/snes9x2005_libretro.so'
+        proxy=Path('/usr/local/lib/snes9x2005_libretro.so')
+        extended=Path('/usr/local/lib/ga36-snes.so')
+        if ('-L' in command and command[command.index('-L')+1:][:1]==[snes]
+                and proxy.is_file() and extended.is_file()):
+            command[command.index('-L')+1]=str(proxy)
+            probe=extended
         env.update(LD_PRELOAD=probe,GA36_FLIP_REPORT=str(dest/'flips.json'))
     child=subprocess.Popen(command,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
     def forward(sig,frame):

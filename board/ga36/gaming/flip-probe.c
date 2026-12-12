@@ -17,6 +17,10 @@ typedef struct {
 } Timing;
 typedef struct {
     Timing requests, completions;
+#ifdef GA36_SNES
+    Timing frames, egl;
+    uint64_t duplicates, egl_failed, swap_ns, slow, pending;
+#endif
     uint64_t failed, sequence_steps, gaps;
     unsigned sequence;
 } Stats;
@@ -39,6 +43,9 @@ static void record(Timing *t,uint64_t ns){
     t->last=ns;
     t->count++;
 }
+#ifdef GA36_SNES
+#include "snes-egl.inc"
+#endif
 static void completed(unsigned seq,unsigned s,unsigned us){
     int saved=errno;
     pthread_mutex_lock(&mu);
@@ -106,6 +113,14 @@ static void save(const Stats *s,int final){
         timing(f,&s->requests);
         fputs(",\"completions\":",f);
         timing(f,&s->completions);
+#ifdef GA36_SNES
+        fputs(",\"frames\":",f);
+        timing(f,&s->frames);
+        fputs(",\"egl\":",f);
+        timing(f,&s->egl);
+        fprintf(f,",\"duplicates\":%llu,\"egl_failed\":%llu,\"swap_ns\":%llu,\"swap_ge16ms\":%llu,\"pending_at_swap_end\":%llu",
+                s->duplicates,s->egl_failed,s->swap_ns,s->slow,s->pending);
+#endif
         fputs("}\n",f);
         int ok=!ferror(f) && fflush(f)==0 && fsync(fileno(f))==0;
         if(!fclose(f) && ok)rename(tmp,path);
