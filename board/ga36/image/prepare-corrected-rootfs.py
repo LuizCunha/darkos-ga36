@@ -56,8 +56,9 @@ def main():
         changes[relative]={'sha256':digest(target),'mode':oct(mode)}
     install(repo/'board/ga36/gaming/overlay/etc/emulationstation/es_systems.cfg',
             'etc/emulationstation/es_systems.cfg',0o644)
+    drm_headers=Path(os.environ.get('GA36_DRM_INCLUDE','/usr/include'))
     probe=work/'ga36-flip.so'
-    subprocess.run(['arm-linux-gnueabihf-gcc','-O2','-shared','-fPIC',str(repo/'board/ga36/gaming/flip-probe.c'),'-o',str(probe),'-ldl','-pthread'],check=True)
+    subprocess.run(['arm-linux-gnueabihf-gcc','-I'+str(drm_headers),'-I'+str(drm_headers/'libdrm'),'-O2','-shared','-fPIC',str(repo/'board/ga36/gaming/flip-probe.c'),'-o',str(probe),'-ldl','-pthread'],check=True)
     install(probe,'usr/local/lib/ga36-flip.so',0o755)
     install(repo/'board/ga36/gaming/overlay/usr/local/bin/ga36-measure-run',
             'usr/local/bin/ga36-measure-run',0o755)

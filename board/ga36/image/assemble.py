@@ -111,7 +111,7 @@ def main():
         run('mcopy','-i',str(gamesimg),str(marker),'::/MODO-C.txt')
     if args.sync_test:
         sync_marker = build/'TESTE-SINCRONIA.txt'
-        sync_marker.write_text('GBA e SNES com VSync desligado. Renomeie para SINCRONIA-OFF.txt para comparar com o modo normal.\n')
+        sync_marker.write_text('GBA e SNES com VSync desligado. Modo A padrao. Crie MODO-B.txt para ativar VSync ou MODO-C.txt para video em thread.\n')
         run('mcopy', '-i', str(gamesimg), str(sync_marker), '::/TESTE-SINCRONIA.txt')
     run('fsck.vfat', '-n', str(gamesimg))
     mbr = bytearray(512)
