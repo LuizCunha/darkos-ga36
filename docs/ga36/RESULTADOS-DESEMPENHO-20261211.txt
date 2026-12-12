@@ -1,0 +1,56 @@
+Segunda rodada: controles, saves, Reset e desempenho — 11/12/2026
+
+Coleta da imagem panel2 controles/desempenho; cartão D: EASYROMS Warning.
+Leitor administrativo com FileAccess.Read, identidade/layout conferidos.
+Cópia Linux 2147483648 bytes, SHA256 e68d6577a657ee5dbbebfdf99bef1d60de6924dea0c4acc56b08d01e1a605b65.
+Nenhum comando de reparo ou escrita no cartão. Análise na cópia com debugfs
+sem -w, journalctl e Python. Não se afirma bloqueio de escritas do Windows.
+Primeira cópia falhou por falta de espaço e foi descartada. Compactadas apenas
+quatro cópias locais antigas de diagnóstico, sem apagar seu conteúdo; nova
+leitura concluída. Originais e jogos preservados. Logs brutos ficam em outputs.
+
+Resultados físicos e controles
+Usuário confirmou gravação/retomada de partida e navegação após sair do jogo.
+ES reconheceu o mesmo controle como known joystick após três retornos nos logs.
+Três sessões RetroArch encerraram com retorno 0; uma sessão GBA não tem exit.json,
+com cauda nula no log e uma linha de amostra inválida, compatível com interrupção.
+Não se tratam esses bytes perdidos como métricas válidas.
+
+Desempenho — medições e limites
+Super Mario All-Stars + Super Mario World (USA): snes9x2005.
+Pokemon Emerald (USA, Europe): mGBA. Ambos usam renderer Mali400/OpenGL ES 2.0.
+Todos registram modo DRM 640x480 a 55,687557 Hz. Núcleos declaram 59,92 FPS
+(SNES) e 59,73 FPS (GBA), valores nominais, não FPS medidos. Diferença de
+aproximadamente 7% com vsync habilitado é hipótese forte para velocidade menor
+e sincronização de áudio inadequada; ainda requer comparação controlada.
+CPU mediana de 1,2 GHz, governor schedutil. GPU amostrada sempre 144 MHz.
+Temperaturas 36,6–53,0 graus C. Não há evidência suficiente para afirmar
+throttling ou excluir pausas curtas entre amostras de dois segundos.
+Carga mediana do processo, 100%=um núcleo: SNES 35,9/38,1%; GBA 52,8/56,3%.
+Não é uma medição direta de tempo de quadro nem prova de folga em toda cena.
+O GBA completo gerou 18275 mensagens DMA em ~197 segundos amostrados, 1,41 MB
+de log. A instrumentação verbose pode acrescentar carga: reduzir o log interno
+do núcleo e comparar com coleta desligada antes de atribuir tudo ao mGBA.
+Avisos GameMode/MIDI ausentes não demonstram a causa do áudio lento.
+
+Reset e inicialização
+O boot após Reset voltou a falhar: dirty bit e diferença 65:01/00 entre setores
+de boot, sem divergência FSInfo nesta rodada. check_fat bloqueou roms.mount e
+ES; recuperação tty2 abriu login. O desligamento normal subsequente foi
+registrado, mas não limpa a FAT que não chegou a ser montada.
+O laboratório anterior cobre dirty+contador; acrescentar dirty sem divergência
+de contador antes de considerar a recuperação restrita pronta para integração.
+Serviço ES iniciado em ~46,3 s no primeiro boot (expansão) e ~27,3/27,5 s nos
+seguintes; logs do menu mostram carregamento alguns segundos depois.
+
+Próximas alterações propostas
+1. Reduzir log DMA do núcleo mantendo informações do frontend e medições.
+2. Testar sincronização do RetroArch em perfil separado, preservando o panel2
+   funcional; comparar velocidade/áudio e possíveis cortes horizontais de imagem.
+   Não alterar clock/temporização física do painel sem validar especificação.
+3. Ampliar testes FAT dirty-only e validar a recuperação restrita antes de
+   habilitá-la em nova imagem. Não usar reparo genérico no cartão atual.
+
+Nesta etapa nenhum firmware/configuração foi modificado e nenhuma imagem foi
+gerada. Diagnóstico e evidências selecionadas registrados no Git; logs DMA
+repetitivos e bytes nulos omitidos apenas das cópias textuais para o repositório.

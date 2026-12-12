@@ -1,0 +1,171 @@
+{
+  "sessions": [
+    {
+      "session": "session-29aniqo2",
+      "core": "/usr/lib/arm-linux-gnueabihf/libretro/mgba_libretro.so",
+      "samples": 51,
+      "invalid_sample_lines": 1,
+      "sample_duration_seconds": 100.43,
+      "process_cpu_percent_one_core_100": {
+        "min": 28.87127680606335,
+        "median": 56.294285493398604,
+        "max": 76.73725004436578
+      },
+      "cpu_khz": {
+        "min": 120000.0,
+        "median": 1200000.0,
+        "max": 1200000.0
+      },
+      "gpu_hz": {
+        "min": 144000000.0,
+        "median": 144000000.0,
+        "max": 144000000.0
+      },
+      "temperature_millicelsius": {
+        "min": 48114.0,
+        "median": 51678.0,
+        "max": 52974.0
+      },
+      "governors": [
+        "schedutil"
+      ],
+      "refresh_lines": [
+        "[INFO] [DRM]: Mode 0: (640x480) 640 x 480, 55.687557 Hz"
+      ],
+      "renderer_lines": [
+        "[INFO] [GL]: Vendor: Mesa, Renderer: Mali400."
+      ],
+      "log_bytes": 524288,
+      "nul_bytes": 32768,
+      "gba_dma_log_lines": 6320,
+      "exit": null
+    },
+    {
+      "session": "session-jkkoww7q",
+      "core": "/usr/local/lib/libretro/snes9x2005_libretro.so",
+      "samples": 71,
+      "invalid_sample_lines": 0,
+      "sample_duration_seconds": 140.62,
+      "process_cpu_percent_one_core_100": {
+        "min": 25.880573536981938,
+        "median": 38.097146238051835,
+        "max": 53.06468712914764
+      },
+      "cpu_khz": {
+        "min": 912000.0,
+        "median": 1200000.0,
+        "max": 1200000.0
+      },
+      "gpu_hz": {
+        "min": 144000000.0,
+        "median": 144000000.0,
+        "max": 144000000.0
+      },
+      "temperature_millicelsius": {
+        "min": 48114.0,
+        "median": 49896.0,
+        "max": 50868.0
+      },
+      "governors": [
+        "schedutil"
+      ],
+      "refresh_lines": [
+        "[INFO] [DRM]: Mode 0: (640x480) 640 x 480, 55.687557 Hz"
+      ],
+      "renderer_lines": [
+        "[INFO] [GL]: Vendor: Mesa, Renderer: Mali400."
+      ],
+      "log_bytes": 5614,
+      "nul_bytes": 0,
+      "gba_dma_log_lines": 0,
+      "exit": {
+        "returncode": 0
+      }
+    },
+    {
+      "session": "session-t29i8ouv",
+      "core": "/usr/lib/arm-linux-gnueabihf/libretro/mgba_libretro.so",
+      "samples": 99,
+      "invalid_sample_lines": 0,
+      "sample_duration_seconds": 196.74,
+      "process_cpu_percent_one_core_100": {
+        "min": 25.88741615782145,
+        "median": 52.79815635535712,
+        "max": 78.17194163634326
+      },
+      "cpu_khz": {
+        "min": 1104000.0,
+        "median": 1200000.0,
+        "max": 1200000.0
+      },
+      "gpu_hz": {
+        "min": 144000000.0,
+        "median": 144000000.0,
+        "max": 144000000.0
+      },
+      "temperature_millicelsius": {
+        "min": 44388.0,
+        "median": 48600.0,
+        "max": 50868.0
+      },
+      "governors": [
+        "schedutil"
+      ],
+      "refresh_lines": [
+        "[INFO] [DRM]: Mode 0: (640x480) 640 x 480, 55.687557 Hz"
+      ],
+      "renderer_lines": [
+        "[INFO] [GL]: Vendor: Mesa, Renderer: Mali400."
+      ],
+      "log_bytes": 1412624,
+      "nul_bytes": 0,
+      "gba_dma_log_lines": 18275,
+      "exit": {
+        "returncode": 0
+      }
+    },
+    {
+      "session": "session-zu1t2fjw",
+      "core": "/usr/local/lib/libretro/snes9x2005_libretro.so",
+      "samples": 113,
+      "invalid_sample_lines": 0,
+      "sample_duration_seconds": 224.97,
+      "process_cpu_percent_one_core_100": {
+        "min": 25.88997729230434,
+        "median": 35.85164271159708,
+        "max": 44.847750274347895
+      },
+      "cpu_khz": {
+        "min": 912000.0,
+        "median": 1200000.0,
+        "max": 1200000.0
+      },
+      "gpu_hz": {
+        "min": 144000000.0,
+        "median": 144000000.0,
+        "max": 144000000.0
+      },
+      "temperature_millicelsius": {
+        "min": 36612.0,
+        "median": 43416.0,
+        "max": 46170.0
+      },
+      "governors": [
+        "schedutil"
+      ],
+      "refresh_lines": [
+        "[INFO] [DRM]: Mode 0: (640x480) 640 x 480, 55.687557 Hz"
+      ],
+      "renderer_lines": [
+        "[INFO] [GL]: Vendor: Mesa, Renderer: Mali400."
+      ],
+      "log_bytes": 5976,
+      "nul_bytes": 0,
+      "gba_dma_log_lines": 0,
+      "exit": {
+        "returncode": 0
+      }
+    }
+  ],
+  "note": "CPU is process utime+stime delta, 100%=one core. No measured frame times. Interrupted logs may be incomplete."
+}

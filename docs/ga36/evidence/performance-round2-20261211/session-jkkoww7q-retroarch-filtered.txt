@@ -1,0 +1,95 @@
+[WARN] [GameMode]: GameMode cannot be enabled on this system ("dlopen failed - libgamemode.so: cannot open shared object file: No such file or directory.") https://github.com/FeralInteractive/gamemode needs to be installed.
+[WARN] [Config]: GameMode unsupported - disabling..
+[INFO] RetroArch 1.20.0 (Git b2ceb50)
+[INFO] === Build =======================================
+[INFO] CPU Model Name: ARMv7 Processor rev 5 (v7l)
+
+[INFO] Capacidades: NEON VFPV3 VFPV4
+[INFO] Version: 1.20.0
+[INFO] Git: b2ceb50
+[INFO] Built: Feb 21 2025
+[INFO] =================================================
+[INFO] [Input]: Found input driver: "udev".
+[INFO] [Core]: Loading dynamic libretro core from: "/usr/local/lib/libretro/snes9x2005_libretro.so"
+[INFO] [Overrides]: Redirecionando arquivo dados da memória do jogo em "/roms/saves/Snes9x 2005/Super Mario All-Stars + Super Mario World (USA).srm".
+[INFO] [Overrides]: Redirecionando o jogo salvo em "/roms/states/Snes9x 2005/Super Mario All-Stars + Super Mario World (USA).state".
+[INFO] [Environ]: GET_LOG_INTERFACE.
+[INFO] [Environ]: GET_CORE_OPTIONS_VERSION.
+[INFO] [Environ]: GET_LANGUAGE: "7".
+[INFO] [Environ]: RETRO_ENVIRONMENT_SET_CORE_OPTIONS_V2_INTL.
+[INFO] [Environ]: GET_PERF_INTERFACE.
+[INFO] [Environ]: GET_LOG_INTERFACE.
+[INFO] [Environ]: SET_SUPPORT_ACHIEVEMENTS: yes.
+[INFO] [Environ]: SET_PIXEL_FORMAT: RGB565.
+[libretro INFO] Frontend supports RGB565 - will use that instead of XRGB1555.
+[INFO] [Content]: Carregando arquivo de conteúdo: "/roms/snes/Super Mario All-Stars + Super Mario World (USA).sfc".
+[INFO] [Environ]: SET_INPUT_DESCRIPTORS:
+[INFO] [Environ]: SET_AUDIO_BUFFER_STATUS_CALLBACK.
+[INFO] [Core]: Versão da API libretro: 1, Compilado contra a API: 1
+[INFO] [Core]: Geometry: 256x224, Aspect: 1.333, FPS: 59.92, Sample rate: 32040.00 Hz.
+[INFO] [Video]: Set video size to: fullscreen.
+[INFO] [DRM]: Found 1 connectors.
+[INFO] [DRM]: Connector 0 connected: yes
+[INFO] [DRM]: Connector 0 has 1 modes.
+[INFO] [DRM]: Connector 0 assigned to monitor index: #1.
+[INFO] [DRM]: Mode 0: (640x480) 640 x 480, 55.687557 Hz
+[INFO] [GL]: Found GL context: "kms".
+[INFO] [GL]: Detecting screen resolution: 640x480.
+[INFO] [EGL] Found EGL client version >= 1.5, trying eglGetPlatformDisplay
+[INFO] [EGL]: EGL version: 1.5
+[INFO] [EGL]: Current context: 0x17556c0.
+[INFO] [KMS]: New FB: 640x480 (stride: 2560).
+[INFO] [GL]: Vendor: Mesa, Renderer: Mali400.
+[INFO] [GL]: Version: OpenGL ES 2.0 Mesa 25.0.7.
+[INFO] [GL]: Using resolution 640x480.
+[INFO] [GL]: Default shader backend found: glsl.
+[INFO] [Shader driver]: Using GLSL shader backend.
+[WARN] [GL]: Stock GLSL shaders will be used.
+[INFO] [GLSL]: Found GLSL vertex shader.
+[INFO] [GLSL]: Found GLSL fragment shader.
+[INFO] [GLSL]: Linking GLSL program.
+[INFO] [GLSL]: Found GLSL vertex shader.
+[INFO] [GLSL]: Found GLSL fragment shader.
+[INFO] [GLSL]: Linking GLSL program.
+[INFO] [GLSL]: Found GLSL vertex shader.
+[INFO] [GLSL]: Found GLSL fragment shader.
+[INFO] [GLSL]: Linking GLSL program.
+[INFO] [GL]: Using 4 textures.
+[INFO] [GL]: Loaded 1 program(s).
+[INFO] [Video]: Graphics driver did not initialize an input driver. Attempting to pick a suitable driver.
+[INFO] [udev]: Keyboard #0: "1c22800.lradc" (/dev/input/event0).
+[INFO] [udev]: Keyboard #1: "axp20x-pek" (/dev/input/event1).
+[INFO] [udev]: Pad #0 (/dev/input/event2) supports 0 force feedback effects.
+[INFO] [Autoconf]: GA36-MB Gamepad conectado na porta 1.
+[INFO] [Joypad]: Found joypad driver: "udev".
+[INFO] [Video]: Found display server: "kms".
+[INFO] [Audio]: Set audio input rate to: 32081.31 Hz.
+[INFO] [ALSA]: Using ALSA version 1.2.14
+[INFO] [ALSA]: Using FLOAT_LE sample format for PLAYBACK device "default"
+[INFO] [ALSA]: Period: 4 periods per buffer (768 frames, 6144 bytes)
+[INFO] [ALSA]: Buffer size: 3072 frames (24576 bytes)
+[INFO] [ALSA]: Can pause: yes.
+[INFO] [ALSA]: Initialized PLAYBACK device "default"
+[INFO] [Audio]: Started synchronous audio driver.
+[INFO] [ALSA] Using ALSA version 1.2.14
+[INFO] [Microphone]: Initialized microphone driver.
+[INFO] [Display]: Found display driver: "gl".
+ALSA lib seq_hw.c:540:(snd_seq_hw_open) open /dev/snd/seq failed: No such file or directory
+[ERROR] [MIDI]: snd_seq_open failed with error -2.
+[ERROR] [MIDI]: Initialization failed.
+[INFO] [Playlist]: Carregando arquivo de histórico: "/home/player/.config/retroarch/content_history.lpl".
+[INFO] [Playlist]: Carregando arquivo de histórico: "/home/player/.config/retroarch/content_music_history.lpl".
+[INFO] [Playlist]: Carregando arquivo de histórico: "/home/player/.config/retroarch/content_video_history.lpl".
+[INFO] [Playlist]: Carregando arquivo de histórico: "/home/player/.config/retroarch/content_image_history.lpl".
+[INFO] [Playlist]: Carregando o arquivo de favoritos: "/home/player/.config/retroarch/content_favorites.lpl".
+[INFO] [Playlist]: Written to playlist file: "/home/player/.config/retroarch/content_history.lpl".
+[INFO] [Environ]: RETRO_ENVIRONMENT_SET_MINIMUM_AUDIO_LATENCY.
+[INFO] [KMS]: New FB: 640x480 (stride: 2560).
+[INFO] [KMS]: New FB: 640x480 (stride: 2560).
+[INFO] [SRAM]: Salvando tipo de RAM #0 em "/roms/saves/Snes9x 2005/Super Mario All-Stars + Super Mario World (USA).srm".
+[INFO] [SRAM]: Salvo com sucesso em "/roms/saves/Snes9x 2005/Super Mario All-Stars + Super Mario World (USA).srm".
+[INFO] [Core]: Content ran for a total of: 00 hours, 02 minutes, 07 seconds.
+[INFO] [Core]: Unloading game..
+[INFO] [Core]: Unloading core..
+[INFO] [Core]: Unloading core symbols..
+[INFO] [Core]: Saved core options file to "/home/player/.config/retroarch/config/Snes9x 2005/Snes9x 2005.opt".

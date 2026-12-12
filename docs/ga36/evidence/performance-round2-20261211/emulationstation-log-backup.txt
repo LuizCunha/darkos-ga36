@@ -1,0 +1,67 @@
+2026-04-13 16:38:34	INFO	GA36 locale: MENU PRINCIPAL
+2026-04-13 16:38:34	INFO	EmulationStation - v2.13.0.0 CHMOD, built Dec 11 2026 - 11:53:15
+2026-04-13 16:38:34	INFO	Parsing XML file "/opt/emulationstation/resources/mamenames.xml"...
+2026-04-13 16:38:34	INFO	Parsing XML file "/opt/emulationstation/resources/mamebioses.xml"...
+2026-04-13 16:38:34	INFO	Parsing XML file "/opt/emulationstation/resources/mamedevices.xml"...
+2026-04-13 16:38:34	INFO	Window::init
+2026-04-13 16:38:34	INFO	Creating window...
+2026-04-13 16:38:35	INFO	Created window successfully.
+2026-04-13 16:38:35	INFO	GA36: GL version=OpenGL ES-CM 1.1 Mesa 25.0.7; renderer=Mali400
+2026-04-13 16:38:35	INFO	Checking available OpenGL extensions...
+2026-04-13 16:38:35	INFO	 ARB_texture_non_power_of_two: MISSING
+2026-04-13 16:38:35	INFO	Added known joystick GA36-MB Gamepad (instance ID: 0, device index: 0)
+2026-04-13 16:38:36	INFO	Loading system config file /etc/emulationstation/es_systems.cfg...
+2026-04-13 16:38:36	INFO	SystemData::loadConfig() - Thread Loading Collection Systems!
+2026-04-13 16:38:36	WARNING	System "nes" has no games! Ignoring it.
+2026-04-13 16:38:36	WARNING	System "gb" has no games! Ignoring it.
+2026-04-13 16:38:36	WARNING	System "megadrive" has no games! Ignoring it.
+2026-04-13 16:38:36	WARNING	System "psx" has no games! Ignoring it.
+2026-04-13 16:38:36	WARNING	System "gamegear" has no games! Ignoring it.
+2026-04-13 16:38:36	WARNING	System "mastersystem" has no games! Ignoring it.
+2026-04-13 16:38:36	WARNING	System "gbc" has no games! Ignoring it.
+2026-04-13 16:38:36	INFO	CollectionSystemManager::addEnabledCollectionsToDisplayedSystems() - Collection threaded loading
+2026-04-13 16:38:36	INFO	CollectionSystemManager::addEnabledCollectionsToDisplayedSystems() - Collection threaded loading
+2026-04-13 16:38:36	WARNING	ImageIO::loadImageSize	Unknown file type
+2026-04-13 16:38:36	WARNING	ImageIO::loadImageSize	Unknown file type
+2026-04-13 16:38:37	INFO	SDL AUDIO Initialized
+2026-04-13 16:38:37	INFO	DisplayPanelControl::DisplayPanelControl() - Initialized, command '/usr/bin/brightnessctl' exist: false
+2026-04-13 16:38:37	INFO	DisplayPanelControl::DisplayPanelControl() - Initialized, command '/usr/local/bin/panel_drm_tool' exist: false
+2026-04-13 16:38:43	INFO	 req sound [basic.launch]
+2026-04-13 16:38:43	INFO	   (missing)
+2026-04-13 16:38:44	INFO	Attempting to launch game...
+2026-04-13 16:38:45	INFO		/usr/local/bin/ga36-run-core snes9x2005 /roms/snes/Super\ Mario\ All-Stars\ +\ Super\ Mario\ World\ \(USA\).sfc
+2026-04-13 16:42:32	INFO	Window::init
+2026-04-13 16:42:32	INFO	Creating window...
+2026-04-13 16:42:32	INFO	Created window successfully.
+2026-04-13 16:42:32	INFO	GA36: GL version=OpenGL ES-CM 1.1 Mesa 25.0.7; renderer=Mali400
+2026-04-13 16:42:32	INFO	Checking available OpenGL extensions...
+2026-04-13 16:42:32	INFO	 ARB_texture_non_power_of_two: MISSING
+2026-04-13 16:42:33	INFO	Added known joystick GA36-MB Gamepad (instance ID: 1, device index: 0)
+2026-04-13 16:42:33	INFO	SDL AUDIO Initialized
+2026-04-13 16:42:34	INFO	Added known joystick GA36-MB Gamepad (instance ID: 1, device index: 0)
+2026-04-13 16:42:43	INFO	 req sound [basic.launch]
+2026-04-13 16:42:43	INFO	   (missing)
+2026-04-13 16:42:43	INFO	Attempting to launch game...
+2026-04-13 16:42:44	INFO		/usr/local/bin/ga36-run-core mgba /roms/gba/Pokemon\ -\ Emerald\ Version\ \(USA,\ Europe\).gba
+2026-04-13 16:46:03	INFO	Window::init
+2026-04-13 16:46:03	INFO	Creating window...
+2026-04-13 16:46:03	INFO	Created window successfully.
+2026-04-13 16:46:03	INFO	GA36: GL version=OpenGL ES-CM 1.1 Mesa 25.0.7; renderer=Mali400
+2026-04-13 16:46:03	INFO	Checking available OpenGL extensions...
+2026-04-13 16:46:03	INFO	 ARB_texture_non_power_of_two: MISSING
+2026-04-13 16:46:03	INFO	Added known joystick GA36-MB Gamepad (instance ID: 2, device index: 0)
+2026-04-13 16:46:04	INFO	SDL AUDIO Initialized
+2026-04-13 16:46:04	INFO	Added known joystick GA36-MB Gamepad (instance ID: 2, device index: 0)
+2026-04-13 16:46:12	INFO	 req sound [basic.launch]
+2026-04-13 16:46:12	INFO	   (missing)
+2026-04-13 16:46:13	INFO	Attempting to launch game...
+2026-04-13 16:46:14	INFO		/usr/local/bin/ga36-run-core snes9x2005 /roms/snes/Super\ Mario\ All-Stars\ +\ Super\ Mario\ World\ \(USA\).sfc
+2026-04-13 16:48:35	INFO	Window::init
+2026-04-13 16:48:35	INFO	Creating window...
+2026-04-13 16:48:35	INFO	Created window successfully.
+2026-04-13 16:48:35	INFO	GA36: GL version=OpenGL ES-CM 1.1 Mesa 25.0.7; renderer=Mali400
+2026-04-13 16:48:35	INFO	Checking available OpenGL extensions...
+2026-04-13 16:48:35	INFO	 ARB_texture_non_power_of_two: MISSING
+2026-04-13 16:48:36	INFO	Added known joystick GA36-MB Gamepad (instance ID: 3, device index: 0)
+2026-04-13 16:48:36	INFO	SDL AUDIO Initialized
+2026-04-13 16:48:36	INFO	Added known joystick GA36-MB Gamepad (instance ID: 3, device index: 0)
