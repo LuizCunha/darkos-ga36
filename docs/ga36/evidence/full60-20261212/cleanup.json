@@ -1,0 +1,9 @@
+{
+  "applied": true,
+  "kept": "snes60-panel2-20261212\\darkos-ga36-panel2-snes60-20261212.img",
+  "kept_sha256": "4c654a2cc4850dce574e96026c5fba569f442abedb51d2e70a86172288d64724",
+  "obsolete": "analogico-panel2-20261212\\darkos-ga36-panel2-analogico-60s-20261212.img",
+  "obsolete_sha256": "7c184ae08283dd109535fee4198283156c26ad7ce34635cd90b930f18bf2f3b2",
+  "free_before": 35921104896,
+  "free_after": 40216072192
+}
