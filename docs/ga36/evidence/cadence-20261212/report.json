@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "results": [
+    "dirty-count: restricted metadata recovery, save preserved, retry unchanged",
+    "dirty-only: restricted metadata recovery, save preserved, retry unchanged",
+    "orphan: rejected unchanged",
+    "bad-backup: rejected unchanged",
+    "dirty-only-orphan: rejected unchanged",
+    "dirty-only-bad-backup: rejected unchanged",
+    "unknown-dirty-flags: rejected unchanged"
+  ],
+  "physical_devices_used": false,
+  "tested_production_check_fat": true,
+  "directory": "/home/lcunha/ga36-build/cadence-20261212/reset-fat-pil7nw2w"
+}

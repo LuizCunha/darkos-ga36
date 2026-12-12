@@ -1,0 +1,21 @@
+{
+  "revision": "e0237100540227d9f19793a3994c3df0f5c59773",
+  "base_sha256": "c9f0d5cbf6934079d8b52835bd57178f2292dc13a67b217820ac61664b8b58b4",
+  "sha256": "0b5768b9321330b547726b26796145392e6a05d8e8cfb11244fe6bcff06aa958",
+  "size": 4294967296,
+  "root_sha256": "77c09291d58d807c69b5cfd8d16b3daf6803eb75ae08e5fe48c0a91be20cbf94",
+  "fat_sha256": "81a7f1cbdbddb8c7c3e2a576997b2e57e51829004d52943e61e42e42d9f9aa49",
+  "files": {
+    "usr/local/bin/ga36-run-core": "ef6e7ba81d32bd2681813df6a911ed34be0a2f4291abec4d25123c96a8a96829",
+    "usr/local/bin/ga36-measure-run": "8af4a573b1ef0b11830add6287379b578fa17aa106f516b58b18d71a778c489c",
+    "etc/retroarch/ga36/mgba-sync-thread.cfg": "6405891e62cc0066c1c38bd822bf30661f649b39adda14eb73a7df7fb02aac0e",
+    "etc/retroarch/ga36/sync-audio-thread.cfg": "00c41931b078c64c842ecc65a4dc3ee2ef834a51d28d649cae788f727cfa9d1f",
+    "usr/local/lib/ga36-flip.so": "feabd73f9f45595a7081e8d9eaa77aace7a12bd3a2c6bbebf5929e2c47863e52",
+    "usr/local/sbin/ga36-expand-roms": "1b8f4ab5572e8b32a1ac44f4dffd832dee7853f5b0828175d923dc522391a8dc"
+  },
+  "boot_prefix_unchanged": true,
+  "markers": [
+    "DESEMPENHO.txt"
+  ],
+  "physical_test": "pending"
+}
