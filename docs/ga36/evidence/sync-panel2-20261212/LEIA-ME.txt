@@ -1,0 +1,13 @@
+dArkOS-GA36 panel2 - sincronia - 12/12/2026.
+Logs internos do mGBA reduzidos a avisos e erros nos dois modos.
+Primeiro teste com TESTE-SINCRONIA.txt presente. GBA e SNES usam audio com VSync desligado.
+Jogue a mesma cena por 2 minutos em cada sistema. Saia com FN + Start e desligue pelo menu.
+No PC, renomeie TESTE-SINCRONIA.txt para SINCRONIA-OFF.txt e ejete o cartao.
+Repita os dois jogos com VSync normal. Compare velocidade, som e cortes horizontais.
+Mantenha DESEMPENHO.txt nas duas rodadas. Nao e preciso regravar para comparar.
+Mantidos nove sistemas, FN + Start, volume, brilho, bateria e portugues.
+DESEMPENHO.txt na particao de jogos ativa a coleta; remover desativa.
+Logs ficam na particao Linux: /home/player/.local/state/ga36-performance.
+Desligue pelo Power ou menu; recuperacao FAT32 automatica nao foi habilitada.
+Backup de jogos e saves antes do Rufus: gravacao substitui o cartao.
+Imagem privada; nao publicar. Teste fisico pendente.
