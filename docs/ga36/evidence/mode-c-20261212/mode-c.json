@@ -1,0 +1,22 @@
+{
+  "revision": "a6bb188c64329ecbb7192521ac5d1eb15443ab93",
+  "base_sha256": "c9f0d5cbf6934079d8b52835bd57178f2292dc13a67b217820ac61664b8b58b4",
+  "sha256": "e001c0407652957a28769528fea541a56de25e33bef92093d519dda3ff57fc42",
+  "size": 4294967296,
+  "root_sha256": "6bfdd0ec877777a610fecb586d0840131f681d41845062806f3efd6c2422c0ff",
+  "fat_sha256": "ac8e8a7612c29f4b55bf99883e047dcd9ac5f33858ec18fb0074a213872ea0ab",
+  "files": {
+    "usr/local/bin/ga36-run-core": "5ee7a881d64ac68d2082ac551d25967caf270ea741ee33e3da8a2d8eeeb44d86",
+    "usr/local/bin/ga36-measure-run": "8af4a573b1ef0b11830add6287379b578fa17aa106f516b58b18d71a778c489c",
+    "etc/retroarch/ga36/mgba-sync-thread.cfg": "6405891e62cc0066c1c38bd822bf30661f649b39adda14eb73a7df7fb02aac0e",
+    "etc/retroarch/ga36/sync-audio-thread.cfg": "00c41931b078c64c842ecc65a4dc3ee2ef834a51d28d649cae788f727cfa9d1f",
+    "usr/local/lib/ga36-flip.so": "f447012b11ef9196701546b35dfeaf4a262266e4af51896175a36780f622aabf"
+  },
+  "boot_prefix_unchanged": true,
+  "markers": [
+    "MODO-C.txt",
+    "TESTE-SINCRONIA.txt",
+    "DESEMPENHO.txt"
+  ],
+  "physical_test": "pending"
+}

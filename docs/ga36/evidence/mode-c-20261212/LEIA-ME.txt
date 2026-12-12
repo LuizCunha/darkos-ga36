@@ -1,0 +1,29 @@
+Modo C para comparação com A em SNES e GBA, 12/12/2026
+Arquivo darkos-ga36-panel2-modo-c-20261212.img
+SHA256 Windows e Ubuntu e001c0407652957a28769528fea541a56de25e33bef92093d519dda3ff57fc42
+Cópia NTFS esparsa de 4 GiB. A imagem A/B e os diagnósticos foram preservados.
+Partições ext4 e FAT verificadas, prefixo e kernel iguais à versão A/B.
+Montagem incremental a partir da imagem limpa A/B, sem jogos ou saves.
+O manifesto externo mode-c.json descreve a atualização. O manifesto interno
+de base permanece o da imagem A/B. Não houve acesso ao cartão.
+
+O driver jd9366-ga36mbv1-2.c usa 30 MHz, 1040 x 518 com intervalos de apagamento,
+ou 55,6876 Hz. Para 60 Hz com esses totais seriam necessários 32,3232 MHz.
+Não confirmada a compatibilidade, nenhuma alteração de temporização física.
+O modo C acrescenta video_threaded=true ao perfil A. Ambos usam áudio
+sincronizado e VSync desligado. O filtro do mGBA mantém avisos e erros.
+O lançador passou nas transições B/A/C/A e o RetroArch ARM com drivers
+nulos confirmou opções de C e filtro no teste sintético. A biblioteca ARM
+registrou seis pedidos aceitos, um recusado e cinco intervalos no teste simulado.
+flips.json registra intervalos arredondados em ms de pedidos DRM aceitos,
+última faixa >=100 ms. Não conta quadros exibidos. Depende de saída normal.
+Não se verificou ainda a fluidez ou a latência no aparelho.
+
+Antes de gravar pelo Rufus, copie jogos, saves e states para o PC.
+1. Deixe MODO-C.txt, TESTE-SINCRONIA.txt e DESEMPENHO.txt como estão.
+2. Teste Pokémon Emerald e Super Mario por 2 minutos cada. Saia com FN + Start.
+3. Desligue pelo Power ou menu, sem Reset. No PC, renomeie só MODO-C.txt
+para OFF-C.txt e ejete o cartão. Isso seleciona A sem nova gravação.
+4. Repita as mesmas cenas e compare movimento, áudio e resposta aos botões.
+5. Desligue normalmente e reconecte ao PC para coleta. Evite outras sessões
+antes da coleta, pois são mantidas apenas as cinco mais recentes.
