@@ -18,7 +18,9 @@ typedef struct {
 typedef struct {
     Timing requests, completions;
 #ifdef GA36_SNES
-    Timing frames, egl;
+    Timing frames, egl, trial;
+    uint64_t waits, ready, wait_ns, trial_steps, trial_gaps;
+    int mode;
     uint64_t duplicates, egl_failed, swap_ns, slow, pending;
 #endif
     uint64_t failed, sequence_steps, gaps;
@@ -85,6 +87,10 @@ int drmHandleEvent(int fd,drmEventContext *ctx){
 }
 int drmModePageFlip(int fd,uint32_t crtc,uint32_t fb,uint32_t flags,void *data){
     if(!real_flip){errno=ENOSYS;return -1;}
+#ifdef GA36_SNES
+    preview_end(fd,crtc);
+    display_fd=fd;
+#endif
     int rc=real_flip(fd,crtc,fb,flags,data), saved=errno;
     if(path){
         struct timespec t;
@@ -118,6 +124,9 @@ static void save(const Stats *s,int final){
         timing(f,&s->frames);
         fputs(",\"egl\":",f);
         timing(f,&s->egl);
+        fprintf(f,",\"mode\":%d,\"waits\":%llu,\"ready\":%llu,\"wait_ns\":%llu,\"trial_steps\":%llu,\"trial_gaps\":%llu,\"trial\":",
+                s->mode,s->waits,s->ready,s->wait_ns,s->trial_steps,s->trial_gaps);
+        timing(f,&s->trial);
         fprintf(f,",\"duplicates\":%llu,\"egl_failed\":%llu,\"swap_ns\":%llu,\"swap_ge16ms\":%llu,\"pending_at_swap_end\":%llu",
                 s->duplicates,s->egl_failed,s->swap_ns,s->slow,s->pending);
 #endif

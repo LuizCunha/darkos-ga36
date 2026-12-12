@@ -5,6 +5,7 @@ static uint64_t now_ns(void){
     clock_gettime(CLOCK_MONOTONIC,&t);
     return (uint64_t)t.tv_sec*1000000000+t.tv_nsec;
 }
+#include "snes-kms.inc"
 void ga36_frame(int duplicate){
     if(!path)return;
     pthread_mutex_lock(&mu);
@@ -27,6 +28,7 @@ unsigned eglSwapBuffers(void *display,void *surface){
     stats.slow+=end-start>=16000000;
     if(stats.requests.count>stats.completions.count)stats.pending++;
     pthread_mutex_unlock(&mu);
+    pace();
     errno=saved;
     return ok;
 }
