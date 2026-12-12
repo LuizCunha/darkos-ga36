@@ -15,3 +15,5 @@ ES registrou os eixos 0 a 3 e o RetroArch reconheceu o GA36-MB Gamepad na porta 
 ## Testes físicos de 12/12/2026
 
 Analógico confirmado em GBA e SNES. GB e Mega Drive testados sem falha relatada. Indicador de bateria plausível a 69%, precisão não aferida. Pendências de áudio no GBC e de entrada em partida no PSX. A prévia de 60 Hz aumentou as trocas por segundo e apresentou mais intervalos irregulares. Ver [medições](evidence/analog-test-20261212/README.md).
+
+SNES em 60 Hz aprovado no teste curto pelo jogador, com imagem mais fluida e áudio perfeito nos dois modos. Estabilidade em sessão prolongada pendente.

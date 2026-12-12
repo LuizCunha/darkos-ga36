@@ -15,3 +15,7 @@ Analógico confirmado pelo proprietário em GBA e SNES. Bateria indicou 69% e po
 PSX carregou o PBP e usou BIOS HLE por ausência de BIOS no cartão. O núcleo PCSX-ReARMed com recompilador dinâmico registrou reserved instruction e NI em 80029ff8. O processo terminou com código zero e salvou SRAM. O SHA-256 do PBP coincide com a cópia extraída do backup. Testar primeiro a BIOS do backup e confirmar o carregamento. Se persistir, comparar com interpretador quando disponível. Causa ainda não isolada.
 
 Nenhuma escrita no cartão. Cópia ext4 temporária de 2 GiB removida após verificação. Logs brutos mantidos localmente.
+
+## Avaliação do jogador
+
+O jogador percebeu a imagem mais fluida durante a prévia de 60 Hz no SNES e relatou áudio perfeito antes e depois do retorno à frequência original. A preferência pela prévia acompanha o aumento das trocas por segundo, apesar da maior proporção de intervalos irregulares. Recomenda-se validar o modo em uma partida prolongada antes de adotá-lo por padrão.
