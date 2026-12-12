@@ -1,0 +1,9 @@
+{
+  "applied": true,
+  "kept": "snes-video-panel2-20261212\\darkos-ga36-panel2-snes-video-20261212.img",
+  "kept_sha256": "d1dd7549a8f881983fe403c011382b9e8eff2afb38dd1b71267720eec6cbb1e6",
+  "obsolete": "cadencia-panel2-20261212\\darkos-ga36-panel2-cadencia-20261212.img",
+  "obsolete_sha256": "0b5768b9321330b547726b26796145392e6a05d8e8cfb11244fe6bcff06aa958",
+  "free_before": 35986481152,
+  "free_after": 40294682624
+}
