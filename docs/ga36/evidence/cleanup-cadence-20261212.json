@@ -1,0 +1,9 @@
+{
+  "applied": true,
+  "kept": "cadencia-panel2-20261212\\darkos-ga36-panel2-cadencia-20261212.img",
+  "kept_sha256": "0b5768b9321330b547726b26796145392e6a05d8e8cfb11244fe6bcff06aa958",
+  "obsolete": "modo-c-panel2-20261212\\darkos-ga36-panel2-modo-c-20261212.img",
+  "obsolete_sha256": "e001c0407652957a28769528fea541a56de25e33bef92093d519dda3ff57fc42",
+  "free_before": 123465728,
+  "free_after": 4430188544
+}
