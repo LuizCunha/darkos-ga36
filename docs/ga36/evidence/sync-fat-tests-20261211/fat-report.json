@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "results": [
+    "dirty-count: restricted metadata recovery, save preserved, retry unchanged",
+    "dirty-only: restricted metadata recovery, save preserved, retry unchanged",
+    "orphan: rejected unchanged",
+    "bad-backup: rejected unchanged",
+    "dirty-only-orphan: rejected unchanged",
+    "dirty-only-bad-backup: rejected unchanged",
+    "unknown-dirty-flags: rejected unchanged"
+  ],
+  "physical_devices_used": false,
+  "production_recovery_enabled": false,
+  "directory": "/home/lcunha/ga36-build/reset-fat-wgldab7k"
+}

@@ -1,0 +1,53 @@
+Preparação do teste de sincronização e ampliação do laboratório FAT32
+
+Limpeza concluída antes das alterações
+Removidas duas imagens de 4 GiB já substituídas (novos-consoles e brilho/audio/pt).
+Espaço livre passou de 2613284864 para 11203223552 bytes (~8 GiB recuperados).
+Imagem atual controles/desempenho, jogos extraídos, backups e diagnósticos mantidos.
+Inspecionados C:/NVIDIA, Downloader, Downloads e Installer2. Não encontrados
+instaladores grandes descartáveis nos caminhos verificados; Installer2 não removido.
+Driver ativo NVIDIA RTX 4060 Ti 32.0.16.2147 preservado. Não varrido/apagado DriverStore.
+Manifesto exato: evidence/cleanup-before-sync-20261211.json.
+
+Log mGBA
+Perfil mgba-log.cfg aplica libretro_log_level=2 apenas ao mGBA. Suprime DEBUG/INFO
+internos (inclusive DMA), preserva WARN/ERROR. Verbose do frontend continua para
+identificar renderer e modo. Não apenas descarta texto após gerá-lo: usa o filtro
+da interface libretro do RetroArch. Perfil normal não altera vsync, saves ou input.
+
+Teste controlado de sincronização
+Somente quando /roms/TESTE-SINCRONIA.txt existe: SNES usa sync-audio.cfg; GBA usa
+mgba-sync.cfg (mesmo filtro de log mais sincronização). Configuração:
+video_vsync=false, audio_sync=true. Nenhuma alteração no clock ou timing do painel.
+Remover o marcador retorna ao perfil normal no próximo lançamento do jogo.
+Outros sistemas e diretórios de saves permanecem iguais. FN + Start preservado.
+O marcador DESEMPENHO.txt é independente: ativa coleta com ambos os perfis.
+
+Protocolo após geração de uma próxima imagem
+Usar a mesma cena/save por ~2 minutos em SNES e GBA, primeiro sem o marcador de
+sincronização, depois com ele; comparar velocidade e som, anotando eventuais
+cortes horizontais na imagem (tearing). Manter coleta igual nos dois testes,
+depois comparar sem DESEMPENHO.txt para avaliar custo da instrumentação.
+Desligar normalmente antes de mover o cartão; não usar Reset no teste de desempenho.
+Estes perfis ainda não estão na imagem previamente entregue nem no cartão.
+
+Validação realizada
+Contêiner ARM sem rede/dispositivos e núcleo de teste criado localmente (sem ROM).
+RetroArch real emite INFO/WARN/ERROR na linha de base; perfis mGBA removem INFO e
+mantêm WARN/ERROR. Configuração salva pelo RetroArch confirma vsync=false apenas
+nos perfis de teste e audio_sync=true em todos. Drivers nulos: não mede FPS físico.
+Lançador testado com marcador presente/ausente/removido, caminho com espaços,
+perfis de saves de outros sistemas, hotkeys e nove sistemas sem regressões.
+Arquivos de teste C/Python em board/ga36/gaming/tests; comandos em evidências.
+
+FAT32 exclusivamente em arquivo virtual
+Novo caso dirty-only reproduz o último log: byte 65=1 no boot principal, backup
+limpo, sem desvio de contador. Validação exige diagnóstico exato do fsck 4.2,
+retorno1, resumo reconhecido e backup igual exceto dirty bit. Cópia integral
+antes da alteração, verificação fsck posterior, save com hash preservado e retry
+sem alteração. Dirty+contador continua aprovado; cluster órfão, geometria de
+backup divergente e flags desconhecidas recusados, inclusive sem desvio de contador.
+Sete cenários passaram. Nenhuma recuperação nova habilitada no firmware.
+
+Nenhum acesso ao cartão físico nesta etapa; nenhuma imagem nova gerada.
+Resultado: preparação para teste A/B, não comprovação de correção da lentidão.

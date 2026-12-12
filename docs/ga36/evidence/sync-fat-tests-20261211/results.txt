@@ -1,0 +1,6 @@
+PASS real ARM RetroArch: baseline core INFO present vsync=true
+PASS real ARM RetroArch: mgba-log core INFO filtered vsync=true
+PASS real ARM RetroArch: mgba-sync core INFO filtered vsync=false
+PASS real ARM RetroArch: sync-audio core INFO present vsync=false
+PASS: 9 systems; new save directories isolated; legacy launches and FN + Start preserved; paths with spaces and invalid scope checked
+PASS: marker selects only GBA/SNES sync test; removal restores baseline; paths with spaces; other systems/saves/hotkeys unchanged
