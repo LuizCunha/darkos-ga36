@@ -65,7 +65,7 @@ def main():
             'usr/local/bin/ga36-measure-run',0o755)
     install(repo/'board/ga36/gaming/overlay/usr/local/bin/ga36-run-core',
             'usr/local/bin/ga36-run-core',0o755)
-    for system in ['mastersystem','gamegear','gbc','mgba-log','mgba-sync','sync-audio','mgba-sync-thread','sync-audio-thread']:
+    for system in ['mastersystem','gamegear','gbc','mgba-log','snes-dpad','mgba-sync','sync-audio','mgba-sync-thread','sync-audio-thread']:
         install(repo/('board/ga36/gaming/overlay/etc/retroarch/ga36/'+system+'.cfg'),
                 'etc/retroarch/ga36/'+system+'.cfg',0o644)
         if system in ('mastersystem','gamegear','gbc'):

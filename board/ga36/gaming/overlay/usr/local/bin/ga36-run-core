@@ -34,6 +34,8 @@ fi
 # Only GBA/SNES participate; A is the default, explicit C takes priority over B.
 if [ "$1" = mgba ]; then
  profile=/etc/retroarch/ga36/mgba-log.cfg
+elif [ "$1" = snes9x2005 ]; then
+ profile=/etc/retroarch/ga36/snes-dpad.cfg
 fi
 if [ -f /roms/MODO-C.txt ]; then
  case "$1" in
