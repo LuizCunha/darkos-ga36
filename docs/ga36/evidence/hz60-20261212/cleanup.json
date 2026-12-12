@@ -1,0 +1,9 @@
+{
+  "applied": true,
+  "kept": "60hz-panel2-20261212\\darkos-ga36-panel2-60hz-20261212.img",
+  "kept_sha256": "d67f41dfd837352094ba04173b94f97362f0a14585411b19513bde8098b038b1",
+  "obsolete": "snes-video-panel2-20261212\\darkos-ga36-panel2-snes-video-20261212.img",
+  "obsolete_sha256": "d1dd7549a8f881983fe403c011382b9e8eff2afb38dd1b71267720eec6cbb1e6",
+  "free_before": 35979259904,
+  "free_after": 40274612224
+}
