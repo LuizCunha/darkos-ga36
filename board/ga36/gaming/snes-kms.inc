@@ -8,7 +8,7 @@ static uint32_t output, controller;
 static uint64_t deadline;
 static int considered;
 #ifndef PREVIEW_NS
-#define PREVIEW_NS 30000000000ULL
+#define PREVIEW_NS 60000000000ULL
 #endif
 static void mark_mode(int state){
     pthread_mutex_lock(&mu);

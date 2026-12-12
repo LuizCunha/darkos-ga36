@@ -73,7 +73,7 @@ def main():
     thread=threading.Thread(target=drain,daemon=True);thread.start()
     with (dest/'samples.jsonl').open('w') as samples:
         for tick in range(450):
-            if tick==23 and env.get('GA36_PANEL')=='preview':
+            if tick==38 and env.get('GA36_PANEL')=='preview':
                 try:
                     restored=json.loads((dest/'flips.json').read_text())['mode'] in (2,-1,-2)
                 except (OSError,ValueError,KeyError):
