@@ -1,0 +1,27 @@
+Comparação física A e C, 12/12/2026
+Cópia de leitura da partição Linux, SHA256 fa9c9a9a3aa9c82e2366f1d6932502e0d79d2769fdca2b43f34cfe789610501c.
+EASYROMS saudável. Marcadores finais OFF-C, TESTE-SINCRONIA e DESEMPENHO.
+Perfis identificados pelos argumentos por sessão. Sem gravação no cartão.
+Usuário relatou áudio perfeito e saltos visuais em ambos os modos.
+
+Super Mario All-Stars + Super Mario World (SNES)
+A, 331,38 s amostrados, 329 s de conteúdo, 44,025 solicitações aceitas/s.
+C, 357,50 s amostrados, 356 s de conteúdo, 44,476 solicitações aceitas/s.
+Intervalos arredondados de 27 ms ou mais em 40,169% (A) e 39,428% (C).
+Picos em 16 e 32 ms nos dois. Nenhuma solicitação recusada registrada.
+O contador interno de vídeo em thread de C reportou 21347 envios e 6 descartes.
+Essa fila e os pedidos DRM medem etapas diferentes. Não são FPS exibidos.
+A frequência DRM declarada de 55,687557 Hz não comprova a frequência física.
+A precisão de 1 ms e a ausência de marcação de conclusão impedem atribuir
+os saltos exclusivamente ao painel. Uma sessão por modo, cenas não controladas.
+
+Pokémon Emerald (GBA)
+A, 415,60 s, e C, 188,74 s. Ambos com retorno -1 (SIGHUP), flips.json vazio.
+No journal, Power curto aos 625,846 s e 795,318 s seguido pela saída dos
+coletores do GBA aos 626,289 s e 795,799 s. O relatório é salvo ao encerrar
+normalmente. Sem comparação quantitativa de cadência para GBA nesta rodada.
+
+Recomendação provisória de A pela simplicidade e falta de ganho claro em C.
+Próximo passo sugerido é medir conclusões DRM e salvar amostras periodicamente.
+Para preservar o relatório atual, sair com FN + Start e aguardar o menu antes
+de desligar. Nenhuma mudança de firmware ou de temporização nesta análise.
