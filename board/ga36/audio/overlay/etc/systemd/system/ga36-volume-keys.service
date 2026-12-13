@@ -5,6 +5,8 @@ After=ga36-audio.service systemd-udev-trigger.service
 
 [Service]
 Type=simple
+RuntimeDirectory=ga36-osd
+RuntimeDirectoryMode=0755
 ExecStart=/usr/local/bin/ga36-volume-keys
 Restart=on-failure
 RestartSec=3

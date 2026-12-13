@@ -67,6 +67,14 @@ def main():
     pcm=work/'ga36-psx-audio.so'
     subprocess.run(['arm-linux-gnueabihf-gcc','-O2','-shared','-fPIC',str(repo/'board/ga36/gaming/psx-audio.c'),'-o',str(pcm),'-ldl'],check=True)
     install(pcm,'usr/local/lib/ga36-psx-audio.so',0o755)
+    install(repo/'board/ga36/gaming/overlay/usr/local/bin/ga36-osd',
+            'usr/local/bin/ga36-osd',0o644)
+    relative='home/player/.config/retroarch/retroarch.cfg'
+    cfg=root/relative
+    if cfg.is_file() and not cfg.is_symlink():
+        merge=runpy.run_path(str(repo/'board/ga36/gaming/osd-settings.py'))['merge']
+        cfg.write_text(merge(cfg.read_text()))
+        changes[relative]={'sha256':digest(cfg),'mode':oct(stat.S_IMODE(cfg.stat().st_mode))}
     install(repo/'board/ga36/gaming/overlay/usr/local/bin/ga36-measure-run',
             'usr/local/bin/ga36-measure-run',0o755)
     install(repo/'board/ga36/gaming/overlay/usr/local/bin/ga36-run-core',

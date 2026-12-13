@@ -62,6 +62,13 @@ def panel_option(system,roms):
 def main():
     if len(sys.argv)<2 or sys.argv[1]!="/usr/bin/retroarch": return 64
     # Keep the same KMS path without verbose logging, a sampler or a log worker.
+    import runpy
+    osd = Path(__file__).with_name('ga36-osd')
+    if osd.is_file():
+        try:
+            runpy.run_path(str(osd))['attach']()
+        except OSError as exc:
+            print('GA36 OSD unavailable:', exc, file=sys.stderr)
     command=sys.argv[1:]
     system=system_for(command)
     roms=Path('/roms')

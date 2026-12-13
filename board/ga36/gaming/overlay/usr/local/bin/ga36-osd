@@ -1,0 +1,92 @@
+"""Per-game RetroArch messages. Only this process can write to the command pipe."""
+import os
+from pathlib import Path
+import runpy
+import select
+import time
+
+EVENT = Path('/run/ga36-osd/level')
+
+
+class Alerts:
+    def __init__(self):
+        self.warned = False
+        self.critical = False
+
+    def check(self, info):
+        level = info['percent']
+        if not info['available'] or level is None:
+            return
+        if info['charging'] or level >= 20:
+            self.warned = self.critical = False
+            return
+        if info['status'] != 'Discharging':
+            return
+        if level <= 5 and not self.critical:
+            self.warned = self.critical = True
+            return f'Bateria crítica: {level}% - Salve o jogo'
+        if level <= 15 and not self.warned:
+            self.warned = True
+            return f'Bateria fraca: {level}% - Conecte o carregador'
+
+
+def read_level(path):
+    try:
+        stamp, label, value = path.read_text().split()
+        if label in ('Volume', 'Brilho') and 0 <= int(value) <= 100:
+            return int(stamp), f'{label}: {int(value)}%'
+    except (OSError, ValueError):
+        pass
+    return 0, None
+
+
+def monitor(fd, battery, path=EVENT, delay=8, interval=20):
+    alerts = Alerts()
+    last = time.monotonic_ns()
+    due = time.monotonic() + delay
+    poll = select.poll()
+    poll.register(fd, select.POLLERR | select.POLLHUP)
+    os.set_blocking(fd, False)
+    while not poll.poll(180):
+        stamp, msg = read_level(path)
+        if stamp > last:
+            last = stamp
+        elif time.monotonic() >= due:
+            due = time.monotonic() + interval
+            msg = alerts.check(battery())
+        else:
+            continue
+        if msg:
+            try:
+                os.write(fd, ('SHOW_MSG ' + msg + '\n').encode())
+            except BlockingIOError:
+                continue
+            except BrokenPipeError:
+                break
+
+
+def attach():
+    # Keep the game process, PID, KMS environment and telemetry unchanged.
+    battery = runpy.run_path(str(Path(__file__).with_name('ga36-power')))['battery']
+    reader, writer = os.pipe()
+    try:
+        pid = os.fork()
+    except OSError:
+        os.close(reader)
+        os.close(writer)
+        raise
+    if pid:
+        os.close(writer)
+        os.dup2(reader, 0)
+        if reader != 0:
+            os.close(reader)
+        return
+    try:
+        os.close(reader)
+        # Release inherited tty, launcher pipes and unrelated descriptors.
+        os.dup2(writer, 3)
+        os.closerange(4, os.sysconf('SC_OPEN_MAX'))
+        os.closerange(0, 3)
+        monitor(3, battery)
+    finally:
+        os._exit(0)

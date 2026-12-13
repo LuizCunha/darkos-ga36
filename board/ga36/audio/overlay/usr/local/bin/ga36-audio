@@ -65,7 +65,11 @@ def main(args):
         if action=='status':
             print(json.dumps(current));return
         volume=max(0,min(100,current['volume']+(5 if action=='up' else -5)))
-        amixer('sset','Headphone',str(volume)+'%','unmute' if volume else 'mute')
+        reply=amixer('sset','Headphone',str(volume)+'%','unmute' if volume else 'mute')
+        # Use the mixer readback, including ALSA rounding, without two more processes.
+        levels = re.findall(r'\[(\d+)%\]', reply)
+        if levels:
+            print(json.dumps({'volume': int(levels[0]), 'muted': '[off]' in reply}))
 
 if __name__=='__main__':
     try: main(sys.argv[1:])

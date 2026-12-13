@@ -1,6 +1,7 @@
 #!/usr/bin/python3
-"""Read only the GA36 LRADC keys; never grab gamepad or Power events."""
-import glob
+"""Read LRADC and query BTN_MODE without grabbing the gamepad or Power."""
+import fcntl
+import runpy
 import json
 import os
 from pathlib import Path
@@ -52,12 +53,46 @@ def find_device(sysroot=Path('/sys/class/input'), devroot=Path('/dev/input')):
         raise RuntimeError('Ambiguous GA36 LRADC input devices')
     return found[0] if found else None
 
+def fn_held(sysroot=Path('/sys/class/input'), devroot=Path('/dev/input')):
+    # EVIOCGKEY(96) snapshots button state without consuming gamepad events.
+    for entry in sysroot.glob('event*'):
+        try:
+            if (entry/'device/name').read_text().strip() != 'GA36-MB Gamepad':
+                continue
+            with (devroot/entry.name).open('rb', buffering=0) as device:
+                keys = bytearray(96)
+                fcntl.ioctl(device, 0x80604518, keys)
+                return bool(keys[316 // 8] & (1 << (316 % 8)))  # BTN_MODE
+        except OSError:
+            continue
+    return False
+
+
+def publish(label, percent, directory=Path('/run/ga36-osd')):
+    temp = directory/'level.tmp'
+    temp.write_text(f'{time.monotonic_ns()} {label} {int(percent)}\n')
+    temp.replace(directory/'level')
+
+
 def adjust(action):
     if action not in ACTIONS.values():
         raise ValueError('Invalid volume action')
+    if fn_held():
+        brightness = runpy.run_path(str(Path(__file__).with_name('ga36-power')))['brightness']
+        current = brightness()['percent']
+        target = max(5, min(100, current + (5 if action == 'up' else -5)))
+        level = brightness(target)['percent']
+        publish('Brilho', level)
+        print(json.dumps({'event':'brightness-key','percent':level}),flush=True)
+        return
     result=subprocess.run(['/usr/local/bin/ga36-audio',action],capture_output=True,text=True,timeout=3)
     print(json.dumps({'event':'volume-key','action':action,'result':result.returncode,
                       'error':result.stderr.strip()[:400]}),flush=True)
+
+    if result.returncode == 0 and isinstance(result.stdout, str) and result.stdout.strip():
+        info = json.loads(result.stdout)
+        publish('Volume', 0 if info['muted'] else info['volume'])
+
 
 def main():
     while True:
@@ -86,7 +121,7 @@ def main():
                         if action:
                             try:
                                 adjust(action)
-                            except (OSError,subprocess.TimeoutExpired) as exc:
+                            except (OSError,ValueError,KeyError,subprocess.TimeoutExpired) as exc:
                                 print(json.dumps({'event':'volume-key-error','error':str(exc)}),flush=True)
         finally:
             os.close(fd)
