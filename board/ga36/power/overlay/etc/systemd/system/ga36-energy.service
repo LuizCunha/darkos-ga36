@@ -1,0 +1,19 @@
+[Unit]
+Description=GA36 raw battery and emulator measurements
+After=local-fs.target systemd-udev-trigger.service
+
+[Service]
+User=player
+ExecStart=/usr/local/bin/ga36-energy
+RuntimeDirectory=ga36-energy
+StateDirectory=ga36-energy
+StateDirectoryMode=0700
+Restart=on-failure
+RestartSec=5
+Nice=10
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target

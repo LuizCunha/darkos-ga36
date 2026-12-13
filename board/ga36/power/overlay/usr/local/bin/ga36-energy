@@ -1,0 +1,103 @@
+#!/usr/bin/python3
+"""Sample raw GA36 battery data. No fuel gauge, clock or charging writes."""
+import json
+import logging
+from logging.handlers import RotatingFileHandler
+from pathlib import Path
+import runpy
+import time
+
+BAT = Path('/sys/class/power_supply/axp20x-battery')
+USB = BAT.with_name('axp20x-usb')
+LIGHT = Path('/sys/class/backlight/backlight')
+BOOT = Path('/proc/sys/kernel/random/boot_id')
+NOTICE = Path('/run/ga36-energy/notice')
+
+
+def read(path):
+    try:
+        return path.read_text().strip()
+    except (OSError, UnicodeError):
+        return ''
+
+
+def integer(value):
+    try:
+        return int(value)
+    except (ValueError, TypeError):
+        return None
+
+
+def sample(bat=BAT, usb=USB, light=LIGHT):
+    fields = dict(s.split('=',1) for s in read(bat/'uevent').splitlines() if '=' in s)
+    def value(name):
+        return fields.get('POWER_SUPPLY_'+name.upper()) or read(bat/name)
+    row = {k:integer(value(k)) for k in ('capacity','voltage_now','current_now','temp','charge_now','charge_full','charge_full_design')}
+    row.update(status=value('status'), usb=integer(read(usb/'online')),
+               brightness=integer(read(light/'brightness')), maximum=integer(read(light/'max_brightness')))
+    return row
+
+
+def context(proc=Path('/proc')):
+    # Never persist game paths, only known system and core names.
+    names = set()
+    for path in proc.glob('[0-9]*/comm'):
+        name = read(path)
+        if name == 'emulationstatio':
+            names.add('menu')
+        if name != 'retroarch':
+            continue
+        args = read(path.with_name('cmdline')).split('\0')
+        if '-L' in args:
+            idx = args.index('-L')
+            if idx+2 < len(args):
+                core = Path(args[idx+1]).name.split('_libretro')[0]
+                parts = Path(args[idx+2]).parts
+                if len(parts) >= 4 and parts[1]=='roms' and parts[2] in (
+                    'snes','gba','gb','gbc','megadrive','mastersystem','gamegear','nes','psx'
+                ) and core in ('snes9x2005','pcsx_rearmed','mgba','gambatte','picodrive','nestopia'):
+                    return parts[2]+'/'+core
+        return 'retroarch'
+    return 'menu' if names else 'system'
+
+
+def main():
+    log = logging.getLogger('energy')
+    log.setLevel(logging.INFO)
+    log.addHandler(RotatingFileHandler('/var/lib/ga36-energy/samples.jsonl',
+                                       maxBytes=2097152, backupCount=2))
+    boot = read(BOOT)
+    Alerts = runpy.run_path('/usr/local/bin/ga36-osd')['Alerts']
+    previous = None
+    due = time.monotonic()
+    while True:
+        now = time.monotonic()
+        row = sample()
+        scene = context()
+        row.update(boot=boot, seconds=round(now,3), context=scene)
+        if scene != previous:
+            alerts = Alerts()
+            previous = scene
+            NOTICE.unlink(missing_ok=True)
+        if scene == 'menu':
+            level = row['capacity']
+            info = dict(percent=level, available=level is not None and 0<=level<=100,
+                        status=row['status'], charging=row['status']=='Charging')
+            message = alerts.check(info)
+            if row['status']!='Discharging' or row['usb']==1:
+                NOTICE.unlink(missing_ok=True)
+            elif message:
+                tmp = NOTICE.with_suffix('.tmp')
+                tmp.write_text(f'{int(now)+13} {level}\n')
+                tmp.replace(NOTICE)
+                row['menu_alert'] = message
+                print(json.dumps(row),flush=True)
+        log.info(json.dumps(row,separators=(',',':')))
+        due += 5
+        if due < time.monotonic():
+            due = time.monotonic()+5
+        time.sleep(max(0,due-time.monotonic()))
+
+
+if __name__=='__main__':
+    main()

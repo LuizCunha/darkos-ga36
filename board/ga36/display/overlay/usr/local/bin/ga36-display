@@ -131,6 +131,9 @@ def main():
         argv = ['emulationstation']
         if Path('/etc/darkos-ga36/visual-test-enabled').exists():
             argv.append('--debug')
+        banner = '/usr/local/lib/ga36-energy-banner.so'
+        if os.path.isfile(banner) and not os.environ.get('LD_PRELOAD'):
+            os.environ['LD_PRELOAD'] = banner
         os.execve('/opt/emulationstation/emulationstation', argv,
                   launch_environment(panel, os.environ))
 
