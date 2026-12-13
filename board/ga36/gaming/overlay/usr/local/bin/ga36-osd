@@ -10,24 +10,24 @@ EVENT = Path('/run/ga36-osd/level')
 
 class Alerts:
     def __init__(self):
-        self.warned = False
-        self.critical = False
+        self.band = 25
 
     def check(self, info):
         level = info['percent']
-        if not info['available'] or level is None:
+        if not info['available'] or level is None or not 0 <= level <= 100:
             return
-        if info['charging'] or level >= 20:
-            self.warned = self.critical = False
+        if info['charging'] or level >= 25:
+            self.band = 25
             return
         if info['status'] != 'Discharging':
             return
-        if level <= 5 and not self.critical:
-            self.warned = self.critical = True
-            return f'Bateria crítica: {level}% - Salve o jogo'
-        if level <= 15 and not self.warned:
-            self.warned = True
-            return f'Bateria fraca: {level}% - Conecte o carregador'
+        band = next((b for b in (5,10,15,20) if level <= b),25)
+        if band >= self.band:
+            return
+        self.band = band
+        if band == 5:
+            return f'!! BATERIA CRÍTICA {level}% - SALVE O JOGO !!'
+        return f'! BATERIA FRACA {level}% - CONECTE O CARREGADOR !'
 
 
 def read_level(path):
@@ -40,29 +40,56 @@ def read_level(path):
     return 0, None
 
 
-def monitor(fd, battery, path=EVENT, delay=8, interval=20):
+def report(message):
+    import syslog
+    syslog.syslog(syslog.LOG_NOTICE, 'GA36 battery '+message)
+
+
+def monitor(fd, battery, path=EVENT, delay=5, interval=5, log=report):
     alerts = Alerts()
     last = time.monotonic_ns()
     due = time.monotonic() + delay
     poll = select.poll()
     poll.register(fd, select.POLLERR | select.POLLHUP)
     os.set_blocking(fd, False)
+    pending = 0
+    repeat = 0
     while not poll.poll(180):
+        now = time.monotonic()
+        if now >= due:
+            due = now + interval
+            info = battery()
+            if info['status'] != 'Discharging' or (info['percent'] or 0)>20:
+                pending = 0
+            notice = alerts.check(info)
+            if notice:
+                log('trigger '+notice)
+                warning = notice
+                pending = 4
+                repeat = now
         stamp, msg = read_level(path)
-        if stamp > last:
+        key = stamp > last
+        if key:
             last = stamp
-        elif time.monotonic() >= due:
-            due = time.monotonic() + interval
-            msg = alerts.check(battery())
+        elif pending and now >= repeat:
+            msg = warning
         else:
             continue
-        if msg:
-            try:
-                os.write(fd, ('SHOW_MSG ' + msg + '\n').encode())
-            except BlockingIOError:
-                continue
-            except BrokenPipeError:
-                break
+        try:
+            os.write(fd, ('SHOW_MSG ' + msg + '\n').encode())
+        except BlockingIOError:
+            if not key:
+                log('pipe busy')
+                repeat = now+1
+            continue
+        except BrokenPipeError:
+            if not key:
+                log('pipe closed')
+            break
+        if not key:
+            pending -= 1
+            repeat = now+2.5
+            log('submitted '+msg)
 
 
 def attach():

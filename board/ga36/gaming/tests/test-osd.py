@@ -23,17 +23,18 @@ def info(n, status='Discharging'):
 class Notifications(unittest.TestCase):
     def test_alerts(self):
         check = osd['Alerts']().check
-        for sample in [info(16),info(None),info(4,'Charging'),info(10,'Unknown'),info(3,'Full')]:
+        for sample in [info(21),info(None),info(4,'Charging'),info(10,'Unknown'),info(3,'Full')]:
             self.assertIsNone(check(sample))
-        self.assertIn('15%',check(info(15)))
-        for level in [14,16,19,15]:
+        for level in [20,15,10,5]:
+            self.assertIn(f'{level}%',check(info(level)))
+            self.assertIsNone(check(info(level+1)))
             self.assertIsNone(check(info(level)))
-        self.assertIn('Salve',check(info(5)))
         self.assertIsNone(check(info(0)))
-        self.assertIsNone(check(info(20)))
-        self.assertIn('fraca',check(info(14)))
+        self.assertIsNone(check(info(25)))
+        self.assertIn('14%',check(info(14)))
+        self.assertIn('6%',check(info(6)))
         self.assertIsNone(check(info(12,'Charging')))
-        self.assertIn('Salve',check(info(4)))
+        self.assertIn('SALVE',check(info(4)))
 
     def test_button(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -65,6 +66,13 @@ class Notifications(unittest.TestCase):
                     (root/'brightness').write_text(str(start))
                     adjust(action)
                     notify.assert_called_with('Brilho',end)
+                (root/'max_brightness').write_text('10')
+                for start in range(1,11):
+                    for action,end in [('up',min(10,start+1)),('down',max(1,start-1))]:
+                        (root/'brightness').write_text(str(start))
+                        adjust(action)
+                        self.assertEqual(int((root/'brightness').read_text()),end)
+                        notify.assert_called_with('Brilho',end*10)
                 mixer.assert_not_called()
             with patch.dict(adjust.__globals__,fn_held=lambda:False,publish=notify), patch('subprocess.run') as mixer:
                 mixer.return_value.returncode=0
@@ -81,11 +89,11 @@ class Notifications(unittest.TestCase):
             root=Path(tmp)
             read,write=os.pipe()
             keys['publish']('Volume',10,root)
-            t=threading.Thread(target=osd['monitor'],args=(write,lambda:info(15),root/'level',0,0.1),daemon=True)
+            t=threading.Thread(target=osd['monitor'],args=(write,lambda:info(15),root/'level',0,0.1,lambda msg:None),daemon=True)
             t.start()
             try:
-                for label in ['Bateria fraca: 15% - Conecte o carregador','Volume: 40%','Brilho: 55%']:
-                    if not label.startswith('Bateria'):
+                for label in ['! BATERIA FRACA 15% - CONECTE O CARREGADOR !','Volume: 40%','Brilho: 55%']:
+                    if not label.startswith('!'):
                         keys['publish'](label.split(':')[0],int(label[-3:-1]),root)
                     self.assertTrue(select.select([read],[],[],2)[0])
                     self.assertEqual(os.read(read,256).decode(),'SHOW_MSG '+label+'\n')

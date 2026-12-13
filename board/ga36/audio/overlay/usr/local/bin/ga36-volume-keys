@@ -79,8 +79,12 @@ def adjust(action):
         raise ValueError('Invalid volume action')
     if fn_held():
         brightness = runpy.run_path(str(Path(__file__).with_name('ga36-power')))['brightness']
-        current = brightness()['percent']
-        target = max(5, min(100, current + (5 if action == 'up' else -5)))
+        state = brightness()
+        maximum = state['max']
+        # Move at least one physical step, including panels with only ten levels.
+        step = max(1, (maximum+10)//20)
+        raw = max(1, min(maximum, state['raw'] + (step if action=='up' else -step)))
+        target = max(5, (raw*100+maximum//2)//maximum)
         level = brightness(target)['percent']
         publish('Brilho', level)
         print(json.dumps({'event':'brightness-key','percent':level}),flush=True)
