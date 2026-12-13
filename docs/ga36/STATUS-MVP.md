@@ -27,3 +27,11 @@ SNES validado por 30 minutos no jogo testado. GBC com melhora de áudio relatada
 O jogador confirmou o NES. As sessões 6 a 9 terminaram normalmente, sem falhas de submissão DRM. O PSX carregou a BIOS e manteve o áudio picotado a 55,13 Hz. O arquivo 60HZ - PSX.TXT contém espaços e não ativa o modo de 60 Hz. Repetir com 60HZ-PSX.TXT. GBA atingiu 59,40 trocas/s a 59,97 Hz. Mega Drive permaneceu a 55,13 Hz. Nenhuma nova sessão de GBC. [Medições da rodada](evidence/psx-nes-20261212/stats.json).
 
 Leitura sem escrita no cartão. Cópia temporária de 2 GiB removida após conferência. Logs preservados.
+
+## PSX e GBC a 60 Hz em 13/12/2026
+
+O jogador relatou melhora do áudio no retorno do teste de PSX. A sessão 11 carregou a BIOS, durou 3 min 43 s de conteúdo e confirmou 59,975 Hz. A apresentação passou de 55,014 para 59,837 trocas/s com 0,07% de intervalos irregulares em ambas as sessões. A medição de vídeo não comprova ausência de cortes de áudio. O perfil também muda a espera de apresentação.
+
+GBC na sessão 12 passou de 46,124 para 56,990 trocas/s e de 19,47% para 5,22% de intervalos irregulares. A frequência foi 59,975 Hz. PSX e GBC salvaram SRAM. GB na sessão 10 manteve o modo original. As três sessões encerraram normalmente. [Medições](evidence/psx60-20261213/stats.json).
+
+Cartão somente lido. Cópia temporária de 2 GiB removida após verificação. Logs locais preservados.
