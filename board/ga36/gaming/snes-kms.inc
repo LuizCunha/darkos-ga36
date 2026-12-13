@@ -26,7 +26,7 @@ int drmModeSetCrtc(int fd,uint32_t crtc,uint32_t fb,uint32_t x,uint32_t y,
     if(!set_mode)set_mode=dlsym(RTLD_NEXT,"drmModeSetCrtc");
     if(!set_mode){errno=ENOSYS;return -1;}
     const char *choice=getenv("GA36_PANEL");
-    if(path && !considered && choice && (!strcmp(choice,"preview") || !strcmp(choice,"60")) &&
+    if(active && !considered && choice && (!strcmp(choice,"preview") || !strcmp(choice,"60")) &&
        m && ids && n==1 && fb && !x && !y){
         considered=1;
         if(m->clock==30000 && m->hdisplay==640 && m->hsync_start==920 &&

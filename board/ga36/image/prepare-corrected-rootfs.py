@@ -61,6 +61,9 @@ def main():
     probe=work/'ga36-flip.so'
     subprocess.run(['arm-linux-gnueabihf-gcc','-I'+str(drm_headers),'-I'+str(drm_headers/'libdrm'),'-O2','-shared','-fPIC',str(repo/'board/ga36/gaming/flip-probe.c'),'-o',str(probe),'-ldl','-pthread'],check=True)
     install(probe,'usr/local/lib/ga36-flip.so',0o755)
+    kms=work/'ga36-snes.so'
+    subprocess.run(['arm-linux-gnueabihf-gcc','-DGA36_SNES','-I'+str(drm_headers),'-I'+str(drm_headers/'libdrm'),'-O2','-shared','-fPIC',str(repo/'board/ga36/gaming/flip-probe.c'),'-o',str(kms),'-ldl','-pthread'],check=True)
+    install(kms,'usr/local/lib/ga36-snes.so',0o755)
     pcm=work/'ga36-psx-audio.so'
     subprocess.run(['arm-linux-gnueabihf-gcc','-O2','-shared','-fPIC',str(repo/'board/ga36/gaming/psx-audio.c'),'-o',str(pcm),'-ldl'],check=True)
     install(pcm,'usr/local/lib/ga36-psx-audio.so',0o755)

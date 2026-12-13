@@ -16,7 +16,7 @@ void ga36_frame(int duplicate){
 unsigned eglSwapBuffers(void *display,void *surface){
     if(!swap)swap=dlsym(RTLD_NEXT,"eglSwapBuffers");
     if(!swap)return 0;
-    if(!path)return swap(display,surface);
+    if(!active)return swap(display,surface);
     uint64_t start=now_ns();
     unsigned ok=swap(display,surface);
     int saved=errno;

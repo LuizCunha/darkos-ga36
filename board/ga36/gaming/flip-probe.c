@@ -35,6 +35,7 @@ static pthread_cond_t wake=PTHREAD_COND_INITIALIZER;
 static pthread_t worker;
 static int started, stop;
 static char *path;
+static int active;
 
 static void record(Timing *t,uint64_t ns){
     if (!t->count) t->first=ns;
@@ -73,7 +74,7 @@ static void cb2(int fd,unsigned seq,unsigned s,unsigned us,unsigned crtc,void *d
 }
 int drmHandleEvent(int fd,drmEventContext *ctx){
     if(!real_event){errno=ENOSYS;return -1;}
-    if(!path || !ctx || ctx->version<2 || ctx->version>4)return real_event(fd,ctx);
+    if(!active || !ctx || ctx->version<2 || ctx->version>4)return real_event(fd,ctx);
     drmEventContext copy={0}, *prior=original;
     copy.version=ctx->version;
     copy.vblank_handler=ctx->vblank_handler;
@@ -92,7 +93,7 @@ int drmModePageFlip(int fd,uint32_t crtc,uint32_t fb,uint32_t flags,void *data){
     display_fd=fd;
 #endif
     int rc=real_flip(fd,crtc,fb,flags,data), saved=errno;
-    if(path){
+    if(active){
         struct timespec t;
         pthread_mutex_lock(&mu);
         if(rc)stats.failed++;
@@ -158,6 +159,11 @@ __attribute__((constructor)) static void setup(void){
     real_event=dlsym(RTLD_NEXT,"drmHandleEvent");
     const char *p=getenv("GA36_FLIP_REPORT");
     if(p && real_flip && real_event)path=strdup(p);
+    active=path!=NULL;
+#ifdef GA36_SNES
+    const char *mode=getenv("GA36_PANEL");
+    if(mode && !strcmp(mode,"60") && real_flip && real_event)active=1;
+#endif
     unsetenv("GA36_FLIP_REPORT");
     unsetenv("LD_PRELOAD");
     if(path)started=!pthread_create(&worker,NULL,periodic,NULL);

@@ -16,7 +16,7 @@ esac
 mkdir -p /roms/saves /roms/states /roms/screenshots
 # A marker opts into measurements for the next hardware session.
 runner=/usr/bin/retroarch
-if [ -f /roms/DESEMPENHO.txt ]; then
+if [ -f /roms/DESEMPENHO.txt ] || [ -f /usr/local/lib/ga36-snes.so ]; then
  runner=/usr/local/bin/ga36-measure-run
 fi
 run_core() {

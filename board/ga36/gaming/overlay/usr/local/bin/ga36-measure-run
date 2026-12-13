@@ -61,22 +61,31 @@ def panel_option(system,roms):
 
 def main():
     if len(sys.argv)<2 or sys.argv[1]!="/usr/bin/retroarch": return 64
+    # Keep the same KMS path without verbose logging, a sampler or a log worker.
+    command=sys.argv[1:]
+    system=system_for(command)
+    roms=Path('/roms')
+    option=panel_option(system,roms) if system else 'original'
+    if not (roms/'DESEMPENHO.txt').is_file() and option!='preview':
+        env=os.environ.copy()
+        env.pop('GA36_PANEL',None)
+        env.pop('GA36_FLIP_REPORT',None)
+        kms=Path('/usr/local/lib/ga36-snes.so')
+        if option=='60' and kms.is_file() and not env.get('LD_PRELOAD'):
+            env.update(LD_PRELOAD=str(kms),GA36_PANEL='60')
+        os.execve(command[0],command,env)
     base=Path.home()/'.local/state/ga36-performance'
     base.mkdir(parents=True,exist_ok=True,mode=0o700)
     dest,sequence=new_session(base)
-    command=sys.argv[1:]
-    if command[0]!='/usr/bin/retroarch':return 64
     command=command+['--verbose']
     (dest/'ga36-session.json').write_text(json.dumps({'sequence':sequence,'argv':command,'sample_seconds':2,
        'sample_limit':1200,'log_byte_limit':LIMIT,'clock_ticks':os.sysconf('SC_CLK_TCK'),
        'hardware_policy_changed':False},indent=2)+'\n')
     env=os.environ.copy()
     probe='/usr/local/lib/ga36-flip.so'
-    system=system_for(command)
     if system and Path(probe).is_file() and not env.get('LD_PRELOAD'):
         proxy=Path('/usr/local/lib/snes9x2005_libretro.so')
         extended=Path('/usr/local/lib/ga36-snes.so')
-        option=panel_option(system,Path('/roms'))
         if system=='snes' and proxy.is_file() and extended.is_file():
             command[command.index('-L')+1]=str(proxy)
             probe=extended
