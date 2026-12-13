@@ -1,0 +1,9 @@
+{
+  "applied": true,
+  "kept": "psxaudio-panel2-20261213\\darkos-ga36-panel2-psxaudio-20261213.img",
+  "kept_sha256": "bda0615dd7007ece51a0c2924ad8dd716d4215ba97b4d4db9fd093bc080206f2",
+  "obsolete": "snes60-panel2-20261212\\darkos-ga36-panel2-snes60-20261212.img",
+  "obsolete_sha256": "4c654a2cc4850dce574e96026c5fba569f442abedb51d2e70a86172288d64724",
+  "free_before": 32066031616,
+  "free_after": 36363956224
+}
