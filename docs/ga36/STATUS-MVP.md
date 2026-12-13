@@ -43,3 +43,7 @@ Cartão somente lido. Cópia temporária de 2 GiB removida após verificação. 
 ## v0.8 Beta 1 em teste
 
 [Relatório de inicialização e recuperação](evidence/beta08-20261213/README.md). Testes virtuais aprovados. Validação física de Reset e duração dos boots seguintes à expansão ainda pendentes. Coleta de partidas opcional, com perfis diários de 60 Hz independentes.
+
+## Retorno físico da Beta 1
+
+A recuperação FAT32 após Reset foi verificada duas vezes no aparelho, com montagem e início do serviço ES. O último retorno também confirmou a seleção do painel e o desligamento limpo. Medição de boot normal sem reparo ainda pendente. [Comparação de tempos](evidence/beta1-test-20261213/README.md).

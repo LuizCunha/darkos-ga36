@@ -1,0 +1,75 @@
+[
+  [
+    {
+      "check_start": 8.234801,
+      "resize": 57.280763,
+      "check_end": 71.986372,
+      "ready": 72.527842,
+      "es_service": 72.60713,
+      "systemd": 76.653061,
+      "selected": 76.965143,
+      "checks": [
+        11.108302,
+        71.753683
+      ],
+      "service_s": 63.751571
+    },
+    {
+      "check_start": 8.536487,
+      "check_end": 27.377201,
+      "ready": 27.895835,
+      "es_service": 27.974754,
+      "systemd": 32.053234,
+      "selected": 32.364516,
+      "checks": [
+        18.946992,
+        27.308156
+      ],
+      "service_s": 18.840714
+    }
+  ],
+  [
+    {
+      "check_start": 8.047961,
+      "resize": 56.775042,
+      "check_end": 71.338322,
+      "ready": 71.835494,
+      "es_service": 71.91512,
+      "systemd": 75.967235,
+      "selected": 76.275446,
+      "checks": [
+        10.95936,
+        71.114838
+      ],
+      "service_s": 63.290361
+    },
+    {
+      "check_start": 8.461235,
+      "dirty": 19.024811,
+      "repair": 34.80817,
+      "check_end": 34.869237,
+      "ready": 35.342939,
+      "es_service": 35.421208,
+      "checks": [
+        19.024811,
+        34.80817
+      ],
+      "service_s": 26.408002
+    },
+    {
+      "check_start": 8.607027,
+      "dirty": 18.976394,
+      "repair": 34.594644,
+      "check_end": 34.655248,
+      "ready": 35.144537,
+      "es_service": 35.223855,
+      "systemd": 39.303148,
+      "selected": 39.615344,
+      "checks": [
+        18.976394,
+        34.594644
+      ],
+      "service_s": 26.048221
+    }
+  ]
+]
