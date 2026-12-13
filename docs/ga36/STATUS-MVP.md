@@ -47,3 +47,8 @@ Cartão somente lido. Cópia temporária de 2 GiB removida após verificação. 
 ## Retorno físico da Beta 1
 
 A recuperação FAT32 após Reset foi verificada duas vezes no aparelho, com montagem e início do serviço ES. O último retorno também confirmou a seleção do painel e o desligamento limpo. Medição de boot normal sem reparo ainda pendente. [Comparação de tempos](evidence/beta1-test-20261213/README.md).
+## Validação física da Beta 2
+
+O usuário confirmou a abertura personalizada sem textos do Linux, a entrada normal no EmulationStation e a contagem de jogos em português. A segunda inicialização pareceu um pouco mais rápida. [Teste da Beta 2](evidence/beta2-20261213/README.md).
+
+A [medição da Beta 1](evidence/beta1-normal-20261213/README.md) registrou 19,70 s até iniciar o serviço ES em uma partida normal. A Beta 2 ainda não tem medição equivalente.

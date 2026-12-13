@@ -14,7 +14,12 @@ A abertura usa fb0 sem espera fixa, com suporte a quatro formatos de pixel e tem
 
 - Testes ARM em QEMU do padrão diagnóstico e da abertura, cobrindo RGB565, RGB888, XRGB8888, BGRA8888, limites e deslocamentos.
 - Leitura de volta dos arquivos e link do serviço, e2fsck -fn, fsck.vfat -n e verificação SHA-256 da imagem de 4 GiB no Ubuntu e Windows. O hash desta montagem está em SHA256SUMS.
-- Pendente no aparelho verificar boot até o menu, textos residuais, contador com um e vários jogos, desligamento e tempo do segundo boot. Não interromper a expansão inicial. Referência Beta 1 de 19,70 s até o serviço ES em boot normal.
+
+## Teste no GA36-MB V1.2 em 13/12/2026
+
+O usuário confirmou que nenhum texto do Linux apareceu, a nova abertura foi exibida corretamente, o EmulationStation iniciou normalmente e o contador de jogos apareceu em português.
+
+A segunda inicialização pareceu um pouco mais rápida. Sem tempos registrados nesta rodada, não há comparação quantitativa com os 19,70 s da Beta 1 até o início do serviço ES. O relato não distingue singular e plural nem descreve o desligamento.
 
 ## Limpeza
 
