@@ -1,4 +1,4 @@
-"""Apply the GA36 OSD overlay to a verified regular Beta 2 image, never a device."""
+"""Apply the GA36 OSD overlay to a verified regular base image, never a device."""
 import hashlib
 import os
 from pathlib import Path
@@ -23,7 +23,27 @@ def run(*cmd):
     return subprocess.check_output(cmd)
 
 
-def patch_root():
+def verify_battery(src):
+    # Inspect the appended DTB in the Android kernel, without changing calibration.
+    import struct
+    with src.open('rb') as source:
+        source.seek(88080384)
+        header=source.read(2048)
+        assert header.startswith(b'ANDROID!')
+        kernel=source.read(struct.unpack_from('<I',header,8)[0])
+    offset=kernel.rindex(bytes.fromhex('d00dfeed'))
+    size=struct.unpack_from('>I',kernel,offset+4)[0]
+    Path('panel.dtb').write_bytes(kernel[offset:offset+size])
+    for field,expected in [('charge-full-design-microamp-hours',3000000),
+                           ('factory-internal-resistance-micro-ohms',119000),
+                           ('voltage-min-design-microvolt',3300000),
+                           ('voltage-max-design-microvolt',4200000)]:
+        value=int(run('fdtget','panel.dtb','/battery',field))
+        print(field,value,flush=True)
+        assert value==expected
+
+
+def patch_root(energy):
     def fs(cmd):
         return subprocess.check_output(['debugfs', '-w', '-R', cmd, 'root.ext4'],
                                        stderr=subprocess.DEVNULL)
@@ -60,25 +80,46 @@ def patch_root():
     assert cfg==merge(cfg) and 'input_exit_emulator_btn = "9"' in cfg
     assert 'input_enable_hotkey_btn = "10"' in cfg and 'stdin_cmd_enable = "true"' in cfg
     put(path,cfg.encode(),player=True)
-    version=fs('cat /etc/ga36-version').replace(b'v0.8 Beta 2',b'v0.9 Beta 1')
-    assert b'v0.9 Beta 1' in version
+    if energy:
+        for area,filename in [('display','ga36-display'),('power','ga36-energy')]:
+            path='/usr/local/bin/'+filename
+            data=(board/area/('overlay'+path)).read_bytes()
+            compile(data,path,'exec')
+            put(path,data,'0755')
+        unit='/etc/systemd/system/ga36-energy.service'
+        put(unit,(board/'power'/('overlay'+unit)).read_bytes())
+        link='/etc/systemd/system/multi-user.target.wants/ga36-energy.service'
+        fs('symlink '+link+' ../ga36-energy.service')
+        assert b'../ga36-energy.service' in fs('stat '+link)
+        run('arm-linux-gnueabihf-gcc','-O2','-Wall','-Werror','-shared','-fPIC',
+            board/'display/energy-banner.c','-ldl','-o','banner.so')
+        put('/usr/local/lib/ga36-energy-banner.so',Path('banner.so').read_bytes(),'0755')
+    version=fs('cat /etc/ga36-version').replace(old,new)
+    assert new in version
     put('/etc/ga36-version',version)
     run('e2fsck','-fn','root.ext4')
 
 
-def build(src, dest):
+def build(src, dest, energy):
     assert src.is_file() and src.stat().st_size==2**32 and digest(src)==base_hash
     assert dest.suffix=='.img' and not dest.exists()
     for name,start,size in [('root.ext4',128,2048),('games.fat',2176,1920)]:
         run('dd','if='+str(src),'of='+name,'bs=1M','skip='+str(start),
             'count='+str(size),'conv=sparse','status=none')
-    patch_root()
+    if energy:
+        verify_battery(src)
+    patch_root(energy)
     fat='games.fat'
-    readme=run('mtype','-i',fat,'::/LEIA-ME.txt').replace(b'v0.8 Beta 2',b'v0.9 Beta 1')
-    readme+=b'Volume +/- ajusta som. FN + Volume +/- ajusta brilho. FN + Start sai.\r\nBateria fraca em 15%, critica em 5%. Salve antes de desligar.\r\n'
+    readme=run('mtype','-i',fat,'::/LEIA-ME.txt').replace(old,new)
+    if energy:
+        assert b'Bateria fraca em 15%' in readme
+        readme=readme.split(b'Bateria fraca em 15%')[0]
+        readme+=b'Bateria: avisos 20%, 15%, 10% e 5%. Salve ao receber o aviso.\r\nBrilho: dez niveis. Medicao de energia a cada 5 segundos.\r\n'
+    else:
+        readme+=b'Volume +/- ajusta som. FN + Volume +/- ajusta brilho. FN + Start sai.\r\nBateria fraca em 15%, critica em 5%. Salve antes de desligar.\r\n'
     Path('payload').write_bytes(readme)
     run('mcopy','-o','-i',fat,'payload','::/LEIA-ME.txt')
-    assert b'v0.9 Beta 1' in readme and run('mtype','-i',fat,'::/LEIA-ME.txt')==readme
+    assert new in readme and run('mtype','-i',fat,'::/LEIA-ME.txt')==readme
     run('fsck.vfat','-n',fat)
     h=hashlib.sha256()
     with dest.open('xb') as out:
@@ -96,7 +137,12 @@ def build(src, dest):
 if __name__=='__main__':
     if not __debug__:
         raise RuntimeError('Checks must be enabled')
-    src, dest = [Path(p).absolute() for p in sys.argv[1:]]
+    energy=sys.argv[1:2]==['--energy']
+    old,new=b'v0.8 Beta 2',b'v0.9 Beta 1'
+    if energy:
+        old,new=new,b'v0.9 Beta 2'
+        base_hash='f375954f7a0996591836a7c6b59ede45ea474ebde758e293ca26a15e156a03bf'
+    src, dest = [Path(p).absolute() for p in sys.argv[2 if energy else 1:]]
     with tempfile.TemporaryDirectory(prefix='ga36-beta09-') as temp:
         os.chdir(temp)
-        build(src,dest)
+        build(src,dest,energy)
