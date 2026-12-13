@@ -1,0 +1,9 @@
+{
+  "applied": true,
+  "kept": "beta08-panel2-20261213\\darkos-ga36-v0.8-beta1-panel2-20261213.img",
+  "kept_sha256": "61043126f6eef3ccceeb321963bfd5f69371463fc3ee21afbcf4022ed92c427b",
+  "obsolete": "psxaudio-panel2-20261213\\darkos-ga36-panel2-psxaudio-20261213.img",
+  "obsolete_sha256": "bda0615dd7007ece51a0c2924ad8dd716d4215ba97b4d4db9fd093bc080206f2",
+  "free_before": 31913140224,
+  "free_after": 36207779840
+}

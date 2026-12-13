@@ -1,0 +1,38 @@
+{
+  "revision": "92457eb854d227d862d4f68dd414ec3123478020",
+  "base_sha256": "c9f0d5cbf6934079d8b52835bd57178f2292dc13a67b217820ac61664b8b58b4",
+  "sha256": "61043126f6eef3ccceeb321963bfd5f69371463fc3ee21afbcf4022ed92c427b",
+  "size": 4294967296,
+  "root_sha256": "9230331d4186d213b43b76bb313fe766b39aa1b7f7014332c63595268222714e",
+  "fat_sha256": "814ef7a525cd7c618f0f971f60107ebc3e5161e278b76447de361e3de7290bd2",
+  "files": {
+    "usr/local/bin/ga36-run-core": "363622c4bac94c74c7c36de03484706280f70b208b129538ee790b7ea008a0ff",
+    "usr/local/bin/ga36-measure-run": "f17b247c0ef80c1aec926a8befcc768a4b441f4ce06487dc18cc2b5826deb320",
+    "etc/retroarch/ga36/mgba-sync-thread.cfg": "50e446240005949c6aa831d4572111b9f0875c27d8082784ea8106f30ff9e667",
+    "etc/retroarch/ga36/sync-audio-thread.cfg": "ee842ef774947b3cd973f3ec5cf7a59917165c61ae42b8d56f62aac30cb71b64",
+    "usr/local/lib/ga36-flip.so": "feabd73f9f45595a7081e8d9eaa77aace7a12bd3a2c6bbebf5929e2c47863e52",
+    "usr/local/lib/ga36-snes.so": "966523044e7f7c97bad01342ac0631401ffabf6434a693bd0abb1206c069144c",
+    "usr/local/lib/snes9x2005_libretro.so": "ec05467e629a24cddb628b74097d83cc67717eb2c6e4439e0be8c18ce2871659",
+    "usr/local/lib/ga36-psx-audio.so": "f964f42f0302838cee03f07b42146f50d0b38b50d938c0e3135da003012bf95a",
+    "etc/retroarch/ga36/psx-buffer.cfg": "84adecb76f079a792ebd4b40539d7e19a96fa3f2a83ddcb66dbcfc16645bf513",
+    "etc/retroarch/ga36/psx-sync.cfg": "c02b383af54219d05870e4fd3d0ec9f7013b4ce7d3463202d92f46dc6d97d293",
+    "etc/retroarch/ga36/gbc.cfg": "6b8872da27c7f9f1d2752fae2ee04f55030f69783fa8f8ee53b1d1456815d752",
+    "etc/retroarch/ga36/mgba-sync.cfg": "ba7e34911daab1578b65958822362ad02dedd2da3cf9943de7c3d317df186ff3",
+    "etc/retroarch/ga36/mgba-log.cfg": "80b849ba32c824d74adf13cae3f867553ff181d0acec7045628459df201eb45f",
+    "etc/retroarch/ga36/sync-audio.cfg": "440dde1a92ed102284fb623bc02db1944b12fda2bdfcf1ae2ebe4b170db7f975",
+    "etc/retroarch/ga36/snes-dpad.cfg": "960461705a9648a738377e812c9737f9abbccb3669a6ce0b444b8f6d64803415",
+    "opt/emulationstation/resources/locale/pt/emulationstation2.po": "cdab0b23a9b73cb586d97e4f00e3ed6cd547b3d09e11d81ef30af20296e65223",
+    "etc/ga36-version": "c6c1a298dcf9cd4de17c9c0ff0d5d4176c7038246050480d503c408660eb3a31",
+    "usr/local/sbin/ga36-expand-roms": "778052fd2c54bcb34aa6da4735a87d728568670077e3baeea6b5f04059177c16"
+  },
+  "boot_prefix_unchanged": true,
+  "version": "0.8-beta.1",
+  "markers": [
+    "60HZ.TXT",
+    "60HZ-PSX.TXT",
+    "60HZ-GBA.TXT",
+    "60HZ-GBC.TXT"
+  ],
+  "private_bios": true,
+  "physical_test": "pending"
+}

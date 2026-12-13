@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "physical_devices": false,
+  "observed_reset_parsed": true,
+  "volume_bytes": 60252225536,
+  "fsck_arm_calls": {
+    "normal": 1,
+    "reset": 2,
+    "reset-stale": 2,
+    "reset-unknown": 2,
+    "retry": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "results": [
+    "dirty-count: restricted metadata recovery, save preserved, retry unchanged",
+    "dirty-only: restricted metadata recovery, save preserved, retry unchanged",
+    "dirty-unknown: restricted metadata recovery, save preserved, retry unchanged",
+    "dirty-unknown-orphan: rejected unchanged",
+    "orphan: rejected unchanged",
+    "bad-backup: rejected unchanged",
+    "dirty-only-orphan: rejected unchanged",
+    "dirty-only-bad-backup: rejected unchanged",
+    "unknown-dirty-flags: rejected unchanged"
+  ],
+  "physical_devices_used": false,
+  "tested_production_check_fat": true
+}
