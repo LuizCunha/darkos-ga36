@@ -1,5 +1,6 @@
 #!/usr/bin/python3
 """Grow only the known GA36 EASYROMS partition on the current root disk."""
+import time
 import json, os, pathlib, re, stat, struct, subprocess
 
 def run(*args):
@@ -199,6 +200,28 @@ def check_fat(games, state, fsck_command=('fsck.vfat',), *, allow_reset=False):
     return True
 
 
+def ready_volume(games, state, old, new, actual, fsck_command=('fsck.vfat',)):
+    """Bypass repartition and resize only on an already complete layout."""
+    if old != new or actual != new*512:
+        return False
+    with games.open('rb') as f:
+        boot=f.read(512)
+    if len(boot)!=512 or boot[510:]!=b'\x55\xaa':
+        raise RuntimeError('Invalid boot signature')
+    bps=struct.unpack_from('<H',boot,11)[0]
+    total=struct.unpack_from('<I',boot,32)[0]
+    if bps!=512 or not total or total*bps>actual:
+        raise RuntimeError('Unexpected FAT geometry')
+    if actual-total*bps>=2*1024*1024:
+        return False
+    # Never skip the read-only scan. check_fat rescans after any write.
+    started=time.monotonic()
+    repaired=check_fat(games,state,fsck_command,allow_reset=True)
+    print('EASYROMS ready', 'rechecked' if repaired else 'clean',
+          'check_ms',round(1000*(time.monotonic()-started)),flush=True)
+    return True
+
+
 def main():
     if os.geteuid() != 0:
         raise RuntimeError('Root required')
@@ -233,6 +256,10 @@ def main():
     if not backup.exists():
         with backup.open('xb') as f:
             f.write(mbr); f.flush(); os.fsync(f.fileno())
+    if old == new:
+        actual = int(run('blockdev', '--getsize64', str(games)))
+        if ready_volume(games, state, old, new, actual):
+            return
     # Only allow known reset diagnostics on already expanded media.
     # Structural errors still block startup; never invoke general automatic repair.
     check_fat(games, state, allow_reset=(old == new))
