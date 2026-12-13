@@ -35,3 +35,7 @@ O jogador relatou melhora do áudio no retorno do teste de PSX. A sessão 11 car
 GBC na sessão 12 passou de 46,124 para 56,990 trocas/s e de 19,47% para 5,22% de intervalos irregulares. A frequência foi 59,975 Hz. PSX e GBC salvaram SRAM. GB na sessão 10 manteve o modo original. As três sessões encerraram normalmente. [Medições](evidence/psx60-20261213/stats.json).
 
 Cartão somente lido. Cópia temporária de 2 GiB removida após verificação. Logs locais preservados.
+
+## PSX com buffer de 96 ms
+
+[Comparação A/B](evidence/psx-ab-20261213/README.md). Recomenda-se A com VSync ligado pela maior regularidade de vídeo. Aproximadamente 0,45 recuperação ALSA por minuto em ambos os perfis. A qualidade percebida ainda precisa de confirmação.
