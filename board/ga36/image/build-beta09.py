@@ -1,0 +1,102 @@
+"""Apply the GA36 OSD overlay to a verified regular Beta 2 image, never a device."""
+import hashlib
+import os
+from pathlib import Path
+import runpy
+import subprocess
+import sys
+import tempfile
+
+board = Path(__file__).resolve().parents[1]
+base_hash = 'a158190ff6e306da22c2a41b8eaaeec38f5752700ea23a46d8aa3f5c90c82392'
+
+
+def digest(path):
+    h = hashlib.sha256()
+    with path.open('rb') as stream:
+        for data in iter(lambda: stream.read(1 << 20), b''):
+            h.update(data)
+    return h.hexdigest()
+
+
+def run(*cmd):
+    return subprocess.check_output(cmd)
+
+
+def patch_root():
+    def fs(cmd):
+        return subprocess.check_output(['debugfs', '-w', '-R', cmd, 'root.ext4'],
+                                       stderr=subprocess.DEVNULL)
+
+    def put(name, data, mode='0644', player=False):
+        Path('payload').write_bytes(data)
+        if fs('stat '+name):
+            fs('rm '+name)
+        fs('write payload '+name)
+        fs('set_inode_field '+name+' mode 010'+mode)
+        if player:
+            for field in ('uid','gid'):
+                fs('set_inode_field '+name+' '+field+' 1000')
+        assert fs('cat '+name)==data and ('Mode:  '+mode).encode() in fs('stat '+name), name
+
+    for area, names in [('gaming', ['ga36-osd','ga36-measure-run','ga36-run-core']),
+                        ('audio', ['ga36-audio','ga36-volume-keys'])]:
+        for name in names:
+            path='/usr/local/bin/'+name
+            data=(board/area/('overlay'+path)).read_bytes()
+            if name=='ga36-run-core':
+                run('sh','-n',board/area/('overlay'+path))
+            else:
+                compile(data,path,'exec')
+            put(path,data,'0644' if name=='ga36-osd' else '0755')
+    unit='/etc/systemd/system/ga36-volume-keys.service'
+    put(unit,(board/'audio'/('overlay'+unit)).read_bytes())
+    assert b'ga36-volume-keys.service' in fs('stat /etc/systemd/system/multi-user.target.wants/ga36-volume-keys.service')
+    assert b'def battery(' in fs('cat /usr/local/bin/ga36-power')
+    assert b'player:x:1000:1000:' in fs('cat /etc/passwd')
+    path='/home/player/.config/retroarch/retroarch.cfg'
+    merge=runpy.run_path(str(board/'gaming/osd-settings.py'))['merge']
+    cfg=merge(fs('cat '+path).decode())
+    assert cfg==merge(cfg) and 'input_exit_emulator_btn = "9"' in cfg
+    assert 'input_enable_hotkey_btn = "10"' in cfg and 'stdin_cmd_enable = "true"' in cfg
+    put(path,cfg.encode(),player=True)
+    version=fs('cat /etc/ga36-version').replace(b'v0.8 Beta 2',b'v0.9 Beta 1')
+    assert b'v0.9 Beta 1' in version
+    put('/etc/ga36-version',version)
+    run('e2fsck','-fn','root.ext4')
+
+
+def build(src, dest):
+    assert src.is_file() and src.stat().st_size==2**32 and digest(src)==base_hash
+    assert dest.suffix=='.img' and not dest.exists()
+    for name,start,size in [('root.ext4',128,2048),('games.fat',2176,1920)]:
+        run('dd','if='+str(src),'of='+name,'bs=1M','skip='+str(start),
+            'count='+str(size),'conv=sparse','status=none')
+    patch_root()
+    fat='games.fat'
+    readme=run('mtype','-i',fat,'::/LEIA-ME.txt').replace(b'v0.8 Beta 2',b'v0.9 Beta 1')
+    readme+=b'Volume +/- ajusta som. FN + Volume +/- ajusta brilho. FN + Start sai.\r\nBateria fraca em 15%, critica em 5%. Salve antes de desligar.\r\n'
+    Path('payload').write_bytes(readme)
+    run('mcopy','-o','-i',fat,'payload','::/LEIA-ME.txt')
+    assert b'v0.9 Beta 1' in readme and run('mtype','-i',fat,'::/LEIA-ME.txt')==readme
+    run('fsck.vfat','-n',fat)
+    h=hashlib.sha256()
+    with dest.open('xb') as out:
+        for part,size in [(src,128),(Path('root.ext4'),2048),(Path(fat),1920)]:
+            with part.open('rb') as f:
+                for _ in range(size):
+                    block=f.read(1048576)
+                    assert len(block)==1048576
+                    h.update(block)
+                    out.write(block)
+    assert dest.stat().st_size==2**32 and digest(dest)==h.hexdigest()
+    print(h.hexdigest(),flush=True)
+
+
+if __name__=='__main__':
+    if not __debug__:
+        raise RuntimeError('Checks must be enabled')
+    src, dest = [Path(p).absolute() for p in sys.argv[1:]]
+    with tempfile.TemporaryDirectory(prefix='ga36-beta09-') as temp:
+        os.chdir(temp)
+        build(src,dest)
