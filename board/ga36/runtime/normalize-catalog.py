@@ -1,6 +1,8 @@
 from pathlib import Path
 def game_count(text):
-    return (text.replace('msgstr[0] "%i JEU DISPONIBLE"', 'msgstr[0] "%i JOGO DISPONÍVEL"')
+    return (text.replace('%i ITEM DISPONÍVEL', '%i JOGO DISPONÍVEL')
+                .replace('%i ITENS DISPONÍVEIS', '%i JOGOS DISPONÍVEIS')
+                .replace('msgstr[0] "%i JEU DISPONIBLE"', 'msgstr[0] "%i JOGO DISPONÍVEL"')
                 .replace('msgstr[1] "%i JEUX DISPONIBLES"', 'msgstr[1] "%i JOGOS DISPONÍVEIS"'))
 
 def normalize(path):

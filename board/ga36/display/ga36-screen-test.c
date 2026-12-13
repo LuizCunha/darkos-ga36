@@ -16,9 +16,11 @@
 #include <time.h>
 #include <unistd.h>
 
+#ifndef GA36_SPLASH
 static volatile sig_atomic_t stopped;
 static void stop_test(int signum) { (void)signum; stopped = 1; }
 
+#endif
 static int valid_layout(const struct fb_fix_screeninfo *f, const struct fb_var_screeninfo *v)
 {
     const struct fb_bitfield fields[4] = {v->red,v->green,v->blue,v->transp};
@@ -49,6 +51,9 @@ static uint32_t component(unsigned value, struct fb_bitfield field)
     return ((value*((1u<<field.length)-1)+127)/255)<<field.offset;
 }
 
+#ifdef GA36_SPLASH
+#include "splash.h"
+#else
 static void rgb_at(unsigned x,unsigned y,unsigned *r,unsigned *g,unsigned *b)
 {
     *r=*g=*b=0;
@@ -61,6 +66,7 @@ static void rgb_at(unsigned x,unsigned y,unsigned *r,unsigned *g,unsigned *b)
     } else if (((x/32)+(y/32))%2) *r=*g=*b=255;
 }
 
+#endif
 static void draw(unsigned char *mem,const struct fb_fix_screeninfo *f,const struct fb_var_screeninfo *v)
 {
     for (unsigned y=0;y<v->yres;y++) for (unsigned x=0;x<v->xres;x++) {
@@ -107,7 +113,7 @@ static int self_test(const char *output)
             for (unsigned c=0;c<3;c++) {
                 uint32_t maximum=(1u<<fields[c].length)-1;
                 decoded[c]=(unsigned char)((((pixel>>fields[c].offset)&maximum)*255)/maximum);
-                if (decoded[c]!=want[c]) {if(ppm)fclose(ppm);free(mem);return 1;}
+                if (decoded[c]!=((want[c]*maximum+127)/255)*255/maximum) {if(ppm)fclose(ppm);free(mem);return 1;}
             }
             if (ppm && fwrite(decoded,1,3,ppm)!=3) {fclose(ppm);free(mem);return 1;}
         }
@@ -125,6 +131,24 @@ static int self_test(const char *output)
 int main(int argc,char **argv)
 {
     if (argc>=2 && !strcmp(argv[1],"--self-test") && argc<=3) return self_test(argc==3?argv[2]:NULL);
+#ifdef GA36_SPLASH
+    if (argc!=1) return 64;
+    struct fb_var_screeninfo v;
+    struct fb_fix_screeninfo f;
+    int fd=-1;
+    for(int i=0;i<30 && fd<0;i++) {
+        fd=open("/dev/fb0",O_RDWR|O_CLOEXEC);
+        if(fd<0) nanosleep(&(struct timespec){0,50000000},NULL);
+    }
+    if(fd<0 || ioctl(fd,FBIOGET_FSCREENINFO,&f) ||
+       ioctl(fd,FBIOGET_VSCREENINFO,&v) || !valid_layout(&f,&v)) return 1;
+    unsigned char *mem=mmap(NULL,f.smem_len,PROT_READ|PROT_WRITE,MAP_SHARED,fd,0);
+    if(mem==MAP_FAILED) return 1;
+    draw(mem,&f,&v);
+    munmap(mem,f.smem_len);
+    close(fd);
+    return 0;
+#else
     if (argc!=3 || strcmp(argv[1],"--duration")) {fprintf(stderr,"Usage: ga36-screen-test --duration 10..120 | --self-test [preview.ppm]\n");return 64;}
     char *end=NULL;long duration=strtol(argv[2],&end,10);
     if (!end || *end || duration<10 || duration>120) return 64;
@@ -163,4 +187,5 @@ done:
     if (fd>=0) close(fd);
     printf("{\"event\":\"visual-test-end\",\"result\":%d,\"interrupted\":%d}\n",result,(int)stopped);
     return result;
+#endif
 }

@@ -1,0 +1,17 @@
+[Unit]
+Description=GA36 panel2 startup artwork
+DefaultDependencies=no
+After=systemd-remount-fs.service systemd-udev-trigger.service
+Before=emulationstation.service ga36-recovery-console.service shutdown.target
+Conflicts=shutdown.target
+ConditionPathExists=!/etc/darkos-ga36/visual-test-enabled
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/ga36-splash
+TimeoutStartSec=3
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=sysinit.target
