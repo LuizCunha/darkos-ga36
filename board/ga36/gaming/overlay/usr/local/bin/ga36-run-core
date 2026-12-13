@@ -26,6 +26,12 @@ run_core() {
  exec "$runner" /usr/bin/retroarch "$@"
 }
 profile=""
+if [ "$1" = pcsx_rearmed ] && [ ! -f /roms/PSX-BASE.TXT ]; then
+ profile=/etc/retroarch/ga36/psx-buffer.cfg
+ if [ -f /roms/PSX-SYNC.TXT ]; then
+  profile=/etc/retroarch/ga36/psx-sync.cfg
+ fi
+fi
 if [ -n "$scope" ]; then
  profile="/etc/retroarch/ga36/$scope.cfg"
  [ -f "$profile" ] || exit 66

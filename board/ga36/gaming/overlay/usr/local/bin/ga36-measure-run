@@ -92,6 +92,10 @@ def main():
             probe=extended
             env['GA36_PANEL']='60'
         (dest/'panel.txt').write_text(env.get('GA36_PANEL','original'))
+        pcm=Path('/usr/local/lib/ga36-psx-audio.so')
+        if system=='psx' and pcm.is_file():
+            env['GA36_PCM_REPORT']=str(dest/'pcm.json')
+            probe=str(probe)+':'+str(pcm)
         env.update(LD_PRELOAD=probe,GA36_FLIP_REPORT=str(dest/'flips.json'))
     child=subprocess.Popen(command,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
     def forward(sig,frame):

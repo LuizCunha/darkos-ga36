@@ -61,11 +61,14 @@ def main():
     probe=work/'ga36-flip.so'
     subprocess.run(['arm-linux-gnueabihf-gcc','-I'+str(drm_headers),'-I'+str(drm_headers/'libdrm'),'-O2','-shared','-fPIC',str(repo/'board/ga36/gaming/flip-probe.c'),'-o',str(probe),'-ldl','-pthread'],check=True)
     install(probe,'usr/local/lib/ga36-flip.so',0o755)
+    pcm=work/'ga36-psx-audio.so'
+    subprocess.run(['arm-linux-gnueabihf-gcc','-O2','-shared','-fPIC',str(repo/'board/ga36/gaming/psx-audio.c'),'-o',str(pcm),'-ldl'],check=True)
+    install(pcm,'usr/local/lib/ga36-psx-audio.so',0o755)
     install(repo/'board/ga36/gaming/overlay/usr/local/bin/ga36-measure-run',
             'usr/local/bin/ga36-measure-run',0o755)
     install(repo/'board/ga36/gaming/overlay/usr/local/bin/ga36-run-core',
             'usr/local/bin/ga36-run-core',0o755)
-    for system in ['mastersystem','gamegear','gbc','mgba-log','snes-dpad','mgba-sync','sync-audio','mgba-sync-thread','sync-audio-thread']:
+    for system in ['mastersystem','gamegear','gbc','psx-buffer','psx-sync','mgba-log','snes-dpad','mgba-sync','sync-audio','mgba-sync-thread','sync-audio-thread']:
         install(repo/('board/ga36/gaming/overlay/etc/retroarch/ga36/'+system+'.cfg'),
                 'etc/retroarch/ga36/'+system+'.cfg',0o644)
         if system in ('mastersystem','gamegear','gbc'):
