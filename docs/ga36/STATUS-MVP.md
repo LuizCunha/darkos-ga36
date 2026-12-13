@@ -38,4 +38,4 @@ Cartão somente lido. Cópia temporária de 2 GiB removida após verificação. 
 
 ## PSX com buffer de 96 ms
 
-[Comparação A/B](evidence/psx-ab-20261213/README.md). Recomenda-se A com VSync ligado pela maior regularidade de vídeo. Aproximadamente 0,45 recuperação ALSA por minuto em ambos os perfis. A qualidade percebida ainda precisa de confirmação.
+[Comparação A/B](evidence/psx-ab-20261213/README.md). Recomenda-se A com VSync ligado pela maior regularidade de vídeo. Aproximadamente 0,45 recuperação ALSA por minuto em ambos os perfis. O jogador aprovou o modo A no Gran Turismo. Não percebeu cortes nem diferença de fluidez visual entre os modos. Em A, o som de fundo pareceu mais baixo e o áudio mais fluido. Manter o perfil padrão de 96 ms com VSync e 60 Hz para esse jogo.

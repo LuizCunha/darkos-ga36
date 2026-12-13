@@ -22,3 +22,9 @@ Contar somente recover_epipe, sem somar retornos de escrita. As taxas usam a dur
 Para voltar a A, renomear PSX-SYNC.TXT para PSX-INFO.TXT mantendo 60HZ-PSX.TXT e DESEMPENHO.txt. Próximo teste sugerido se ainda houver cortes em A: repetir mesma pista e duração com registros temporais das recuperações antes de aumentar a latência.
 
 Reproduzir com psx-ab.py apontando para a pasta ga36-performance extraída. Cartão somente lido. Removida a cópia ext4 de 2 GiB após verificação. Logs locais e imagem preservados.
+
+## Avaliação do jogador em 13/12/2026
+
+O jogador preferiu A. Não percebeu cortes de áudio durante os testes. Em A, o som de fundo pareceu mais baixo do que em B, mas o áudio foi mais fluido. Não percebeu diferença na fluidez da imagem. Os eventos de recuperação ALSA não indicam, por si só, um corte audível. Não houve medição objetiva do volume.
+
+Manter A como referência para Gran Turismo, com 96 ms, VSync ligado e 60 Hz. Não há indicação de aumentar a latência ou mudar o volume global com base neste teste.
