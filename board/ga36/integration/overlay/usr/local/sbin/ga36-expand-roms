@@ -58,7 +58,7 @@ def counter_only_error(result, games):
     return old, new, total
 
 def normalize_free_count(games, old, new, clusters, backup_dir, dirty=False):
-    """Update only four cached FSInfo bytes in each validated reserved copy."""
+    """Correct verified FSInfo counts and clear only the validated reset flag."""
     with games.open('rb') as f:
         boot = f.read(512)
         if len(boot) != 512 or boot[510:] != b'\x55\xaa':
@@ -167,6 +167,14 @@ def reset_diagnostic(result, games):
             raise RuntimeError('Invalid cluster summary')
         free = int(summary[2])-int(summary[1])
         return free, free, int(summary[2])
+    # FAT32 permits an unknown cached free count (all bits set).
+    # Confirm it on disk in normalize_free_count before touching either copy.
+    if len(lines)==10 and lines[8]=='Leaving filesystem unchanged.':
+        count=re.fullmatch(r'Free cluster summary uninitialized \(should be (\d+)\)', lines[7])
+        summary=re.fullmatch(re.escape(str(games))+r': \d+ files, (\d+)/(\d+) clusters', lines[9])
+        if count and summary and int(count[1])==int(summary[2])-int(summary[1]):
+            return 0xffffffff,int(count[1]),int(summary[2])
+        raise RuntimeError('Unexpected reset free count')
     rest = subprocess.CompletedProcess([],1,'\n'.join(lines[:1]+lines[7:]))
     return counter_only_error(rest, games)
 
@@ -184,7 +192,8 @@ def check_fat(games, state, fsck_command=('fsck.vfat',), *, allow_reset=False):
     parser = reset_diagnostic if dirty else counter_only_error
     old, new, clusters = parser(result, games)
     normalize_free_count(games, old, new, clusters, state, dirty)
-    if inspect().returncode != 0:
+    verified = inspect()
+    if verified.returncode != 0 or (dirty and 'Dirty bit is set.' in verified.stdout):
         raise RuntimeError('FAT still fails verification after metadata update')
     print('Verified FAT metadata update', 'reset' if dirty else 'count', flush=True)
     return True

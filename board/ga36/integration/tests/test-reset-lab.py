@@ -28,11 +28,13 @@ def recover_virtual(p):
  out=work/(p.stem+'.srm');run('mcopy','-i',p,'::/saves/test.srm',out);assert sha(out)==sha(payload)
  return sha(p)
 results=[]
-for case in ('dirty-count','dirty-only','orphan','bad-backup','dirty-only-orphan','dirty-only-bad-backup','unknown-dirty-flags'):
+for case in ('dirty-count','dirty-only','dirty-unknown','dirty-unknown-orphan','orphan','bad-backup','dirty-only-orphan','dirty-only-bad-backup','unknown-dirty-flags'):
  p=work/(case+'.fat');shutil.copyfile(base,p)
  with p.open('r+b') as f:
   f.seek(65);f.write(b'\1');f.seek(info+488);count=struct.unpack('<I',f.read(4))[0];f.seek(info+488);f.write(struct.pack('<I',count+(0 if case.startswith('dirty-only') else 2)))
-  if case in ('orphan','dirty-only-orphan'):
+  if case.startswith('dirty-unknown'):
+   f.seek(info+488);f.write(b'\xff'*4)
+  if case in ('orphan','dirty-only-orphan','dirty-unknown-orphan'):
    for offset in (reserved+10000*4,reserved+fatlen+10000*4):
     f.seek(offset);assert f.read(4)==b'\0'*4;f.seek(offset);f.write(struct.pack('<I',0x0fffffff))
   if case in ('bad-backup','dirty-only-bad-backup'):f.seek(backup+13);f.write(b'\x08')
@@ -40,10 +42,10 @@ for case in ('dirty-count','dirty-only','orphan','bad-backup','dirty-only-orphan
  old=sha(p)
  try:result=recover_virtual(p)
  except RuntimeError:
-  assert case not in ('dirty-count','dirty-only');assert sha(p)==old
+  assert case not in ('dirty-count','dirty-only','dirty-unknown');assert sha(p)==old
   results.append(case+': rejected unchanged')
  else:
-  assert case in ('dirty-count','dirty-only');assert result!=old
+  assert case in ('dirty-count','dirty-only','dirty-unknown');assert result!=old
   if case=='dirty-only':assert result==sha(base)
   assert (work/(case+'-state')/'fsinfo-last-correction.json').is_file()
   assert api['check_fat'](p,work/'retry-state') is False;assert sha(p)==result
