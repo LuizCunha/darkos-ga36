@@ -18,7 +18,7 @@ int main(void){
     assert(strlen(chars)==sizeof glyph/sizeof glyph[0]);
     for(int i=0;i<=20;i++){
         on=i%2;draws=0;
-        banner(i);
+        banner(i,i%2);
         assert(draws>50&&on==i%2&&box[0]==8&&box[3]==9&&rgba[0]==0.5f&&rgba[1]==0&&rgba[2]==1);
     }
     puts("PASS 21 menu levels, scissor, color, bounds");

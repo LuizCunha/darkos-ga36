@@ -35,14 +35,14 @@ static void rect(int x,int y,int w,int h){
     glScissor(x,y,w,h);
     glClear(BUFFER);
 }
-static void banner(int level){
+static void banner(int level,int demo){
     int old[4]; float color[4];
     unsigned char enabled=glIsEnabled(SCISSOR);
     glGetIntegerv(BOX,old);
     glGetFloatv(COLOR,color);
     glEnable(SCISSOR);
     char msg[40];
-    snprintf(msg,sizeof msg,"BATERIA %d%%   %s",level,level<=5?"SALVE O JOGO":"CARGA BAIXA");
+    snprintf(msg,sizeof msg,"%s %d%%   %s",demo?"TESTE":"BATERIA",level,level<=5?"SALVE O JOGO":"CARGA BAIXA");
     int x=320-9*(int)strlen(msg);
     glClearColor(level<=5?0.70f:0.16f,0.06f,0.04f,1);
     rect(x-16,408,672-x*2,49);
@@ -75,21 +75,22 @@ __attribute__((constructor)) static void local_only(void){
 void SDL_GL_SwapWindow(void *window){
     static void (*swap)(void*);
     static long checked=-1, until, reported;
-    static int level;
+    static int level,demo;
     if(!swap)swap=dlsym(RTLD_NEXT,"SDL_GL_SwapWindow");
     struct timespec ts;
     clock_gettime(CLOCK_MONOTONIC,&ts);
     if(checked!=ts.tv_sec){
         checked=ts.tv_sec;
         FILE *file=fopen("/run/ga36-energy/notice","r");
-        if(!file || fscanf(file,"%ld %d",&until,&level)!=2)until=0;
+        demo=0;
+        if(!file || fscanf(file,"%ld %d %d",&until,&level,&demo)<2)until=0;
         if(file)fclose(file);
     }
     if(until>ts.tv_sec && until-ts.tv_sec<=14 && level>=0 && level<=20){
-        banner(level);
+        banner(level,demo);
         if(reported!=until){
             reported=until;
-            fprintf(stderr,"GA36 menu battery banner submitted %d%%\n",level);
+            fprintf(stderr,"GA36 menu battery banner submitted %d%% demo=%d\n",level,demo);
         }
     }
     swap(window);
