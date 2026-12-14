@@ -28,4 +28,4 @@ with tempfile.TemporaryDirectory() as tmp:
  (d/'PREVIA60.TXT').touch()
  assert api['panel_option']('snes',d)=='preview'
  assert api['system_for'](['-L','mgba_libretro.so','/roms/psx/game']) is None
- print('PASS SNES persistent, preview, eight isolated opt-ins')
+ print('PASS SNES persistent, preview, nine isolated opt-ins')

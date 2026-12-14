@@ -36,6 +36,14 @@ class Notifications(unittest.TestCase):
         self.assertIsNone(check(info(12,'Charging')))
         self.assertIn('SALVE',check(info(4)))
 
+    def test_demo(self):
+        trial=osd['AlertDemo'](True)
+        self.assertEqual([trial.tick(i,85) for i in range(0,90,15)],[None,20,15,10,5,None])
+        trial=osd['AlertDemo'](True)
+        self.assertIsNone(trial.tick(0,25))
+        self.assertIsNone(trial.tick(15,19))
+        self.assertIsNone(trial.tick(30,25))
+
     def test_button(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

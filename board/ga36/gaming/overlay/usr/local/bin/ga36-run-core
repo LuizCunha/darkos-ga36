@@ -3,13 +3,13 @@ set -eu
 [ "$#" -eq 2 ] || [ "$#" -eq 3 ] || exit 64
 case "$1" in
  nestopia|gambatte|mgba) core="/usr/lib/arm-linux-gnueabihf/libretro/${1}_libretro.so" ;;
- snes9x2005|picodrive|pcsx_rearmed) core="/usr/local/lib/libretro/${1}_libretro.so" ;;
+ snes9x2005|picodrive|pcsx_rearmed|desmume2015) core="/usr/local/lib/libretro/${1}_libretro.so" ;;
  *) exit 64 ;;
 esac
 scope="${3:-}"
 case "$scope:$1" in
  :*) ;;
- mastersystem:picodrive|gamegear:picodrive|gbc:gambatte) ;;
+ mastersystem:picodrive|gamegear:picodrive|gbc:gambatte|nds:desmume2015) ;;
  *) exit 64 ;;
 esac
 [ -f "$core" ] && [ -f "$2" ] || exit 66
@@ -26,6 +26,9 @@ run_core() {
  exec "$runner" /usr/bin/retroarch "$@"
 }
 profile=""
+if [ "$1" = nestopia ] && [ ! -f /roms/NES-BASE.TXT ]; then
+ profile=/etc/retroarch/ga36/nes.cfg
+fi
 if [ "$1" = pcsx_rearmed ] && [ ! -f /roms/PSX-BASE.TXT ]; then
  profile=/etc/retroarch/ga36/psx-buffer.cfg
  if [ -f /roms/PSX-SYNC.TXT ]; then

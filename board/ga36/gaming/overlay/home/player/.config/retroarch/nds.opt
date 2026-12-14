@@ -1,0 +1,4 @@
+desmume_cpu_mode = "jit"
+desmume_screens_layout = "top/bottom"
+desmume_pointer_device_r = "emulated"
+desmume_frameskip = "1"

@@ -3,7 +3,7 @@ p=pathlib.Path('/usr/bin/retroarch')
 p.write_text('#!/usr/bin/python3\nimport json,sys\nprint(json.dumps(sys.argv[1:]))\n');p.chmod(0o755)
 rom=pathlib.Path('/tmp/game with spaces.gg');rom.write_bytes(b'test launcher arguments only')
 systems=ET.parse('/etc/emulationstation/es_systems.cfg').getroot()
-assert len(systems)==9 and len({s.findtext('name') for s in systems})==9
+assert len(systems)==10 and len({s.findtext('name') for s in systems})==10
 expected={'mastersystem':('picodrive','.sms'),'gamegear':('picodrive','.gg'),'gbc':('gambatte','.gbc')}
 for name,(core,extension) in expected.items():
     s=next(s for s in systems if s.findtext('name')==name)
@@ -24,4 +24,4 @@ legacy=subprocess.run(['/usr/local/bin/ga36-run-core','gambatte',str(rom)],captu
 assert '--appendconfig' not in json.loads(legacy.stdout)
 cfg=pathlib.Path('/home/player/.config/retroarch/retroarch.cfg').read_text()
 assert 'input_enable_hotkey_btn = "10"' in cfg and 'input_exit_emulator_btn = "9"' in cfg
-print('PASS: 9 systems; new save directories isolated; legacy launches and FN + Start preserved; paths with spaces and invalid scope checked')
+print('PASS: 10 systems; new save directories isolated; legacy launches and FN + Start preserved; paths with spaces and invalid scope checked')

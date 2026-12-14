@@ -45,7 +45,29 @@ def report(message):
     syslog.syslog(syslog.LOG_NOTICE, 'GA36 battery '+message)
 
 
-def monitor(fd, battery, path=EVENT, delay=5, interval=5, log=report):
+class AlertDemo:
+    """Isolated simulation. Never change measured percentages or suppress real alerts."""
+    def __init__(self, enabled):
+        self.active = enabled
+        self.next = None
+        self.steps = iter((20,15,10,5))
+
+    def tick(self, now, level):
+        if not self.active or level is None:
+            return
+        if level <= 20:
+            self.active = False
+            return
+        if self.next is None:
+            self.next = now+15
+            return
+        if now >= self.next:
+            self.next = now+15
+            return next(self.steps,None)
+
+
+def monitor(fd, battery, path=EVENT, delay=5, interval=5, log=report, demo=False):
+    trial = AlertDemo(demo)
     alerts = Alerts()
     last = time.monotonic_ns()
     due = time.monotonic() + delay
@@ -62,6 +84,9 @@ def monitor(fd, battery, path=EVENT, delay=5, interval=5, log=report):
             if info['status'] != 'Discharging' or (info['percent'] or 0)>20:
                 pending = 0
             notice = alerts.check(info)
+            simulated = trial.tick(now,info['percent'])
+            if simulated:
+                notice = 'TESTE ' + Alerts().check(dict(available=True,charging=False,status='Discharging',percent=simulated))
             if notice:
                 log('trigger '+notice)
                 warning = notice
@@ -114,6 +139,6 @@ def attach():
         os.dup2(writer, 3)
         os.closerange(4, os.sysconf('SC_OPEN_MAX'))
         os.closerange(0, 3)
-        monitor(3, battery)
+        monitor(3, battery, demo=Path('/roms/TESTE-BATERIA.TXT').is_file())
     finally:
         os._exit(0)

@@ -20,7 +20,7 @@ def snapshot(pid):
     return data
 SESSION_LIMIT=20
 SYSTEM_CORES={'snes':'snes9x2005','gba':'mgba','gb':'gambatte','gbc':'gambatte',
-              'nes':'nestopia','megadrive':'picodrive','mastersystem':'picodrive',
+              'nes':'nestopia','nds':'desmume2015','megadrive':'picodrive','mastersystem':'picodrive',
               'gamegear':'picodrive','psx':'pcsx_rearmed'}
 
 def new_session(base):
@@ -109,7 +109,7 @@ def main():
             env['GA36_PANEL']='60'
         (dest/'panel.txt').write_text(env.get('GA36_PANEL','original'))
         pcm=Path('/usr/local/lib/ga36-psx-audio.so')
-        if system=='psx' and pcm.is_file():
+        if system in ('psx','nes','nds') and pcm.is_file():
             env['GA36_PCM_REPORT']=str(dest/'pcm.json')
             probe=str(probe)+':'+str(pcm)
         env.update(LD_PRELOAD=probe,GA36_FLIP_REPORT=str(dest/'flips.json'))
