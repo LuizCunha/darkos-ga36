@@ -89,12 +89,38 @@ def patch_root(energy):
         unit='/etc/systemd/system/ga36-energy.service'
         put(unit,(board/'power'/('overlay'+unit)).read_bytes())
         link='/etc/systemd/system/multi-user.target.wants/ga36-energy.service'
-        fs('symlink '+link+' ../ga36-energy.service')
+        if not beta3:
+            fs('symlink '+link+' ../ga36-energy.service')
         assert b'../ga36-energy.service' in fs('stat '+link)
         run('arm-linux-gnueabihf-gcc','-O2','-Wall','-Werror','-shared','-fPIC',
             board/'display/energy-banner.c','-ldl','-o','banner.so')
         put('/usr/local/lib/ga36-energy-banner.so',Path('banner.so').read_bytes(),'0755')
+    if beta3:
+        import xml.etree.ElementTree as ET
+        path='/etc/emulationstation/es_systems.cfg'
+        original=fs('cat '+path)
+        template=ET.parse(board/'gaming'/('overlay'+path))
+        nds=next(s for s in template.getroot() if s.findtext('name')=='nds')
+        updated=original.replace(b'</systemList>',ET.tostring(nds)+b'</systemList>')
+        systems=[s.findtext('name') for s in ET.fromstring(updated)]
+        assert len(set(systems))==len(systems)==10 and 'nds' in systems,systems
+        put(path,updated)
+        for system in ('nes','nds'):
+            path='/etc/retroarch/ga36/'+system+'.cfg'
+            put(path,(board/'gaming'/('overlay'+path)).read_bytes())
+        path='/home/player/.config/retroarch/nds.opt'
+        put(path,(board/'gaming'/('overlay'+path)).read_bytes(),player=True)
+        so=ds/'desmume2015_libretro.so'
+        assert digest(so)=='b19fb134a038b4b2495d858fc244995ff2bafe9d50153bcc4ad208958f6da139'
+        put('/usr/local/lib/libretro/'+so.name,so.read_bytes(),'0755')
+        put('/usr/share/darkos-ga36/desmume2015-COPYING',(ds/'COPYING').read_bytes())
+        put('/usr/share/darkos-ga36/desmume2015-source.txt',(board/'gaming/build-nds.sh').read_bytes())
+        run('arm-linux-gnueabihf-gcc','-static','-Os','-s','-DGA36_SPLASH',board/'display/ga36-screen-test.c','-o','splash')
+        run('qemu-arm-static','./splash','--self-test')
+        put('/usr/local/sbin/ga36-splash',Path('splash').read_bytes(),'0755')
     version=fs('cat /etc/ga36-version').replace(old,new)
+    if beta3:
+        version=version.replace(b'2026-12-13', b'2026-12-14')
     assert new in version
     put('/etc/ga36-version',version)
     run('e2fsck','-fn','root.ext4')
@@ -111,7 +137,15 @@ def build(src, dest, energy):
     patch_root(energy)
     fat='games.fat'
     readme=run('mtype','-i',fat,'::/LEIA-ME.txt').replace(old,new)
-    if energy:
+    if beta3:
+        run('mmd','-i',fat,'::/nds')
+        for filename,detail in [('60HZ-NES.TXT','NES'),('60HZ-NDS.TXT','Nintendo DS'),('BATERIA-OFF.TXT','Renomeie para TESTE-BATERIA.TXT para simular alertas acima de 20%.')]:
+            Path('payload').write_bytes((detail+'\\r\\n').encode())
+            run('mcopy','-i',fat,'payload','::/'+filename)
+            assert run('mtype','-i',fat,'::/'+filename)==Path('payload').read_bytes()
+        assert 'nds' in run('mdir','-i',fat,'::/').decode().lower()
+        readme+=b'NES e DS a 60 Hz. DS: use arquivos .nds na pasta nds. Analogico direito move a caneta e R2 toca.\\r\\nRenomeie BATERIA-OFF.TXT para TESTE-BATERIA.TXT para testar os alertas.\\r\\n'
+    elif energy:
         assert b'Bateria fraca em 15%' in readme
         readme=readme.split(b'Bateria fraca em 15%')[0]
         readme+=b'Bateria: avisos 20%, 15%, 10% e 5%. Salve ao receber o aviso.\r\nBrilho: dez niveis. Medicao de energia a cada 5 segundos.\r\n'
@@ -137,12 +171,17 @@ def build(src, dest, energy):
 if __name__=='__main__':
     if not __debug__:
         raise RuntimeError('Checks must be enabled')
-    energy=sys.argv[1:2]==['--energy']
+    beta3=sys.argv[1:2]==['--beta3']
+    energy=beta3 or sys.argv[1:2]==['--energy']
     old,new=b'v0.8 Beta 2',b'v0.9 Beta 1'
     if energy:
         old,new=new,b'v0.9 Beta 2'
         base_hash='f375954f7a0996591836a7c6b59ede45ea474ebde758e293ca26a15e156a03bf'
-    src, dest = [Path(p).absolute() for p in sys.argv[2 if energy else 1:]]
+    if beta3:
+        old,new=new,b'v0.9 Beta 3'
+        base_hash='577e1309e3b56be1fc815a7059d825c4eb76fe4a94a7e4ae1bdbfe1c4a8b9f91'
+        ds=Path(sys.argv[2]).resolve()
+    src, dest = [Path(p).absolute() for p in sys.argv[3 if beta3 else 2 if energy else 1:]]
     with tempfile.TemporaryDirectory(prefix='ga36-beta09-') as temp:
         os.chdir(temp)
         build(src,dest,energy)
