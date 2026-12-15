@@ -71,7 +71,9 @@ EOF
  grep -E '^(video_vsync|audio_sync|audio_latency|core_options_path) =' test.cfg
  grep -q 'video_vsync = "false"' test.cfg
  grep -q 'audio_sync = "true"' test.cfg
- grep -q 'audio_latency = "96"' test.cfg
+ latency=96
+ if [ "$system" = nds ] && grep -q 'desmume_jit_block_size = "24"' nds.opt; then latency=128; fi
+ grep -q "audio_latency = \"$latency\"" test.cfg
 done
 grep -E 'desmume_(pointer_device_r|frameskip|cpu_mode|screens_layout)' nds.opt
 if grep -q 'quick switch' nds.opt; then
@@ -80,4 +82,9 @@ if grep -q 'quick switch' nds.opt; then
 fi
 grep -q 'CPU mode: JIT' log
 grep -q 'desmume_pointer_device_r = "emulated"' nds.opt
-grep -q 'desmume_frameskip = "1"' nds.opt
+if grep -q 'desmume_jit_block_size = "24"' nds.opt; then
+ grep -q 'desmume_frameskip = "0"' nds.opt
+ grep 'GA36 DS threads=' log
+else
+ grep -q 'desmume_frameskip = "1"' nds.opt
+fi

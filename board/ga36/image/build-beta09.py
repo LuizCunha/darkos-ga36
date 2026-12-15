@@ -111,10 +111,16 @@ def patch_root(energy):
         path='/home/player/.config/retroarch/nds.opt'
         put(path,(board/'gaming'/('overlay'+path)).read_bytes(),player=True)
         so=ds/'desmume2015_libretro.so'
-        assert digest(so)=='b19fb134a038b4b2495d858fc244995ff2bafe9d50153bcc4ad208958f6da139'
+        assert digest(so)=='b932ae2e48af399904c1ff0689281f3b82e5bb7373d6de8c94333662fcab6cb8'
         put('/usr/local/lib/libretro/'+so.name,so.read_bytes(),'0755')
         put('/usr/share/darkos-ga36/desmume2015-COPYING',(ds/'COPYING').read_bytes())
-        put('/usr/share/darkos-ga36/desmume2015-source.txt',(board/'gaming/build-nds.sh').read_bytes())
+        for name in ('build-nds94.sh','patch-ds.py','ga36-ds.h'):
+            put('/usr/share/darkos-ga36/'+name,(board/'gaming'/name).read_bytes())
+        for path in ('/usr/local/bin/ga36-ds-policy','/etc/systemd/system/ga36-ds-policy.service'):
+            put(path,(board/'gaming'/('overlay'+path)).read_bytes(),'0755' if path.startswith('/usr/') else '0644')
+        link='/etc/systemd/system/multi-user.target.wants/ga36-ds-policy.service'
+        fs('symlink '+link+' ../ga36-ds-policy.service')
+        assert b'../ga36-ds-policy.service' in fs('stat '+link)
         run('arm-linux-gnueabihf-gcc','-static','-Os','-s','-DGA36_SPLASH',board/'display/ga36-screen-test.c','-o','splash')
         run('qemu-arm-static','./splash','--self-test')
         put('/usr/local/sbin/ga36-splash',Path('splash').read_bytes(),'0755')
@@ -139,12 +145,13 @@ def build(src, dest, energy):
     readme=run('mtype','-i',fat,'::/LEIA-ME.txt').replace(old,new)
     if beta3:
         run('mmd','-i',fat,'::/nds')
-        for filename,detail in [('60HZ-NES.TXT','NES'),('60HZ-NDS.TXT','Nintendo DS'),('BATERIA-OFF.TXT','Renomeie para TESTE-BATERIA.TXT para simular alertas acima de 20%.')]:
+        for filename,detail in [('FPS-NDS.TXT','DS Hz = ciclos/s. FPS = quadros novos/s. Renomeie para FPS-OFF.TXT para ocultar.'),('60HZ-NES.TXT','NES'),('60HZ-NDS.TXT','Nintendo DS'),('BATERIA-OFF.TXT','Renomeie para TESTE-BATERIA.TXT para simular alertas acima de 20%.')]:
             Path('payload').write_bytes((detail+'\\r\\n').encode())
             run('mcopy','-i',fat,'payload','::/'+filename)
             assert run('mtype','-i',fat,'::/'+filename)==Path('payload').read_bytes()
         assert 'nds' in run('mdir','-i',fat,'::/').decode().lower()
         readme+=b'NES e DS a 60 Hz. DS: use .nds ou ZIP com um .nds na pasta nds. R3 alterna a tela superior e inferior. Analogico direito move a caneta e R2 toca.\\r\\nRenomeie BATERIA-OFF.TXT para TESTE-BATERIA.TXT para testar os alertas.\\r\\n'
+        readme+=b'DS: FPS-NDS.TXT exibe contadores. DESEMPENHO.txt registra medicoes. NDS-ECO.TXT mantem governador normal.\r\nUse apenas um NDS-1.TXT ate NDS-4.TXT para threads. NDS-JIT12.TXT para compatibilidade. NDS-FULL.TXT desativa descarte adaptativo.\r\n'
     elif energy:
         assert b'Bateria fraca em 15%' in readme
         readme=readme.split(b'Bateria fraca em 15%')[0]
@@ -171,14 +178,14 @@ def build(src, dest, energy):
 if __name__=='__main__':
     if not __debug__:
         raise RuntimeError('Checks must be enabled')
-    beta3=sys.argv[1:2]==['--beta3']
+    beta3=sys.argv[1:2]==['--beta4']
     energy=beta3 or sys.argv[1:2]==['--energy']
     old,new=b'v0.8 Beta 2',b'v0.9 Beta 1'
     if energy:
         old,new=new,b'v0.9 Beta 2'
         base_hash='f375954f7a0996591836a7c6b59ede45ea474ebde758e293ca26a15e156a03bf'
     if beta3:
-        old,new=new,b'v0.9 Beta 3 R2'
+        old,new=new,b'v0.9 Beta 4'
         base_hash='577e1309e3b56be1fc815a7059d825c4eb76fe4a94a7e4ae1bdbfe1c4a8b9f91'
         ds=Path(sys.argv[2]).resolve()
     src, dest = [Path(p).absolute() for p in sys.argv[3 if beta3 else 2 if energy else 1:]]
