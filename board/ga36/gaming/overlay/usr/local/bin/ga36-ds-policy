@@ -1,0 +1,84 @@
+#!/usr/bin/python3
+"""Temporary stock governor for the local RetroArch DS process only."""
+from pathlib import Path
+import json
+import time
+import signal
+import sys
+
+CPU=Path('/sys/devices/system/cpu/cpufreq/policy0')
+GOV=CPU/'scaling_governor'
+STATE=Path('/run/ga36-ds-governor')
+TEMP=Path('/sys/class/thermal/thermal_zone0/temp')
+CORE=b'/usr/local/lib/libretro/desmume2015_libretro.so'
+
+
+def read(p):
+    try:
+        return p.read_text().strip()
+    except (OSError,UnicodeError):
+        return ''
+
+
+def playing(proc=Path('/proc')):
+    for name in proc.glob('[0-9]*/comm'):
+        if read(name)!='retroarch':
+            continue
+        try:
+            if name.with_name('exe').readlink()!=Path('/usr/bin/retroarch'):
+                continue
+            args=name.with_name('cmdline').read_bytes().split(b'\0')
+            if b'-L' in args and args[args.index(b'-L')+1]==CORE:
+                return True
+        except (OSError,IndexError):
+            pass
+    return False
+
+
+def restore():
+    old=read(STATE)
+    if old and old in read(CPU/'scaling_available_governors').split():
+        if read(GOV)=='performance':
+            GOV.write_text(old+'\n')
+        STATE.unlink(missing_ok=True)
+        print('GA36 DS restore',old,flush=True)
+
+
+def apply(active,hot):
+    raw=read(TEMP)
+    temp=int(raw) if raw.isdigit() else None
+    hot=temp is None or temp<1000 or temp>=(65000 if hot else 75000)
+    if not active or hot:
+        restore()
+    elif not STATE.exists():
+        old=read(GOV)
+        choices=read(CPU/'scaling_available_governors').split()
+        if old in choices and old!='performance' and 'performance' in choices:
+            STATE.write_text(old+'\n')
+            GOV.write_text('performance\n')
+            print('GA36 DS performance',old,flush=True)
+    return hot
+
+
+def stop(*args):
+    raise SystemExit
+
+
+if __name__=='__main__':
+    signal.signal(signal.SIGTERM,stop)
+    restore()
+    if '--restore' in sys.argv:
+        sys.exit(0)
+    hot=False
+    tick=0
+    try:
+        while True:
+            active=playing() and not Path('/roms/NDS-ECO.TXT').exists()
+            hot=apply(active,hot)
+            if active and tick%5==0:
+                print(json.dumps(dict(event='ds-policy',temp_mc=read(TEMP),governor=read(GOV),
+                      freq_khz=read(CPU/'scaling_cur_freq'),thermal_hold=hot)),flush=True)
+            tick+=1
+            time.sleep(1)
+    finally:
+        restore()

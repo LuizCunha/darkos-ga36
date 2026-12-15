@@ -1,0 +1,16 @@
+[Unit]
+Description=GA36 temporary stock CPU policy for Nintendo DS
+After=local-fs.target
+
+[Service]
+ExecStart=/usr/local/bin/ga36-ds-policy
+ExecStopPost=/usr/local/bin/ga36-ds-policy --restore
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+ProtectHome=true
+ProtectSystem=full
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
