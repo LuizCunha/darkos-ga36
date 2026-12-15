@@ -66,17 +66,55 @@ class AlertDemo:
             return next(self.steps,None)
 
 
+def watch_levels(path):
+    # publish() atomically renames level.tmp into this directory.
+    try:
+        import ctypes
+        libc = ctypes.CDLL(None)
+        watch = libc.inotify_init1(os.O_NONBLOCK | os.O_CLOEXEC)
+        if watch >= 0:
+            if libc.inotify_add_watch(watch, os.fsencode(path.parent), 0x80) >= 0:
+                return watch
+            os.close(watch)
+    except (ImportError, AttributeError, OSError):
+        pass
+    return None
+
+
+def updates(fd, path):
+    poll = select.poll()
+    poll.register(fd, select.POLLERR | select.POLLHUP)
+    watch = watch_levels(path)
+    if watch is not None:
+        poll.register(watch, select.POLLIN)
+    try:
+        while True:
+            events = poll.poll(180 if watch is not None else 40)
+            for source, flags in events:
+                if source == fd:
+                    return
+                if flags & select.POLLIN:
+                    data = os.read(watch, 4096)
+                    # IN_IGNORED (e.g., volume service restarted).
+                    if len(data) >= 8 and data[5] & 0x80:
+                        poll.unregister(watch)
+                        os.close(watch)
+                        watch = None
+            yield
+    finally:
+        if watch is not None:
+            os.close(watch)
+
+
 def monitor(fd, battery, path=EVENT, delay=5, interval=5, log=report, demo=False):
     trial = AlertDemo(demo)
     alerts = Alerts()
     last = time.monotonic_ns()
     due = time.monotonic() + delay
-    poll = select.poll()
-    poll.register(fd, select.POLLERR | select.POLLHUP)
     os.set_blocking(fd, False)
     pending = 0
     repeat = 0
-    while not poll.poll(180):
+    for _ in updates(fd, path):
         now = time.monotonic()
         if now >= due:
             due = now + interval

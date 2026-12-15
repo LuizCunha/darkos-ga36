@@ -27,3 +27,11 @@ Passaram e2fsck, fsck.vfat, leitura dos marcadores FAT, verificação do DTB e h
 Testes dos dez níveis em arquivos simulados, alertas nos dois contextos com montagem tardia, isolamento da carga medida, recorte GLES e relatório de consumo aprovados. A primeira montagem foi descartada para adiar a detecção do marcador até a entrada no menu.
 
 Limpeza de auxiliares, objetos de compilação, volumes de montagem, programas sintéticos e cópia Windows substituída após conferência por hash. Preservados fontes, núcleo, logs e base esparsa necessária de 1,2 GiB. Windows de 31,66 para 30,23 GiB livres, Ubuntu de 796 para 795 GiB. Sem acesso ao cartão.
+
+## Retorno físico e correções posteriores à imagem
+
+O usuário confirmou NES fluido e avisos de bateria visíveis. Relatou atraso no valor do brilho dentro dos jogos e ausência do DS no menu. A pasta nds tinha apenas um ZIP com um arquivo .nds de 128 MiB. O ES da imagem aceita apenas .nds e .NDS e oculta sistemas sem jogos reconhecidos. Leitura apenas do índice do arquivo. O conteúdo comercial não foi executado.
+
+Um programa sintético em ZIP carregou por 60 quadros no RetroArch ARM e DeSmuME da imagem. O código para a próxima montagem aceita .zip e .ZIP. A versão gravada requer extrair o .nds em nds. O monitor passou a observar a publicação do ajuste via inotify, com consulta de 40 ms se indisponível. Vinte entregas em ARM emulado tiveram média de 1,25 ms e máximo de 3,81 ms até o canal de mensagens. Não inclui desenho ou fila do RetroArch. Cinco testes de indicadores passaram no Ubuntu e em ARM, assim como a simulação de bateria no Ubuntu. Teste físico das alterações pendente.
+
+Sem nova montagem, gravação ou mudança do cartão. Temporários removidos. Ubuntu com 795 GiB livres antes e depois.

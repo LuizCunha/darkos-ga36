@@ -43,10 +43,15 @@ for off,src,addr in [(32,4096,0x02000000),(48,8192,0x03800000)]:
     struct.pack_into('<I',rom,src,0xeafffffe)
 struct.pack_into('<II',rom,128,len(rom),512)
 Path('probe.nds').write_bytes(rom)
+import zipfile
+with zipfile.ZipFile('probe.zip','w',zipfile.ZIP_DEFLATED) as z:
+    z.writestr('Game with spaces.nds',rom)
 Path('probe.nes').write_bytes(b'NES\x1a\1\1'+bytes(10)+b'\x4c\x00\x80'+bytes(16381-6)+b'\x00\x80'*3+bytes(8192))
 PY
-for pair in nes:nestopia nds:desmume2015; do
+for pair in nes:nestopia nds:desmume2015 zip:desmume2015; do
  system=${pair%:*}
+ ext=$system
+ if [ "$system" = zip ]; then system=nds; fi
  core=${pair#*:}
  cat >test.cfg <<'EOF'
 video_driver = "null"
@@ -57,7 +62,7 @@ menu_driver = "rgui"
 config_save_on_exit = "true"
 video_vsync = "true"
 EOF
- timeout 35 qemu-arm-static -L "$root" ./retroarch --verbose --max-frames 60 --config "$PWD/test.cfg" --appendconfig "$PWD/$system.cfg" -L "$PWD/${core}_libretro.so" "$PWD/probe.$system" >log 2>&1 || { tail -15 log; exit 1; }
+ timeout 35 qemu-arm-static -L "$root" ./retroarch --verbose --max-frames 60 --config "$PWD/test.cfg" --appendconfig "$PWD/$system.cfg" -L "$PWD/${core}_libretro.so" "$PWD/probe.$ext" >log 2>&1 || { tail -15 log; exit 1; }
  grep -E 'Geometry:|CPU mode|Unloading game|Saved core options' log
  grep -E '^(video_vsync|audio_sync|audio_latency|core_options_path) =' test.cfg
  grep -q 'video_vsync = "false"' test.cfg
