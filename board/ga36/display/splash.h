@@ -35,6 +35,6 @@ static void rgb_at(unsigned u,unsigned v,unsigned *r,unsigned *g,unsigned *b)
     if(label(x,y,115,6,"dArkOS"))c=x<197?0xf5f8ff:0x53efd3;
     if(label(x,y,174,2,"GA36"))c=0x53efd3;
     if(y==181 && abs(dx)>35 && abs(dx)<95)c=0x28536b;
-    if(label(x,y,214,1,"v0.9 BETA 3"))c=0xb1bfd5;
+    if(label(x,y,214,1,"v0.9 BETA 3 R2"))c=0xb1bfd5;
     *r=c>>16; *g=(c>>8)&255; *b=c&255;
 }

@@ -1,0 +1,82 @@
+{
+  "sessions": [
+    {
+      "core": "desmume2015_libretro.so",
+      "seconds": 233.15,
+      "request_hz": 41.21,
+      "pcm": {
+        "writes": 10106,
+        "write_epipe": 34,
+        "recoveries": 694,
+        "recover_epipe": 694,
+        "recovery_failures": 0
+      },
+      "mean_cpu_percent": 75.72,
+      "panel": "60"
+    },
+    {
+      "core": "nestopia_libretro.so",
+      "seconds": 122.18,
+      "request_hz": 59.91,
+      "pcm": {
+        "writes": 7333,
+        "write_epipe": 0,
+        "recoveries": 0,
+        "recover_epipe": 0,
+        "recovery_failures": 0
+      },
+      "mean_cpu_percent": 64.24,
+      "panel": "60"
+    },
+    {
+      "core": "snes9x2005_libretro.so",
+      "seconds": 79.75,
+      "request_hz": 56.91,
+      "pcm": null,
+      "mean_cpu_percent": 37.86,
+      "panel": "60"
+    }
+  ],
+  "brightness": [
+    60,
+    70,
+    80,
+    70,
+    60,
+    50,
+    40,
+    30,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    60,
+    50,
+    40,
+    50,
+    60,
+    70,
+    60,
+    70,
+    20,
+    10,
+    10,
+    20,
+    30,
+    20,
+    10,
+    10,
+    10,
+    20,
+    30,
+    40,
+    50,
+    40,
+    30,
+    20,
+    30,
+    40
+  ]
+}

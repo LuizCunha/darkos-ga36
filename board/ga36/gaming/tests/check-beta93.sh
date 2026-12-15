@@ -48,6 +48,10 @@ with zipfile.ZipFile('probe.zip','w',zipfile.ZIP_DEFLATED) as z:
     z.writestr('Game with spaces.nds',rom)
 Path('probe.nes').write_bytes(b'NES\x1a\1\1'+bytes(10)+b'\x4c\x00\x80'+bytes(16381-6)+b'\x00\x80'*3+bytes(8192))
 PY
+if grep -q 'quick switch' nds.opt; then
+    grep -q '.zip .ZIP' systems.xml
+    grep -q 'desmume_num_cores = "2"' nds.opt
+fi
 for pair in nes:nestopia nds:desmume2015 zip:desmume2015; do
  system=${pair%:*}
  ext=$system
@@ -70,6 +74,10 @@ EOF
  grep -q 'audio_latency = "96"' test.cfg
 done
 grep -E 'desmume_(pointer_device_r|frameskip|cpu_mode|screens_layout)' nds.opt
+if grep -q 'quick switch' nds.opt; then
+    grep -q 'Geometry: 256x192' log
+    grep -q 'desmume_num_cores = "2"' nds.opt
+fi
 grep -q 'CPU mode: JIT' log
 grep -q 'desmume_pointer_device_r = "emulated"' nds.opt
 grep -q 'desmume_frameskip = "1"' nds.opt

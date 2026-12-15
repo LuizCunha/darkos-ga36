@@ -1,4 +1,7 @@
 desmume_cpu_mode = "jit"
-desmume_screens_layout = "top/bottom"
+desmume_screens_layout = "quick switch"
 desmume_pointer_device_r = "emulated"
 desmume_frameskip = "1"
+desmume_num_cores = "2"
+desmume_internal_resolution = "256x192"
+desmume_gfx_edgemark = "disabled"

@@ -144,7 +144,7 @@ def build(src, dest, energy):
             run('mcopy','-i',fat,'payload','::/'+filename)
             assert run('mtype','-i',fat,'::/'+filename)==Path('payload').read_bytes()
         assert 'nds' in run('mdir','-i',fat,'::/').decode().lower()
-        readme+=b'NES e DS a 60 Hz. DS: use arquivos .nds na pasta nds. Analogico direito move a caneta e R2 toca.\\r\\nRenomeie BATERIA-OFF.TXT para TESTE-BATERIA.TXT para testar os alertas.\\r\\n'
+        readme+=b'NES e DS a 60 Hz. DS: use .nds ou ZIP com um .nds na pasta nds. R3 alterna a tela superior e inferior. Analogico direito move a caneta e R2 toca.\\r\\nRenomeie BATERIA-OFF.TXT para TESTE-BATERIA.TXT para testar os alertas.\\r\\n'
     elif energy:
         assert b'Bateria fraca em 15%' in readme
         readme=readme.split(b'Bateria fraca em 15%')[0]
@@ -178,7 +178,7 @@ if __name__=='__main__':
         old,new=new,b'v0.9 Beta 2'
         base_hash='f375954f7a0996591836a7c6b59ede45ea474ebde758e293ca26a15e156a03bf'
     if beta3:
-        old,new=new,b'v0.9 Beta 3'
+        old,new=new,b'v0.9 Beta 3 R2'
         base_hash='577e1309e3b56be1fc815a7059d825c4eb76fe4a94a7e4ae1bdbfe1c4a8b9f91'
         ds=Path(sys.argv[2]).resolve()
     src, dest = [Path(p).absolute() for p in sys.argv[3 if beta3 else 2 if energy else 1:]]
