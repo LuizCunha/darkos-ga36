@@ -1,0 +1,68 @@
+[
+  {
+    "session": "session-mi6vcdf6",
+    "cpu": [
+      1.0,
+      105.71,
+      132.82
+    ],
+    "windows": 491,
+    "hz": [
+      12.2,
+      21.66,
+      60.0
+    ],
+    "fps": [
+      9.5,
+      20.71,
+      60.0
+    ],
+    "low": 5966.0,
+    "fill": [
+      12.0,
+      32.7,
+      84.0
+    ],
+    "/sys/devices/system/cpu/cpufreq/policy0/scaling_cur_freq": [
+      1200000.0,
+      1200000.0,
+      1200000.0
+    ],
+    "/sys/class/devfreq/1c40000.gpu/cur_freq": [
+      144000000.0,
+      144000000.0,
+      144000000.0
+    ],
+    "/sys/class/thermal/thermal_zone0/temp": [
+      39852.0,
+      59162.53,
+      65610.0
+    ],
+    "seconds": 996.03,
+    "requests_s": 21.56,
+    "panel_hz": 59.98,
+    "pcm": {
+      "writes": 21538,
+      "write_epipe": 84,
+      "recoveries": 3911,
+      "recover_epipe": 3911,
+      "recovery_failures": 0
+    },
+    "skip_percent": 4.44,
+    "no_skip_windows": 370,
+    "under30": 375,
+    "median": 16.4,
+    "first30_rest": [
+      [
+        18.0,
+        38.06,
+        60.0
+      ],
+      [
+        12.2,
+        20.6,
+        49.8
+      ]
+    ]
+  }
+]
