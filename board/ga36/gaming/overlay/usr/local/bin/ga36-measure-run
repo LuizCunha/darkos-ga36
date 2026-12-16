@@ -66,6 +66,9 @@ def ds_options(system,roms,env):
     profiles=[str(n) for n in range(1,5) if (roms/f'NDS-{n}.TXT').is_file()]
     if len(profiles)==1:
         env['GA36_DS_THREADS']=profiles[0]
+    skip=[str(n) for n in range(1,4) if (roms/f'NDS-SKIP{n}.TXT').is_file()]
+    if len(skip)==1 and not (roms/'NDS-FULL.TXT').is_file():
+        env['GA36_DS_SKIP']=skip[0]
     for marker,key in [('FPS-NDS.TXT','FPS'),('DESEMPENHO.txt','LOG'),
                        ('NDS-FULL.TXT','NOSKIP'),('NDS-JIT12.TXT','SAFEJIT')]:
         if (roms/marker).is_file():

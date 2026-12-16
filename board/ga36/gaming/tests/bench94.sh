@@ -20,6 +20,22 @@ for n in range(1,5):
     api['ds_options']('nds',Path('.'),env)
     assert env=={'GA36_DS_THREADS':str(n)}
     f.unlink()
+for n in range(1,4):
+    f=Path(f'NDS-SKIP{n}.TXT')
+    f.touch()
+    env={}
+    api['ds_options']('nds',Path('.'),env)
+    assert env=={'GA36_DS_SKIP':str(n)}
+    f.unlink()
+for name in ('NDS-SKIP1.TXT','NDS-SKIP2.TXT'):
+    Path(name).touch()
+env={}
+api['ds_options']('nds',Path('.'),env)
+assert not env
+Path('NDS-SKIP2.TXT').unlink()
+Path('NDS-FULL.TXT').touch()
+api['ds_options']('nds',Path('.'),env)
+assert env=={'GA36_DS_NOSKIP':'1'}
 rom=bytearray(131072)
 rom[:12]=b'GA36TEST    '
 rom[12:16]=b'####'
@@ -38,15 +54,21 @@ menu_driver = "rgui"
 config_save_on_exit = "false"
 EOF
 sed "s|/home/player/.config/retroarch|$t|g;s|/roms/|$t/|g" "$g/overlay/etc/retroarch/ga36/nds.cfg" >nds.cfg
-for n in 1 2 3 4 safe; do
+for n in 1 2 3 4 skip1 skip2 skip3 safe; do
   cp "$g/overlay/home/player/.config/retroarch/nds.opt" nds.opt
   export GA36_DS_THREADS=$n GA36_DS_FPS=1
   jit=24
   active=1
+  unset GA36_DS_SKIP
+  fixed=-1
+  case "$n" in
+    skip*) fixed=${n#skip}; export GA36_DS_SKIP=$fixed GA36_DS_THREADS=2; active=0;;
+    safe) fixed=0;;
+  esac
   if [ "$n" = safe ]; then export GA36_DS_THREADS=2 GA36_DS_SAFEJIT=1 GA36_DS_NOSKIP=1; jit=12; active=0; fi
   log="$b/test-$n.log"
   timeout 45 qemu-arm-static -L "$root" "$root/usr/bin/retroarch" --verbose --max-frames 600 --config "$PWD/test.cfg" --appendconfig "$PWD/nds.cfg" -L "$b/ds/desmume/desmume2015_libretro.so" "$PWD/probe.nds" >"$log" 2>&1 || { tail -15 "$log"; exit 1; }
   grep -E 'GA36 DS |JIT: max block|Unloading game' "$log" | head -6
-  grep -q "GA36 DS threads=$GA36_DS_THREADS jit=$jit .*adaptive=$active osd=1" "$log"
+  grep -q "GA36 DS threads=$GA36_DS_THREADS jit=$jit .*adaptive=$active osd=1 fixed=$fixed" "$log"
   grep -q 'Unloading game' "$log"
 done
