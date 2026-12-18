@@ -11,5 +11,8 @@ for n in 2 1; do
 done
 export SDL_VIDEODRIVER=kmsdrm SDL_RENDER_DRIVER=opengles2 SDL_AUDIODRIVER=alsa
 export SDL_JOYSTICK_ALLOW_BACKGROUND_EVENTS=1
+if [ -f /roms/DS-FILTRO.TXT ]; then
+ export SDL_RENDER_SCALE_QUALITY=linear SDL_RENDER_VSYNC=1
+fi
 ulimit -c 0
 exec env LD_PRELOAD=/usr/local/lib/ga36-drastic.so ./drastic "$1" >"$log/1.log" 2>&1

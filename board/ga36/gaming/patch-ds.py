@@ -28,6 +28,33 @@ change('   video_cb(skipped ?', '''   const uint64_t startVideo=ds_now();
    video_cb(skipped ?''')
 change('   ds_stats(skipped);','''   ds_video_us+=ds_now()-startVideo;
    ds_stats(skipped);''')
+change('   info->geometry.max_height   = layout.height;', '''   info->geometry.max_height = quick_switch_enable && layout.height<=2*GPU_LR_FRAMEBUFFER_NATIVE_HEIGHT+NDS_MAX_SCREEN_GAP ?
+      2*GPU_LR_FRAMEBUFFER_NATIVE_HEIGHT+NDS_MAX_SCREEN_GAP : layout.height;''')
+change('   poll_cb();\n   get_layout_params(current_layout, screen_buf, &layout);', '''   poll_cb();
+   static bool heldLayout=false,heldSwap=false;
+   bool mode=input_cb(0,RETRO_DEVICE_JOYPAD,0,RETRO_DEVICE_ID_JOYPAD_L2);
+   bool swap=input_cb(0,RETRO_DEVICE_JOYPAD,0,RETRO_DEVICE_ID_JOYPAD_R3);
+   bool simple=quick_switch_enable && (current_layout==LAYOUT_TOP_ONLY || current_layout==LAYOUT_BOTTOM_ONLY ||
+                   current_layout==LAYOUT_TOP_BOTTOM || current_layout==LAYOUT_BOTTOM_TOP);
+   if(simple && ((mode && !heldLayout) || (swap && !heldSwap))) {
+       bool both=current_layout==LAYOUT_TOP_BOTTOM || current_layout==LAYOUT_BOTTOM_TOP;
+       bool bottom=current_layout==LAYOUT_BOTTOM_ONLY || current_layout==LAYOUT_BOTTOM_TOP;
+       if(mode && !heldLayout) both=!both;
+       if(swap && !heldSwap) bottom=!bottom;
+       current_layout=both ? (bottom?LAYOUT_BOTTOM_TOP:LAYOUT_TOP_BOTTOM) :
+                             (bottom?LAYOUT_BOTTOM_ONLY:LAYOUT_TOP_ONLY);
+       retro_system_av_info av={};
+       retro_get_system_av_info(&av);
+       av.geometry.aspect_ratio=float(av.geometry.base_width)/av.geometry.base_height;
+       environ_cb(RETRO_ENVIRONMENT_SET_GEOMETRY,&av.geometry);
+       fprintf(stderr,"GA36 layout both=%d bottom=%d\\n",both,bottom);
+   }
+   heldLayout=mode;
+   heldSwap=swap;
+   get_layout_params(current_layout, screen_buf, &layout);''')
+change('&& quick_switch_enable && delay_timer == 0','&& quick_switch_enable && !simple && delay_timer == 0')
+change('input_cb(0, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_L2) //Lid','(!simple && mode) // Lid outside quick switch')
+change('"Lid Close/Open"','"One or two screens (quick switch)"')
 p.write_text(s)
 p=Path('src/rasterize.cpp')
 s=p.read_text()

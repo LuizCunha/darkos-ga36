@@ -1,0 +1,7 @@
+# Beta 6.1 • teste de telas e saída
+
+Imagem pessoal darkos-ga36-v0.9-beta6r1-panel2-20261217.img, 4 GiB, SHA-256 b98a27ffeb9722abb9f076628f3a490a0c89f83fdc8d654d06cc322809017fb3. Ferramenta build961.py exige recuperar a Beta 6 original, hash 28df20f1ce8d287971c1efbe60d0e98e53c23f5104fdfc2ee582f2999c172276. Compilar com build-nds94.sh e build-drastic96.sh, usar a pasta com ds e release.so. Validar com tests/check-beta96.sh.
+
+L2 alterna entre uma e duas telas. R3 troca a tela ou a ordem. No DeSmuME, L2 substitui a função de fechar a tampa no modo quick switch. Teste ARM32 GA36_LAYOUT_TEST com 18 ciclos confirmou 256x192, 256x384 e 256x192, sem repetição com L2 mantido. No DraStic, eventos simulados levaram da orientação 3 para 1 e de volta a 3. O teste GA36_PROBE simulou o estado dos botões e encerrou com SDL_QUIT. O acesso real ao controle GA36-MB com EVIOCGKEY ainda requer validação, assim como a ordem de telas e a saída no aparelho. A consulta ocorre no processamento SDL e não resolve travamentos completos.
+
+Testar primeiro sem DS-FILTRO.TXT. Se houver listras, criar o arquivo na raiz EASYROMS e repetir o mesmo trecho. O filtro solicita interpolação linear e sincronização vertical simultaneamente. Não foi confirmada a causa. EXT4, FAT, atalhos, dependências e hashes verificados. Sem alteração no cartão. Limpeza permanente da Beta 6 após verificação e dos temporários ARM e de coleta. C livre antes/depois 109,88/109,46 GB. Ubuntu 39 GiB. Registros locais preservados.

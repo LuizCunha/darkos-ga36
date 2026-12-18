@@ -26,7 +26,11 @@ static bool environment(unsigned command,void *data){
   }return true;
  }
  case RETRO_ENVIRONMENT_GET_VARIABLE:{
-  struct retro_variable *v=data;for(unsigned i=0;i<option_count;i++)if(!strcmp(v->key,options[i].key)){v->value=options[i].value;return true;}
+  struct retro_variable *v=data;
+#ifdef GA36_LAYOUT_TEST
+  if(!strcmp(v->key,"desmume_screens_layout")){v->value="quick switch";return true;}
+#endif
+  for(unsigned i=0;i<option_count;i++)if(!strcmp(v->key,options[i].key)){v->value=options[i].value;return true;}
   v->value=NULL;return false;
  }
  case RETRO_ENVIRONMENT_GET_VARIABLE_UPDATE:*(bool*)data=false;return true;
@@ -47,7 +51,12 @@ static void video(const void *data,unsigned width,unsigned height,size_t pitch){
 static void sample(int16_t left,int16_t right){(void)left;(void)right;audio_frames++;}
 static size_t batch(const int16_t *data,size_t count){if(data)audio_frames+=(unsigned)count;return count;}
 static void poll_input(void){}
-static int16_t input(unsigned port,unsigned device,unsigned index,unsigned id){(void)port;(void)device;(void)index;(void)id;return 0;}
+static int16_t input(unsigned port,unsigned device,unsigned index,unsigned id){(void)port;(void)device;(void)index;(void)id;
+#ifdef GA36_LAYOUT_TEST
+ if(device==RETRO_DEVICE_JOYPAD && id==RETRO_DEVICE_ID_JOYPAD_L2)return video_frames==3 || video_frames==4 || video_frames==12;
+ if(device==RETRO_DEVICE_JOYPAD && id==RETRO_DEVICE_ID_JOYPAD_R3)return video_frames==8;
+#endif
+ return 0;}
 #define LOAD(name) __typeof__(&name) fn_##name=(__typeof__(&name))dlsym(handle,#name); if(!fn_##name){fprintf(stderr,"Missing %s\n",#name);return 2;}
 int main(int argc,char **argv){
  if(argc!=4)return 64;
@@ -64,6 +73,14 @@ int main(int argc,char **argv){
  struct retro_game_info game={argv[2],rom,(size_t)size,NULL};
  if(!fn_retro_load_game(&game)){fprintf(stderr,"Load failed\n");return 6;}
  struct retro_system_av_info av={0};fn_retro_get_system_av_info(&av);
+#ifdef GA36_LAYOUT_TEST
+ for(unsigned i=0;i<18;i++){
+    fn_retro_run();
+    printf("layout %u %ux%u\n",i,last_width,last_height);
+    if(last_height!=((i>=3 && i<12)?384:192))return 8;
+ }
+ fn_retro_unload_game();fn_retro_deinit();return 0;
+#endif
  for(unsigned i=0;i<120;i++)fn_retro_run();
  size_t bytes=fn_retro_serialize_size();void *state=malloc(bytes);bool saved=bytes && state && fn_retro_serialize(state,bytes);
  for(unsigned i=0;i<5;i++)fn_retro_run();
