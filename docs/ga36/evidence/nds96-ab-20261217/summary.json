@@ -1,0 +1,43 @@
+{
+  "full": {
+    "present_windows": 137,
+    "seconds": 275.82,
+    "presents_s": 54.98,
+    "des_windows": 75,
+    "des_cycles_s": 18.58,
+    "des_median": 13.6,
+    "ms_per_tick": [
+      50.87,
+      48.05,
+      5.16,
+      1.96
+    ]
+  },
+  "same": {
+    "present_windows": 45,
+    "seconds": 90.6,
+    "presents_s": 55.13,
+    "des_windows": 45,
+    "des_cycles_s": 13.69,
+    "des_median": 13.5,
+    "ms_per_tick": [
+      70.01,
+      66.79,
+      7.15,
+      1.85
+    ]
+  },
+  "fn": 0,
+  "zeros": 429,
+  "pcm": {
+    "writes": 2843,
+    "write_epipe": 0,
+    "recoveries": 502,
+    "recover_epipe": 502,
+    "recovery_failures": 0
+  },
+  "status": {
+    "returncode": 0
+  },
+  "config": "GA36 DS threads=2 jit=24 audio_feedback=1 adaptive=0 osd=1 fixed=0"
+}
