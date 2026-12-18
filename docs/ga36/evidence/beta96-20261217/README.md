@@ -1,0 +1,15 @@
+# v0.9 Beta 6 • GA36 panel2
+
+Imagem pessoal de 4 GiB. Executável proprietário, BIOS e imagem fora do Git. EmulationStation oferece duas entradas com a mesma pasta /roms/nds. DeSmuME aceita ZIP e NDS. DraStic requer .nds descompactado. Backups em /roms/saves/drastic e estados em /roms/states/drastic. Não intercambiar estados entre emuladores. DraStic não usa o OSD do RetroArch. R3 troca telas, L3 abre menu, R2 toca e FN + Start envia SDL_QUIT. Confirmar no aparelho.
+
+## Montagem
+
+Usar pasta de trabalho Ubuntu com ds clonado de libretro/desmume2015, revisão 422b688009ccb9f2917c086a8fe79c8cecb030ae. Executar build-nds94.sh e tests/bench94.sh com a pasta absoluta no segundo comando. Obter o [pacote ARM32 do RetroPie](https://files.retropie.org.uk/archives/drastic-2.5.0.4.tar.gz) como drastic.tgz e executar build-drastic96.sh. Validar o hash antes da extração. Rodar python3 board/ga36/image/build96.py BASE.img PASTA_DE_TRABALHO SAIDA.img e bash board/ga36/gaming/tests/check-beta96.sh SAIDA.img. A base Beta 5 deve ser restaurada pelo hash 36b46fe1baf9f8d24efabdbdb195624f9d26a037fbbaeb8582444a2b97a12897 para repetir a montagem.
+
+## Evidência
+
+- Teste de cadência C++ e nove execuções ARM QEMU no RetroArch aprovados com ROM sintética. Sem descarte padrão, duas threads, JIT 24. NDS-JIT32.TXT opcional, NDS-JIT12.TXT tem prioridade. Tempos GA36 TIME em microssegundos por janela. exec_us abrange NDS_exec, main_cpu_us mede CPU da thread principal nesse trecho, raster_us mede chamadas de renderização e espera 3D, video_us mede a chamada ao frontend. Tempos se sobrepõem. Não somar.
+- DraStic 2.5.0.4 em QEMU com ROM sintética de laços ARM, vídeo dummy, renderizador software e ALSA null. O teste inicial repetiu a injeção e foi encerrado. A versão corrigida apresentou 152 e 142 chamadas de apresentação em janelas de cerca de 2 s e saiu normalmente após FN + Start simulado. Esses números não estimam FPS no console. Houve avisos de chamadas não implementadas e falhas de remapeamento. A biblioteca da imagem não injeta eventos de teste.
+- [RetroPie](https://github.com/RetroPie/RetroPie-Setup/blob/master/scriptmodules/emulators/drastic.sh) exclui Mali e usa X11 com KMS. Aqui o caminho SDL2 KMSDRM e GLES2 é experimental. Confirmados suporte KMSDRM na SDL, dependências diretas, atalhos XML, links, integridade ext4, FAT32 e hash independente no Windows. Validar vídeo, áudio, controles e saves físicos. O [Makefile do melonDS](https://github.com/libretro/melonDS/blob/master/Makefile) não apresentou JIT ARMv7 para esta placa. Sem benchmark desse núcleo.
+- DESEMPENHO.txt já presente. Comparar três minutos no mesmo trecho por emulador. Logs do DraStic em ~/.local/state/ga36-drastic, três sessões. Contador de apresentações SDL não equivale aos ciclos de emulação.
+- Sem acesso ao cartão. Limpeza permanente das imagens Beta 5 IMG e XZ após conferência dos hashes e dos temporários de teste, objetos e bibliotecas duplicadas. Logs e dependências preservados. C livre de 114,47 para 110,10 GB. Ubuntu com 39 GiB livres antes e depois. Montagem temporária em memória removida.
