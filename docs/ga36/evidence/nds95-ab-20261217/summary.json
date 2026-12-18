@@ -1,0 +1,180 @@
+[
+  {
+    "session": "session-9s7pdvsb",
+    "cpu": [
+      0.0,
+      95.7,
+      131.47
+    ],
+    "windows": 81,
+    "hz": [
+      14.7,
+      25.07,
+      60.0
+    ],
+    "fps": [
+      3.4,
+      7.58,
+      49.4
+    ],
+    "low": 856.0,
+    "fill": [
+      14.0,
+      33.3,
+      62.0
+    ],
+    "/sys/devices/system/cpu/cpufreq/policy0/scaling_cur_freq": [
+      1200000.0,
+      1200000.0,
+      1200000.0
+    ],
+    "/sys/class/devfreq/1c40000.gpu/cur_freq": [
+      144000000.0,
+      144000000.0,
+      144000000.0
+    ],
+    "/sys/class/thermal/thermal_zone0/temp": [
+      43254.0,
+      50129.62,
+      53622.0
+    ],
+    "seconds": 164.7,
+    "requests_s": 24.96,
+    "panel_hz": 59.98,
+    "pcm": {
+      "writes": 4112,
+      "write_epipe": 7,
+      "recoveries": 578,
+      "recover_epipe": 578,
+      "recovery_failures": 0
+    },
+    "skip_percent": 69.76,
+    "no_skip_windows": 0,
+    "under30": 66,
+    "median": 19.7,
+    "first30_rest": [
+      [
+        14.9,
+        37.96,
+        60.0
+      ],
+      [
+        14.7,
+        17.49,
+        20.8
+      ]
+    ],
+    "config": "GA36 DS threads=3 jit=24 audio_feedback=1 adaptive=1 osd=1 fixed=-1",
+    "recoveries_min": 210.56,
+    "minute_means": [
+      37.96,
+      18.37,
+      16.23
+    ],
+    "steady": {
+      "windows": 46,
+      "hz": [
+        14.8,
+        17.78,
+        20.8
+      ],
+      "fps": [
+        3.4,
+        4.43,
+        5.4
+      ],
+      "median": 19.1,
+      "skip_percent": 75.05
+    },
+    "recoveries_per_1000_writes": 140.56
+  },
+  {
+    "session": "session-e1a3m7wa",
+    "cpu": [
+      0.5,
+      99.06,
+      139.46
+    ],
+    "windows": 76,
+    "hz": [
+      14.2,
+      21.24,
+      60.0
+    ],
+    "fps": [
+      4.4,
+      7.08,
+      20.0
+    ],
+    "low": 780.0,
+    "fill": [
+      13.0,
+      31.24,
+      53.0
+    ],
+    "/sys/devices/system/cpu/cpufreq/policy0/scaling_cur_freq": [
+      1200000.0,
+      1200000.0,
+      1200000.0
+    ],
+    "/sys/class/devfreq/1c40000.gpu/cur_freq": [
+      144000000.0,
+      144000000.0,
+      144000000.0
+    ],
+    "/sys/class/thermal/thermal_zone0/temp": [
+      44226.0,
+      52062.07,
+      55890.0
+    ],
+    "seconds": 156.02,
+    "requests_s": 21.13,
+    "panel_hz": 59.98,
+    "pcm": {
+      "writes": 3297,
+      "write_epipe": 3,
+      "recoveries": 555,
+      "recover_epipe": 555,
+      "recovery_failures": 0
+    },
+    "skip_percent": 66.66,
+    "no_skip_windows": 0,
+    "under30": 70,
+    "median": 19.5,
+    "first30_rest": [
+      [
+        14.2,
+        24.7,
+        60.0
+      ],
+      [
+        14.5,
+        18.97,
+        22.7
+      ]
+    ],
+    "config": "GA36 DS threads=3 jit=24 audio_feedback=1 adaptive=0 osd=1 fixed=2",
+    "recoveries_min": 213.43,
+    "minute_means": [
+      24.7,
+      19.17,
+      18.61
+    ],
+    "steady": {
+      "windows": 46,
+      "hz": [
+        14.5,
+        18.97,
+        22.7
+      ],
+      "fps": [
+        4.5,
+        6.32,
+        7.7
+      ],
+      "median": 19.65,
+      "skip_percent": 66.69
+    },
+    "recoveries_per_1000_writes": 168.33
+  }
+]
