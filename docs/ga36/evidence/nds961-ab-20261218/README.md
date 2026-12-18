@@ -11,3 +11,7 @@ Há uma única sessão do DraStic. O usuário informou que criou o marcador e de
 Para DeSmuME, modes em summary.json traz uma tela e duas telas nessa ordem. Descartadas janelas com transição. Médias em ciclos/s nas sessões 1, 2 e 3 respectivamente de 36,35/33,69, 33,00/34,35 e 19,93/21,91. Amostras e cenas distintas não sustentam vantagem de um modo. A terceira sessão só teve três janelas válidas de uma tela.
 
 Leitura física sem escrita. e2fsck -fn na cópia sem erros. Registros extraídos preservados. Exclusão direta do arquivo verificado de 2 GiB e scripts temporários, sem Lixeira. C livre de 109,31 a 109,29 GB e Ubuntu 39 GiB antes e depois.
+
+## Relato visual e próximo teste
+
+O menu do DraStic fica limpo e as listras reaparecem ao voltar ao jogo. Verificar a renderização do conteúdo, a escala e a textura do jogo. Não há captura que permita identificar a causa. A queda de apresentações é compatível com navegação no menu, sem duração confirmada. No ES os dois nomes aparecem cortados como Nintendo, o que impede escolher com segurança. Priorizar rótulos curtos DraStic e DeSmuME, confirmar se o tema exibe o mesmo logotipo e registrar o estado do filtro e mudanças de layout no mesmo fluxo com tempo monotônico. Repetir o mesmo trecho em duas sessões do DraStic.
