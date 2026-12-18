@@ -70,7 +70,7 @@ def ds_options(system,roms,env):
     if len(skip)==1 and not (roms/'NDS-FULL.TXT').is_file():
         env['GA36_DS_SKIP']=skip[0]
     for marker,key in [('FPS-NDS.TXT','FPS'),('DESEMPENHO.txt','LOG'),
-                       ('NDS-FULL.TXT','NOSKIP'),('NDS-JIT12.TXT','SAFEJIT')]:
+                       ('NDS-JIT32.TXT','JIT32'),('NDS-FULL.TXT','NOSKIP'),('NDS-JIT12.TXT','SAFEJIT')]:
         if (roms/marker).is_file():
             env['GA36_DS_'+key]='1'
 

@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+[ "$#" -eq 1 ] && [ -f "$1" ] || exit 66
+case "$1" in /roms/nds/*.nds|/roms/nds/*.NDS) ;; *) exit 64;; esac
+cd /home/player/drastic
+mkdir -p /roms/saves/drastic /roms/states/drastic "$HOME/.local/state/ga36-drastic"
+log="$HOME/.local/state/ga36-drastic"
+# Keep three sessions, including loader diagnostics on failed starts.
+for n in 2 1; do
+ if [ -f "$log/$n.log" ]; then mv "$log/$n.log" "$log/$((n+1)).log"; fi
+done
+export SDL_VIDEODRIVER=kmsdrm SDL_RENDER_DRIVER=opengles2 SDL_AUDIODRIVER=alsa
+export SDL_JOYSTICK_ALLOW_BACKGROUND_EVENTS=1
+ulimit -c 0
+exec env LD_PRELOAD=/usr/local/lib/ga36-drastic.so ./drastic "$1" >"$log/1.log" 2>&1

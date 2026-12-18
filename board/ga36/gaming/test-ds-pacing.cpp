@@ -8,17 +8,7 @@ int main(){
             assert(p.decide(i?50000:0,true,false,n)==(i%(n+1)!=0));
     }
     DsPacing p={};
-    for(int i=0;i<180;i++)assert(!p.decide(16667,false,true));
-    assert(p.decide(16000,true,false));
-    assert(!p.decide(16000,true,false));
-    int count=0;
-    for(int i=0;i<60;i++){
-        count+=p.decide(60000,false,false);
-        assert(p.consecutive<=3);
-    }
-    assert(count>=40);
-    for(int i=0;i<10;i++)p.decide(5000,false,true);
-    assert(!p.decide(16667,false,true));
-    assert(!p.decide(500000,true,false));
-    puts("PASS fixed, adaptive, recovery and stall reset");
+    for(int i=0;i<180;i++)assert(!p.decide(60000,true,false));
+    assert(!p.decide(500000,true,false,3));
+    puts("PASS fixed profiles and no default skips");
 }

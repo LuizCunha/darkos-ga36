@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-"""Temporary stock governor for the local RetroArch DS process only."""
+"""Temporary stock governor for the local DS processes."""
 from pathlib import Path
 import json
 import time
@@ -22,6 +22,12 @@ def read(p):
 
 def playing(proc=Path('/proc')):
     for name in proc.glob('[0-9]*/comm'):
+        if read(name)=='drastic':
+            try:
+                if name.with_name('exe').readlink()==Path('/home/player/drastic/drastic'):
+                    return True
+            except OSError:
+                pass
         if read(name)!='retroarch':
             continue
         try:

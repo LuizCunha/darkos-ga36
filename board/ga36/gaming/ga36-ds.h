@@ -6,22 +6,9 @@
 #include <stdint.h>
 
 struct DsPacing {
-    int debt, consecutive;
-    bool decide(int us, bool low, bool healthy, int fixed=-1) {
-        if (us <= 0 || us > 150000) {
-            *this=DsPacing();
-            return false;
-        }
-        int limit=fixed;
-        if (fixed<0) {
-            // Bound catch-up to four frames. Recover as soon as emulation catches up.
-            debt += us-16800;
-            if (debt<0) debt=0;
-            if (debt>66000) debt=66000;
-            limit=debt>=48000 ? 3 : debt>=26000 ? 2 :
-                  (low || debt>(healthy ? 17000 : 9000)) ? 1 : 0;
-        }
-        if (consecutive>=limit) {
+    int consecutive;
+    bool decide(int us, bool, bool, int fixed=0) {
+        if(us<=0 || us>150000 || fixed<=0 || consecutive>=fixed) {
             consecutive=0;
             return false;
         }
@@ -34,6 +21,13 @@ struct DsPacing {
 struct DsStatus { const char *text; unsigned duration, priority; int level,target,type; int8_t progress; };
 struct DsBuffer { void (*callback)(bool,unsigned,bool); };
 static int ds_fixed;
+uint64_t ga36_render_us=0;
+static uint64_t ds_exec_us,ds_cpu_us,ds_video_us;
+static uint64_t ds_cpu_now(){
+    timespec t={};
+    clock_gettime(CLOCK_THREAD_CPUTIME_ID,&t);
+    return uint64_t(t.tv_sec)*1000000+t.tv_nsec/1000;
+}
 static unsigned ds_fill;
 static bool ds_active, ds_underrun, ds_osd, ds_manual;
 static uint64_t ds_last,ds_start;
@@ -53,12 +47,13 @@ static void ds_setup() {
     static DsBuffer buffer={ds_audio};
     ds_active=ds_underrun=false;
     ds_pacing=DsPacing();
+    ds_exec_us=ds_cpu_us=ds_video_us=ga36_render_us=0;
     ds_ticks=ds_draws=ds_low=0;
     ds_start=ds_last=0;
     ds_osd=getenv("GA36_DS_FPS")!=NULL;
     ds_manual=getenv("GA36_DS_NOSKIP")!=NULL;
     const char *mode=getenv("GA36_DS_SKIP");
-    ds_fixed=ds_manual ? 0 : (mode && mode[0]>='1' && mode[0]<='3' && !mode[1] ? mode[0]-'0' : -1);
+    ds_fixed=ds_manual ? 0 : (mode && mode[0]>='1' && mode[0]<='3' && !mode[1] ? mode[0]-'0' : 0);
     bool ok=environ_cb(62,&buffer);
     fprintf(stderr,"GA36 DS threads=%u jit=%u audio_feedback=%d adaptive=%d osd=%d fixed=%d\n",
         unsigned(CommonSettings.num_cores),unsigned(CommonSettings.jit_max_block_size),ok,ds_fixed<0,ds_osd,ds_fixed);
@@ -82,6 +77,10 @@ static void ds_stats(bool skipped) {
     snprintf(label,sizeof(label),"DS  %.1f Hz   %.1f FPS",ds_ticks*scale,ds_draws*scale);
     if(getenv("GA36_DS_LOG") || ds_osd)
         fprintf(stderr,"GA36 %s ticks=%u draws=%u low=%u fill=%d\n",label,ds_ticks,ds_draws,ds_low,ds_active?int(ds_fill):-1);
+    if(getenv("GA36_DS_LOG"))
+        fprintf(stderr,"GA36 TIME ticks=%u exec_us=%llu main_cpu_us=%llu raster_us=%llu video_us=%llu\n",ds_ticks,
+            (unsigned long long)ds_exec_us,(unsigned long long)ds_cpu_us,
+            (unsigned long long)ga36_render_us,(unsigned long long)ds_video_us);
     if(ds_osd) {
         DsStatus msg={label,2250,0,1,1,2,-1};
         if(!environ_cb(60,&msg)) {
@@ -89,6 +88,7 @@ static void ds_stats(bool skipped) {
             environ_cb(RETRO_ENVIRONMENT_SET_MESSAGE,&old);
         }
     }
+    ds_exec_us=ds_cpu_us=ds_video_us=ga36_render_us=0;
     ds_ticks=ds_draws=ds_low=0;
     ds_start=now;
 }
