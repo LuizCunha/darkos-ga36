@@ -11,9 +11,11 @@ for n in 2 1; do
 done
 export SDL_VIDEODRIVER=kmsdrm SDL_RENDER_DRIVER=opengles2 SDL_AUDIODRIVER=alsa
 export SDL_JOYSTICK_ALLOW_BACKGROUND_EVENTS=1
-# A console selection overrides the legacy marker.
-if [ ! -f config/ga36-video ] && [ -f /roms/DS-FILTRO.TXT ]; then
- export SDL_RENDER_VSYNC=1
+# Retain the 6.1 ALSA/GLES defaults. Optional original panel timing.
+libs=/usr/local/lib/ga36-drastic.so
+if [ ! -f /roms/DS-55.TXT ]; then
+ export GA36_PANEL=60
+ libs="$libs:/usr/local/lib/ga36-snes.so:libdrm.so.2"
 fi
 ulimit -c 0
-exec env LD_PRELOAD=/usr/local/lib/ga36-drastic.so ./drastic "$1" >"$log/1.log" 2>&1
+exec env LD_PRELOAD="$libs" ./drastic "$1" >"$log/1.log" 2>&1

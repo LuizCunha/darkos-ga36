@@ -16,6 +16,7 @@ static uint64_t ms(void){
 void SDL_RenderPresent(void *renderer){
     static void (*present)(void*);
     if(!present) present=dlsym(RTLD_NEXT,"SDL_RenderPresent");
+    compare_output(renderer);
     if(last_mode>=0 && ms()<notice)badge(renderer);
     present(renderer);
     uint64_t now=ms();
@@ -90,7 +91,7 @@ int SDL_PollEvent(void *event){
     static uint64_t start;
     if(!start) start=ms();
     uint64_t elapsed=ms()-start;
-    select_profile((elapsed>=900 && elapsed<1200) || (elapsed>=1900 && elapsed<2200) || (elapsed>=3100 && elapsed<3300));
+    select_profile((elapsed>=900 && elapsed<1200) || (elapsed>=1900 && elapsed<2200) || (elapsed>=3100 && elapsed<3300) || (elapsed>=3700 && elapsed<3900));
     static unsigned step;
     if(step<6 && ms()-start>500*(step+1)){
         struct button key={step%2?0x604:0x603,0,0,step/2==1?12:6,step%2?0:1};
