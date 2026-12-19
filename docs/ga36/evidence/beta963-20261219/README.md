@@ -1,0 +1,9 @@
+# Beta 6.3 panel2 | DraStic ARM32
+
+A imagem pessoal parte da Beta 6.2 verificada. Compilar em gaming com arm-linux-gnueabihf-gcc -O3 -mfpu=neon -Wall -Werror -shared -fPIC drastic-sdl.c -o release.so -ldl. Executar build963.py com imagem anterior, pasta da biblioteca e caminho de saída. SHA256SUMS identifica imagem e biblioteca instalada.
+
+ALSA e GLES2 como na 6.1, sem filtro reaplicado por desenho. FN + R1 persiste AUTO (alfa opaco e detecção de colunas escuras alternadas), CPU (cópia ARGB opaca em textura separada), PAR e IMPAR (duplicam uma coluna de cada par, reduzem detalhes), ORIGINAL (controle sem conversão). A alternativa usa o mesmo renderizador GLES2, sem acesso ao código interno da prévia. A cada 10 s e ao trocar perfil, amostras estatísticas de entrada e de uma faixa de saída. Contagens em resoluções diferentes. Com o painel compatível solicita 60 Hz pela biblioteca de SNES, verificar KMS state 1. DS-55.TXT na raiz desativa a solicitação ao iniciar o jogo.
+
+Testes nativos pixels963 e test-video962 passaram com gcc -O2 -ffunction-sections -Wl,--gc-sections. QEMU ARM com ROM sintética, SDL dummy/software e áudio simulado teve tentativas expiradas na partida. Com threaded_3d desativado no simulador completou cinco perfis, uma e duas telas, leitura da saída e FN+Start simulado. Imagem mantém threaded_3d ligado. Sem validação física de listras, áudio, cadência ou controles. Verificações e2fsck -fn, fsck.fat -n, check-beta96.sh e SHA256 Windows aprovadas.
+
+Sem acesso ao cartão. Após validação, cleanup-ga36.ps1 conferiu hashes e excluiu permanentemente a imagem 6.2. Removidos cópia ext4, bibliotecas extraídas, ROM sintética, cópia do emulador e outros temporários desta montagem. Mantidos imagem 6.3, release.so e probe.log locais. Windows livre 139337388032 bytes antes e 138160099328 depois. Ubuntu 39 GiB livres antes e depois.
