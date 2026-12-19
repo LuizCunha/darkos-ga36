@@ -11,8 +11,9 @@ extern int SDL_QueryTexture(void*,unsigned*,int*,int*,int*);
 extern int SDL_GetRenderDrawColor(void*,uint8_t*,uint8_t*,uint8_t*,uint8_t*);
 extern int SDL_SetRenderDrawColor(void*,uint8_t,uint8_t,uint8_t,uint8_t);
 extern int SDL_RenderFillRect(void*,const struct rect*);
-static const char *names[]={"AUTO","CPU","PAR","IMPAR","ORIGINAL"};
-static uint64_t sample_at;
+static const char *names[]={"AUTO","CPU"};
+static uint64_t gain_until;
+static int low_gain;
 static int profile=-1,last_mode=-1,last_w,last_h;
 static uint64_t notice,window_start;
 static unsigned window_frames,corrected;
@@ -27,21 +28,21 @@ static void select_profile(int held){
     static int previous;
     if(profile<0){
         profile=0;
-        FILE *f=fopen("config/ga36-video63","r");
+        FILE *f=fopen("config/ga36-video64","r");
         if(f){
             int c=fgetc(f);
-            if(c>='0' && c<='4')profile=c-'0';
+            if(c>='0' && c<='1')profile=c-'0';
             fclose(f);
         }
     }
     if(held && !previous){
-        sample_at=0;
-        profile=(profile+1)%5;
-        int fd=open("config/ga36-video63.tmp",O_WRONLY|O_CREAT|O_TRUNC|O_NOFOLLOW|O_CLOEXEC,0600);
+
+        profile=(profile+1)%2;
+        int fd=open("config/ga36-video64.tmp",O_WRONLY|O_CREAT|O_TRUNC|O_NOFOLLOW|O_CLOEXEC,0600);
         char c='0'+profile;
         int ok=fd>=0 && write(fd,&c,1)==1 && fsync(fd)==0;
         if(fd>=0)close(fd);
-        if(!ok || rename("config/ga36-video63.tmp","config/ga36-video63"))
+        if(!ok || rename("config/ga36-video64.tmp","config/ga36-video64"))
             fprintf(stderr,"GA36 profile save failed\n");
         fprintf(stderr,"GA36 profile selected=%s t=%llu\n",names[profile],(unsigned long long)ms());
     }
@@ -61,6 +62,7 @@ static void video_mode(void *ren,int w,int h){
 }
 static void badge(void *ren){
     static const uint8_t font[26][7]={
+      ['B'-65]={30,17,17,30,17,17,30},['X'-65]={17,17,10,4,10,17,17},
       ['C'-65]={14,17,16,16,16,17,14},['P'-65]={30,17,17,30,16,16,16},
       ['M'-65]={17,27,21,21,17,17,17},['A'-65]={14,17,17,31,17,17,17},['E'-65]={31,16,16,30,16,16,31},
       ['H'-65]={17,17,17,31,17,17,17},['G'-65]={14,17,16,23,17,17,14},['I'-65]={31,4,4,4,4,4,31},
@@ -70,7 +72,7 @@ static void badge(void *ren){
       ['U'-65]={17,17,17,17,17,17,14},['V'-65]={17,17,17,17,17,10,4}};
     uint8_t r,g,b,a;
     if(SDL_GetRenderDrawColor(ren,&r,&g,&b,&a))return;
-    const char *label=names[last_mode];
+    const char *label=ms()<gain_until?(low_gain?"BAIXO":"TOTAL"):names[last_mode];
     int size=last_w>=480?3:2;
     struct rect box={5,5,((int)strlen(label)*6+5)*size,11*size};
     SDL_SetRenderDrawColor(ren,9,23,43,255);
@@ -99,7 +101,7 @@ struct screen {
 };
 static struct screen screens[2];
 
-static int pending;
+
 static struct screen *lookup(void *tex){
     for(int i=0;i<2;i++)if(screens[i].source==tex)return screens+i;
     return NULL;
@@ -145,12 +147,6 @@ int SDL_UpdateTexture(void *tex,const struct rect *area,const void *pixels,int p
     struct screen *s=lookup(tex);
     if(s)s->ready=0;
     if(profile<0)select_profile(0);
-    if(pixels && pitch>0 && ms()>=sample_at && w>=256 && last_h==192){
-        fprintf(stderr,"GA36 upload fmt=%08x pitch=%d size=%dx%d area=%dx%d profile=%s\n",
-          fmt,pitch,w,h,area?area->w:w,area?area->h:h,names[profile]);
-        sample_at=ms()+10000;
-        pending=1;
-    }
     if(!pixels || !((w==256 && h==192)||(w==512 && h==384)) ||
        (area && (area->x||area->y||area->w!=w||area->h!=h)) ||
        pitch<w*(int)(fmt&255) || (fmt&255)<2 || (fmt&255)>4)
@@ -158,13 +154,11 @@ int SDL_UpdateTexture(void *tex,const struct rect *area,const void *pixels,int p
     if(!s)for(int i=0;i<2;i++)if(!screens[i].source){s=screens+i;break;}
     if(!s)return upload(tex,area,pixels,pitch);
     s->source=tex;s->w=w;s->h=h;
-    if(last_h!=192 || (profile==4 && !pending))return upload(tex,area,pixels,pitch);
-    if(SDL_ConvertPixels(w,h,fmt,pixels,pitch,ARGB,s->pixel,w*4))
+    if(last_h!=192)return upload(tex,area,pixels,pitch);
+    if(fmt==ARGB && pitch==w*4)memcpy(s->pixel,pixels,w*h*4);
+    else if(SDL_ConvertPixels(w,h,fmt,pixels,pitch,ARGB,s->pixel,w*4))
         return upload(tex,area,pixels,pitch);
-    int keep=parity(s->pixel,w,h,pending?"before":NULL);
-    if(profile==4)return upload(tex,area,pixels,pitch);
-    if(profile==1)keep=-1;
-    if(profile==2 || profile==3)keep=profile-2;
+    int keep=profile==0?parity(s->pixel,w,h,NULL):-1;
     opaque(s->pixel,w*h,keep);
     if(keep>=0 && last_mode==profile)corrected++;
     if(profile==0 && fmt==ARGB && last_h==192 && (last_w==256||last_w==512))
@@ -179,30 +173,11 @@ int SDL_RenderCopy(void *ren,void *tex,const struct rect *src,const struct rect 
     SDL_RenderGetLogicalSize(ren,&w,&h);
     video_mode(ren,w,h);
     struct screen *s=tex?lookup(tex):NULL;
-    if(s && s->ready && profile!=4 && h==192 && (w==256||w==512)){
+    if(s && s->ready && h==192 && (w==256||w==512)){
         if(!s->alt)s->alt=SDL_CreateTexture(ren,ARGB,0,s->w,s->h);
         if(s->alt && !upload(s->alt,NULL,s->pixel,s->w*4) && !copy(ren,s->alt,src,dst))return 0;
         static int warned;
         if(!warned++)fprintf(stderr,"GA36 fallback original\n");
     }
     return copy(ren,tex,src,dst);
-}
-static void compare_output(void *ren){
-    if(!pending)return;
-    pending=0;
-    if(last_h!=192)return;
-    int w,h;
-    static uint32_t line[1024*24];
-    if(SDL_GetRendererOutputSize(ren,&w,&h)||w<32||w>1024||h<24)return;
-    struct rect strip={0,h/2-12,w,24};
-    if(!SDL_RenderReadPixels(ren,&strip,ARGB,line,w*4)){
-        parity(line,w,24,"after");
-        // Count dark transitions even when resampling changes the period.
-        for(int i=0;i<2;i++){
-            int edges=0;
-            for(int x=1;x<w;x++)edges+=!(line[(6+10*i)*w+x]&0xf8f8f8) &&
-                !!(line[(6+10*i)*w+x-1]&0xf8f8f8);
-            fprintf(stderr,"GA36 output width=%d dark_edges=%d\n",w,edges);
-        }
-    }else fprintf(stderr,"GA36 readback unavailable\n");
 }

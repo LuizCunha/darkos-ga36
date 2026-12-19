@@ -13,14 +13,26 @@ static uint64_t ms(void){
     return (uint64_t)t.tv_sec*1000+t.tv_nsec/1000000;
 }
 #include "drastic-video.h"
+extern int toggle_gain(void);
+extern void audio_report(void);
+static int gain_key;
+static void gain_press(int held){
+    if(held && !gain_key){
+        low_gain=toggle_gain();
+        notice=gain_until=ms()+1800;
+    }
+    gain_key=held;
+}
 void SDL_RenderPresent(void *renderer){
     static void (*present)(void*);
     if(!present) present=dlsym(RTLD_NEXT,"SDL_RenderPresent");
-    compare_output(renderer);
+
     if(last_mode>=0 && ms()<notice)badge(renderer);
     present(renderer);
     uint64_t now=ms();
     if(last_mode>=0){
+        static uint64_t next_report;
+        if(now>=next_report){audio_report();next_report=now+5000;}
         ++window_frames;
         if(now-window_start>=2000)report_window(now);
     }
@@ -79,6 +91,7 @@ static int pad_exit(void){
     int fn=bits[BTN_MODE/8] & (1<<(BTN_MODE%8));
     profile_key=fn && (bits[BTN_TR/8] & (1<<(BTN_TR%8)));
     select_profile(profile_key);
+    gain_press(fn && (bits[BTN_TL/8] & (1<<(BTN_TL%8))));
     return chord(bits[BTN_MODE/8] & (1<<(BTN_MODE%8)),bits[BTN_START/8] & (1<<(BTN_START%8)));
 }
 #endif
@@ -91,6 +104,7 @@ int SDL_PollEvent(void *event){
     static uint64_t start;
     if(!start) start=ms();
     uint64_t elapsed=ms()-start;
+    gain_press(elapsed>=1500 && elapsed<1800);
     select_profile((elapsed>=900 && elapsed<1200) || (elapsed>=1900 && elapsed<2200) || (elapsed>=3100 && elapsed<3300) || (elapsed>=3700 && elapsed<3900));
     static unsigned step;
     if(step<6 && ms()-start>500*(step+1)){
@@ -105,13 +119,14 @@ int SDL_PollEvent(void *event){
 #endif
     if(request){
         *(struct button*)event=(struct button){.type=0x100};
+        audio_report();
         if(last_mode>=0)report_window(ms());
         fprintf(stderr,"GA36 DraStic FN+Start direct\n");
         return 1;
     }
     if(ok){
         struct button *button=event;
-        if(button->type==0x603 && button->index==5 && profile_key)button->type=0;
+        if(button->type==0x603 && ((button->index==5 && profile_key)||(button->index==4 && gain_key)))button->type=0;
         if(button->type==0x603 && (button->index==6 || button->index==12))
             fprintf(stderr,"GA36 button=%u t=%llu\n",button->index,(unsigned long long)ms());
         combo(event);

@@ -15,7 +15,8 @@ export SDL_JOYSTICK_ALLOW_BACKGROUND_EVENTS=1
 libs=/usr/local/lib/ga36-drastic.so
 if [ ! -f /roms/DS-55.TXT ]; then
  export GA36_PANEL=60
- libs="$libs:/usr/local/lib/ga36-snes.so:libdrm.so.2"
+
 fi
+[ ! -f /roms/DS-AUDIO.TXT ] || export GA36_AUDIO_BASE=1
 ulimit -c 0
 exec env LD_PRELOAD="$libs" ./drastic "$1" >"$log/1.log" 2>&1
