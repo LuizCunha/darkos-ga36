@@ -12,7 +12,8 @@ extern int SDL_GetRenderDrawColor(void*,uint8_t*,uint8_t*,uint8_t*,uint8_t*);
 extern int SDL_SetRenderDrawColor(void*,uint8_t,uint8_t,uint8_t,uint8_t);
 extern int SDL_RenderFillRect(void*,const struct rect*);
 static const char *names[]={"AUTO","CPU"};
-static uint64_t gain_until;
+static uint64_t gain_until,latency_until;
+static int fast_audio;
 static int low_gain;
 static int profile=-1,last_mode=-1,last_w,last_h;
 static uint64_t notice,window_start;
@@ -62,7 +63,7 @@ static void video_mode(void *ren,int w,int h){
 }
 static void badge(void *ren){
     static const uint8_t font[26][7]={
-      ['B'-65]={30,17,17,30,17,17,30},['X'-65]={17,17,10,4,10,17,17},
+      ['D'-65]={30,17,17,17,17,17,30},['B'-65]={30,17,17,30,17,17,30},['X'-65]={17,17,10,4,10,17,17},
       ['C'-65]={14,17,16,16,16,17,14},['P'-65]={30,17,17,30,16,16,16},
       ['M'-65]={17,27,21,21,17,17,17},['A'-65]={14,17,17,31,17,17,17},['E'-65]={31,16,16,30,16,16,31},
       ['H'-65]={17,17,17,31,17,17,17},['G'-65]={14,17,16,23,17,17,14},['I'-65]={31,4,4,4,4,4,31},
@@ -72,7 +73,7 @@ static void badge(void *ren){
       ['U'-65]={17,17,17,17,17,17,14},['V'-65]={17,17,17,17,17,10,4}};
     uint8_t r,g,b,a;
     if(SDL_GetRenderDrawColor(ren,&r,&g,&b,&a))return;
-    const char *label=ms()<gain_until?(low_gain?"BAIXO":"TOTAL"):names[last_mode];
+    const char *label=ms()<latency_until?(fast_audio?"RAPIDO":"ESTAVEL"):ms()<gain_until?(low_gain?"BAIXO":"TOTAL"):names[last_mode];
     int size=last_w>=480?3:2;
     struct rect box={5,5,((int)strlen(label)*6+5)*size,11*size};
     SDL_SetRenderDrawColor(ren,9,23,43,255);

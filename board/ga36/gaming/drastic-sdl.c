@@ -16,10 +16,21 @@ static uint64_t ms(void){
 extern int toggle_gain(void);
 extern void audio_report(void);
 static int gain_key;
+extern int toggle_latency(void);
 static void gain_press(int held){
-    if(held && !gain_key){
+    static uint64_t down;
+    static int changed;
+    uint64_t now=ms();
+    if(held && !gain_key){down=now;changed=0;}
+    if(held && !changed && now-down>=1000){
+        fast_audio=toggle_latency();
+        changed=1;
+        notice=latency_until=now+1800;
+    }
+    if(!held && gain_key && !changed){
         low_gain=toggle_gain();
-        notice=gain_until=ms()+1800;
+        latency_until=0;
+        notice=gain_until=now+1800;
     }
     gain_key=held;
 }
@@ -32,9 +43,9 @@ void SDL_RenderPresent(void *renderer){
     uint64_t now=ms();
     if(last_mode>=0){
         static uint64_t next_report;
-        if(now>=next_report){audio_report();next_report=now+5000;}
+        if(now>=next_report){audio_report();next_report=now+10000;}
         ++window_frames;
-        if(now-window_start>=2000)report_window(now);
+        if(now-window_start>=5000)report_window(now);
     }
 }
 static int combo(struct button *ev){
@@ -104,7 +115,7 @@ int SDL_PollEvent(void *event){
     static uint64_t start;
     if(!start) start=ms();
     uint64_t elapsed=ms()-start;
-    gain_press(elapsed>=1500 && elapsed<1800);
+    gain_press((elapsed>=1500 && elapsed<1800) || (elapsed>=2300 && elapsed<3600));
     select_profile((elapsed>=900 && elapsed<1200) || (elapsed>=1900 && elapsed<2200) || (elapsed>=3100 && elapsed<3300) || (elapsed>=3700 && elapsed<3900));
     static unsigned step;
     if(step<6 && ms()-start>500*(step+1)){
