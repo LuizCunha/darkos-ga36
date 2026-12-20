@@ -81,7 +81,7 @@ if __name__=='__main__':
         while True:
             active=playing() and not Path('/roms/NDS-ECO.TXT').exists()
             hot=apply(active,hot)
-            if active and tick%5==0:
+            if active and tick%5==0 and Path('/roms/DESEMPENHO.txt').is_file():
                 print(json.dumps(dict(event='ds-policy',temp_mc=read(TEMP),governor=read(GOV),
                       freq_khz=read(CPU/'scaling_cur_freq'),thermal_hold=hot)),flush=True)
             tick+=1

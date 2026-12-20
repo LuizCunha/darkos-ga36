@@ -1,3 +1,5 @@
+[dArkOS-GA36 v0.9 Stable | GA36-MB V1.2 panel2](docs/ga36/v0.9.0/README.md)
+
 # <p align="center">Welcome to dArkOS</p>
 
 ### <p align="center">Debian based version of the ArkOS operating system for select RK3326 and RK3566 based portable gaming devices.</p>

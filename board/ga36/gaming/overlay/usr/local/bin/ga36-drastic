@@ -3,12 +3,17 @@ set -eu
 [ "$#" -eq 1 ] && [ -f "$1" ] || exit 66
 case "$1" in /roms/nds/*.nds|/roms/nds/*.NDS) ;; *) exit 64;; esac
 cd /home/player/drastic
-mkdir -p /roms/saves/drastic /roms/states/drastic "$HOME/.local/state/ga36-drastic"
+mkdir -p /roms/saves/drastic /roms/states/drastic
+output=/dev/null
+if [ -f /roms/DESEMPENHO.txt ]; then
 log="$HOME/.local/state/ga36-drastic"
+mkdir -p "$log"
+output="$log/1.log"
 # Keep three sessions, including loader diagnostics on failed starts.
 for n in 2 1; do
  if [ -f "$log/$n.log" ]; then mv "$log/$n.log" "$log/$((n+1)).log"; fi
 done
+fi
 export SDL_VIDEODRIVER=kmsdrm SDL_RENDER_DRIVER=opengles2 SDL_AUDIODRIVER=alsa
 export SDL_JOYSTICK_ALLOW_BACKGROUND_EVENTS=1
 # Retain the 6.1 ALSA/GLES defaults. Optional original panel timing.
@@ -19,4 +24,4 @@ if [ ! -f /roms/DS-55.TXT ]; then
 fi
 [ ! -f /roms/DS-AUDIO.TXT ] || export GA36_AUDIO_BASE=1
 ulimit -c 0
-exec env LD_PRELOAD="$libs" ./drastic "$1" >"$log/1.log" 2>&1
+exec env LD_PRELOAD="$libs" ./drastic "$1" >"$output" 2>&1

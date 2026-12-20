@@ -65,7 +65,7 @@ def main():
     log = logging.getLogger('energy')
     log.setLevel(logging.INFO)
     log.addHandler(RotatingFileHandler('/var/lib/ga36-energy/samples.jsonl',
-                                       maxBytes=2097152, backupCount=2))
+                                       maxBytes=2097152, backupCount=2, delay=True))
     boot = read(BOOT)
     api = runpy.run_path('/usr/local/bin/ga36-osd')
     Alerts = api['Alerts']
@@ -104,7 +104,8 @@ def main():
                 tmp.replace(NOTICE)
                 row['menu_alert'] = message
                 print(json.dumps(row),flush=True)
-        log.info(json.dumps(row,separators=(',',':')))
+        if Path('/roms/DESEMPENHO.txt').is_file():
+            log.info(json.dumps(row,separators=(',',':')))
         due += 5
         if due < time.monotonic():
             due = time.monotonic()+5
