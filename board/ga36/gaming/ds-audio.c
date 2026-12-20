@@ -15,7 +15,7 @@ static long (*send_frames)(void*,const void*,unsigned long);
 static _Atomic(void*) playback;
 static atomic_int reduced;
 static atomic_uint calls,shorts,xruns,fixes,errors,peaks,slow,gaps;
-static _Atomic int quick,adaptive;
+static _Atomic int adaptive;
 static atomic_uint samples,near_empty,added,removed,failed_avail;
 static atomic_int level=-1;
 static _Thread_local long available=-1;
@@ -37,7 +37,7 @@ static int rescue(void *dev,int early){
     uint64_t now=ticks();
     fprintf(stderr,"GA36 PCM rescue t=%llu stage=%s gap_ms=%llu queue=%d mode=%s\n",
         (unsigned long long)now,early?"avail":"write",
-        (unsigned long long)(last_write?now-last_write:0),level,quick?"RAPIDO":"ESTAVEL");
+        (unsigned long long)(last_write?now-last_write:0),level,"ESTAVEL");
     return 1;
 }
 static long (*avail_pcm)(void*);
@@ -157,7 +157,7 @@ long snd_pcm_writei(void *dev,const void *data,unsigned long n){
         level=8192-space;
         samples++;
         if(space>7457)near_empty++;
-        if(adaptive)count=packet_size(n,space,quick);
+        if(adaptive)count=packet_size(n,space,0);
         if(count!=n){
             if(count>n+n/64)boosted++;
             stretch(adjusted,data,n,count);
@@ -201,7 +201,7 @@ void audio_report(void){
         (unsigned long long)ticks(),late,atomic_exchange(&max_gap,0),atomic_exchange(&max_write,0),boosted,preflight,replayed);
     fprintf(stderr,"GA36 PCM t=%llu gain=%d writes=%u short=%u epipe=%u recover=%u errors=%u peak=%u slow=%u gaps=%u adaptive=%d mode=%s queue=%d samples=%u low=%u added=%u removed=%u avail_errors=%u\n",
         (unsigned long long)ticks(),reduced?50:100,calls,shorts,xruns,fixes,errors,peaks,slow,gaps,
-        adaptive,quick?"RAPIDO":"ESTAVEL",level,samples,near_empty,added,removed,failed_avail);
+        adaptive,"ESTAVEL",level,samples,near_empty,added,removed,failed_avail);
 }
 int toggle_gain(void){
     audio_report();
@@ -209,10 +209,4 @@ int toggle_gain(void){
     reduced=value;
     audio_report();
     return value;
-}
-int toggle_latency(void){
-    audio_report();
-    quick=!quick;
-    audio_report();
-    return quick;
 }

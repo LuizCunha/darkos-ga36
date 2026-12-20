@@ -13,7 +13,6 @@ extern int SDL_SetRenderDrawColor(void*,uint8_t,uint8_t,uint8_t,uint8_t);
 extern int SDL_RenderFillRect(void*,const struct rect*);
 static const char *names[]={"AUTO","CPU"};
 static uint64_t gain_until,latency_until;
-static int fast_audio;
 static int low_gain;
 static int profile=-1,last_mode=-1,last_w,last_h;
 static uint64_t notice,window_start;
@@ -73,7 +72,7 @@ static void badge(void *ren){
       ['U'-65]={17,17,17,17,17,17,14},['V'-65]={17,17,17,17,17,10,4}};
     uint8_t r,g,b,a;
     if(SDL_GetRenderDrawColor(ren,&r,&g,&b,&a))return;
-    const char *label=ms()<latency_until?(fast_audio?"RAPIDO":"ESTAVEL"):ms()<gain_until?(low_gain?"BAIXO":"TOTAL"):names[last_mode];
+    const char *label=ms()<latency_until?"ESTAVEL":ms()<gain_until?(low_gain?"BAIXO":"TOTAL"):names[last_mode];
     int size=last_w>=480?3:2;
     struct rect box={5,5,((int)strlen(label)*6+5)*size,11*size};
     SDL_SetRenderDrawColor(ren,9,23,43,255);

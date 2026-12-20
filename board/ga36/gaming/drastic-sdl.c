@@ -16,14 +16,13 @@ static uint64_t ms(void){
 extern int toggle_gain(void);
 extern void audio_report(void);
 static int gain_key;
-extern int toggle_latency(void);
 static void gain_press(int held){
     static uint64_t down;
     static int changed;
     uint64_t now=ms();
     if(held && !gain_key){down=now;changed=0;}
     if(held && !changed && now-down>=1000){
-        fast_audio=toggle_latency();
+        fprintf(stderr,"GA36 latency locked ESTAVEL\n");
         changed=1;
         notice=latency_until=now+1800;
     }

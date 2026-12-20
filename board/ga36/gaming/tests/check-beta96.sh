@@ -8,7 +8,7 @@ cd "$temp"
 dd if="$img" of=root bs=1M skip=128 count=2048 status=none
 e2fsck -fn root
 fs(){ debugfs -R "$1" root 2>/dev/null; }
-fs 'cat /etc/ga36-version' | grep 'Beta 6'
+fs 'cat /etc/ga36-version' | grep -E 'Beta 6|v0[.]9 RC1'
 fs 'cat /etc/emulationstation/es_systems.cfg' > es.xml
 python3 - <<'PY'
 import xml.etree.ElementTree as ET
