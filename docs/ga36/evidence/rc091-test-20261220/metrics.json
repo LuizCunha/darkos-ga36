@@ -1,0 +1,134 @@
+{
+  "1.log": {
+    "events": [
+      [
+        279643,
+        "ESTAVEL"
+      ]
+    ],
+    "first": {
+      "t": 279643,
+      "gain": 100,
+      "writes": 512,
+      "short": 0,
+      "epipe": 0,
+      "recover": 0,
+      "errors": 0,
+      "peak": 0,
+      "slow": 0,
+      "gaps": 0,
+      "adaptive": 1,
+      "queue": -1,
+      "samples": 0,
+      "low": 0,
+      "added": 0,
+      "removed": 0,
+      "avail_errors": 0,
+      "mode": "ESTAVEL"
+    },
+    "last": {
+      "t": 610780,
+      "gain": 100,
+      "writes": 20151,
+      "short": 0,
+      "epipe": 8,
+      "recover": 8,
+      "errors": 0,
+      "peak": 5685,
+      "slow": 0,
+      "gaps": 6,
+      "adaptive": 1,
+      "queue": 3106,
+      "samples": 19632,
+      "low": 160,
+      "added": 54864,
+      "removed": 6790,
+      "avail_errors": 7,
+      "mode": "ESTAVEL"
+    },
+    "exit": 1,
+    "retry": 1,
+    "recoveries": 0,
+    "pcm": {
+      "ESTAVEL": {
+        "t": 331137,
+        "writes": 19639,
+        "short": 0,
+        "epipe": 8,
+        "recover": 8,
+        "errors": 0,
+        "peak": 5685,
+        "slow": 0,
+        "gaps": 6,
+        "samples": 19632,
+        "low": 160,
+        "added": 54864,
+        "removed": 6790,
+        "avail_errors": 7
+      }
+    },
+    "settings": [
+      [
+        100,
+        1
+      ]
+    ],
+    "queue": {
+      "ESTAVEL": [
+        12,
+        2145,
+        3964.0,
+        4059
+      ]
+    },
+    "kms": {
+      "30000 1040x518 rc=0": 1,
+      "30000 956x518 rc=0": 67
+    },
+    "Hz": {
+      "ESTAVEL": [
+        66,
+        59.975,
+        59.975,
+        59.975
+      ]
+    },
+    "video": {
+      "ESTAVEL AUTO 256x192": [
+        26.612,
+        58.507,
+        58.859,
+        1,
+        0
+      ],
+      "ESTAVEL AUTO 512x192": [
+        303.669,
+        59.578,
+        59.776,
+        30,
+        0
+      ]
+    },
+    "rescues": {
+      "avail": 7,
+      "write": 1
+    },
+    "unmatched": 0,
+    "timing": {
+      "t": 610780,
+      "late25": 122,
+      "max_gap": 2946,
+      "max_write": 47,
+      "boosted": 373,
+      "preflight": 7,
+      "replayed": 1
+    },
+    "split": {
+      "AUTO ESTAVEL 100": {
+        "ms": 331137,
+        "avail": 7,
+        "write": 1
+      }
+    }
+  }
+}
