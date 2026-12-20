@@ -1,0 +1,207 @@
+{
+  "1.log": {
+    "events": [
+      [
+        93102,
+        "ESTAVEL"
+      ],
+      [
+        162213,
+        "RAPIDO"
+      ],
+      [
+        251401,
+        "ESTAVEL"
+      ],
+      [
+        428725,
+        "RAPIDO"
+      ]
+    ],
+    "first": {
+      "t": 93102,
+      "gain": 100,
+      "writes": 512,
+      "short": 0,
+      "epipe": 0,
+      "recover": 0,
+      "errors": 0,
+      "peak": 0,
+      "slow": 0,
+      "gaps": 0,
+      "adaptive": 1,
+      "queue": -1,
+      "samples": 0,
+      "low": 0,
+      "added": 0,
+      "removed": 0,
+      "avail_errors": 0,
+      "mode": "ESTAVEL"
+    },
+    "last": {
+      "t": 556362,
+      "gain": 100,
+      "writes": 28020,
+      "short": 0,
+      "epipe": 23,
+      "recover": 23,
+      "errors": 0,
+      "peak": 14378,
+      "slow": 0,
+      "gaps": 4,
+      "adaptive": 1,
+      "queue": 2962,
+      "samples": 27474,
+      "low": 350,
+      "added": 66462,
+      "removed": 38856,
+      "avail_errors": 23,
+      "mode": "RAPIDO"
+    },
+    "exit": 1,
+    "retry": 1,
+    "recoveries": 23,
+    "pcm": {
+      "ESTAVEL": {
+        "t": 246435,
+        "writes": 14608,
+        "short": 0,
+        "epipe": 11,
+        "recover": 11,
+        "errors": 0,
+        "peak": 7339,
+        "slow": 0,
+        "gaps": 4,
+        "samples": 14594,
+        "low": 112,
+        "added": 51093,
+        "removed": 3556,
+        "avail_errors": 11
+      },
+      "RAPIDO": {
+        "t": 216825,
+        "writes": 12900,
+        "short": 0,
+        "epipe": 12,
+        "recover": 12,
+        "errors": 0,
+        "peak": 7039,
+        "slow": 0,
+        "gaps": 0,
+        "samples": 12880,
+        "low": 238,
+        "added": 15369,
+        "removed": 35300,
+        "avail_errors": 12
+      }
+    },
+    "settings": [
+      [
+        50,
+        1
+      ],
+      [
+        100,
+        1
+      ]
+    ],
+    "queue": {
+      "ESTAVEL": [
+        30,
+        0,
+        3888.0,
+        4395
+      ],
+      "RAPIDO": [
+        25,
+        746,
+        2435,
+        6974
+      ]
+    },
+    "kms": {
+      "30000 1040x518 rc=0": 1,
+      "30000 956x518 rc=0": 93
+    },
+    "Hz": {
+      "ESTAVEL": [
+        49,
+        59.974,
+        59.975,
+        59.975
+      ],
+      "RAPIDO": [
+        43,
+        59.975,
+        59.975,
+        59.975
+      ]
+    },
+    "video": {
+      "ESTAVEL AUTO 256x192": [
+        6.726,
+        58.133,
+        57.565,
+        1,
+        0
+      ],
+      "ESTAVEL AUTO 512x192": [
+        152.13,
+        59.383,
+        59.776,
+        30,
+        1
+      ],
+      "RAPIDO AUTO 512x192": [
+        85.035,
+        59.54,
+        59.776,
+        17,
+        0
+      ],
+      "ESTAVEL CPU 512x192": [
+        80.063,
+        59.278,
+        59.376,
+        16,
+        0
+      ],
+      "RAPIDO CPU 512x192": [
+        124.136,
+        59.403,
+        59.564,
+        24,
+        0
+      ]
+    },
+    "split": {
+      "AUTO ESTAVEL 100": {
+        "ms": 103530,
+        "recover": 6
+      },
+      "AUTO ESTAVEL 50": {
+        "ms": 61341
+      },
+      "AUTO RAPIDO 50": {
+        "ms": 89188,
+        "recover": 2
+      },
+      "CPU ESTAVEL 100": {
+        "ms": 49384,
+        "recover": 1
+      },
+      "CPU ESTAVEL 50": {
+        "ms": 32180,
+        "recover": 4
+      },
+      "CPU RAPIDO 50": {
+        "ms": 50521,
+        "recover": 5
+      },
+      "CPU RAPIDO 100": {
+        "ms": 77116,
+        "recover": 5
+      }
+    }
+  }
+}
