@@ -20,7 +20,7 @@ int main(void){
     for(unsigned n=256;n<=1536;n+=5){
         for(int space=0;space<=8192;space+=73){
             unsigned m=packet_size(n,space,0);
-            assert(m<=n+n/64 && m>=n-n/64);
+            assert(m<=n+n/(space>6722?40:64) && m>=n-n/64);
             if(space<(int)n)assert(m==n);
             stretch(out,in,n,m);
             assert(out[0]==0 && out[1]==-32768);

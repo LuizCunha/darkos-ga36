@@ -43,9 +43,9 @@ void SDL_RenderPresent(void *renderer){
     uint64_t now=ms();
     if(last_mode>=0){
         static uint64_t next_report;
-        if(now>=next_report){audio_report();next_report=now+10000;}
+        if(now>=next_report){audio_report();next_report=now+30000;}
         ++window_frames;
-        if(now-window_start>=5000)report_window(now);
+        if(now-window_start>=10000)report_window(now);
     }
 }
 static int combo(struct button *ev){

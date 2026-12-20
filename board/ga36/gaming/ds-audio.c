@@ -19,13 +19,35 @@ static _Atomic int quick,adaptive;
 static atomic_uint samples,near_empty,added,removed,failed_avail;
 static atomic_int level=-1;
 static _Thread_local long available=-1;
+static atomic_uint boosted,preflight,replayed,max_gap,max_write,late;
+static _Thread_local uint64_t last_write;
+static uint64_t ticks(void);
+static void maximum(atomic_uint *dest,unsigned value){
+    unsigned old=atomic_load(dest);
+    while(old<value && !atomic_compare_exchange_weak(dest,&old,value)){}
+}
+// One attempt only. Keep EPIPE visible in counters even after successful recovery.
+static int rescue(void *dev,int early){
+    if(!adaptive || !recover)return 0;
+    int rc=recover(dev,-EPIPE,1);
+    if(rc<0)return 0;
+    fixes++;
+    xruns++;
+    if(early)preflight++;
+    uint64_t now=ticks();
+    fprintf(stderr,"GA36 PCM rescue t=%llu stage=%s gap_ms=%llu queue=%d mode=%s\n",
+        (unsigned long long)now,early?"avail":"write",
+        (unsigned long long)(last_write?now-last_write:0),level,quick?"RAPIDO":"ESTAVEL");
+    return 1;
+}
 static long (*avail_pcm)(void*);
 long snd_pcm_avail(void *dev){
     if(!avail_pcm)return -ENOSYS;
     long a=avail_pcm(dev);
     if(dev==playback){
-        available=a;
         if(a<0 || a>8192)failed_avail++;
+        if(a==-EPIPE && rescue(dev,1))a=avail_pcm(dev);
+        available=a;
     }
     return a;
 }
@@ -34,8 +56,15 @@ long snd_pcm_avail(void *dev){
 static unsigned packet_size(unsigned n,long free_frames,int fast){
     if(n<256 || n>1536 || free_frames<(long)n || free_frames>8192)return n;
     int diff=(fast?2048:4096)-(8192-(int)free_frames);
+    // Preserve 6.5 outside the low-water region. At < 2 frames of DS
+    // audio, ramp up gradually to at most 2.5 percent, never above capacity.
+    int reserve=8192-(int)free_frames;
     int limit=(int)n/64;
-    int change=diff/96;
+    if(reserve<1470){
+        int extra=((int)n/40-limit)*(1470-reserve)/1470;
+        limit+=extra;
+    }
+    int change=diff/(reserve<1470?40:96);
     if(change>limit)change=limit;
     if(change< -limit)change= -limit;
     if((int)n+change>free_frames)return n;
@@ -104,7 +133,7 @@ static unsigned scale_samples(int16_t *out,const int16_t *in,unsigned n,int low)
 }
 long snd_pcm_writei(void *dev,const void *data,unsigned long n){
     static _Thread_local int16_t buf[16384];
-    static _Thread_local uint64_t last;
+
     if(!send_frames)return -ENOSYS;
     if(dev!=playback || !data || !n)return send_frames(dev,data,n);
     if(n>8192 && available<0 && n==(unsigned long)available)return available;
@@ -114,8 +143,12 @@ long snd_pcm_writei(void *dev,const void *data,unsigned long n){
         if(low)data=buf;
     }
     uint64_t t=ticks();
-    if(last && t-last>70)gaps++;
-    last=t;
+    if(last_write){
+        unsigned gap=t-last_write;
+        if(gap>70)gaps++;
+        if(gap>25)late++;
+        maximum(&max_gap,gap);
+    }
     long space=available;
     available=-1;
     unsigned long count=n;
@@ -126,11 +159,17 @@ long snd_pcm_writei(void *dev,const void *data,unsigned long n){
         if(space>7457)near_empty++;
         if(adaptive)count=packet_size(n,space,quick);
         if(count!=n){
+            if(count>n+n/64)boosted++;
             stretch(adjusted,data,n,count);
             data=adjusted;
         }
     }
     long rc=send_frames(dev,data,count);
+    if(rc==-EPIPE && n>=256 && n<=1536 && rescue(dev,0)){
+        rc=send_frames(dev,data,count);
+        if(rc==(long)count)replayed++;
+    }
+    last_write=t;
     if(rc>=0 && (unsigned long)rc==count && count!=n){
         if(count>n)added+=count-n;
         else removed+=n-count;
@@ -139,7 +178,9 @@ long snd_pcm_writei(void *dev,const void *data,unsigned long n){
         rc=(long)((unsigned long)rc*n/count);
     }
     calls++;
-    if(ticks()-t>50)slow++;
+    unsigned elapsed=ticks()-t;
+    maximum(&max_write,elapsed);
+    if(elapsed>50)slow++;
     if(rc==-EPIPE)xruns++;
     else if(rc<0)errors++;
     else if((unsigned long)rc<n)shorts++;
@@ -156,6 +197,8 @@ int snd_pcm_recover(void *dev,int err,int silent){
     return rc;
 }
 void audio_report(void){
+    fprintf(stderr,"GA36 timing t=%llu late25=%u max_gap=%u max_write=%u boosted=%u preflight=%u replayed=%u\n",
+        (unsigned long long)ticks(),late,atomic_exchange(&max_gap,0),atomic_exchange(&max_write,0),boosted,preflight,replayed);
     fprintf(stderr,"GA36 PCM t=%llu gain=%d writes=%u short=%u epipe=%u recover=%u errors=%u peak=%u slow=%u gaps=%u adaptive=%d mode=%s queue=%d samples=%u low=%u added=%u removed=%u avail_errors=%u\n",
         (unsigned long long)ticks(),reduced?50:100,calls,shorts,xruns,fixes,errors,peaks,slow,gaps,
         adaptive,quick?"RAPIDO":"ESTAVEL",level,samples,near_empty,added,removed,failed_avail);
