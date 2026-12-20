@@ -1,0 +1,177 @@
+{
+  "1.log": {
+    "events": [
+      [
+        84921,
+        "ESTAVEL"
+      ],
+      [
+        356735,
+        "RAPIDO"
+      ]
+    ],
+    "first": {
+      "t": 84921,
+      "gain": 100,
+      "writes": 512,
+      "short": 0,
+      "epipe": 0,
+      "recover": 0,
+      "errors": 0,
+      "peak": 0,
+      "slow": 0,
+      "gaps": 0,
+      "adaptive": 1,
+      "queue": -1,
+      "samples": 0,
+      "low": 0,
+      "added": 0,
+      "removed": 0,
+      "avail_errors": 0,
+      "mode": "ESTAVEL"
+    },
+    "last": {
+      "t": 670333,
+      "gain": 100,
+      "writes": 35319,
+      "short": 0,
+      "epipe": 35,
+      "recover": 35,
+      "errors": 0,
+      "peak": 5025,
+      "slow": 0,
+      "gaps": 6,
+      "adaptive": 1,
+      "queue": 2592,
+      "samples": 34799,
+      "low": 352,
+      "added": 56634,
+      "removed": 43036,
+      "avail_errors": 34,
+      "mode": "RAPIDO"
+    },
+    "exit": 1,
+    "retry": 1,
+    "recoveries": 0,
+    "pcm": {
+      "ESTAVEL": {
+        "t": 271814,
+        "writes": 16162,
+        "short": 0,
+        "epipe": 10,
+        "recover": 10,
+        "errors": 0,
+        "peak": 1538,
+        "slow": 0,
+        "gaps": 6,
+        "samples": 16161,
+        "low": 56,
+        "added": 40993,
+        "removed": 2309,
+        "avail_errors": 10
+      },
+      "RAPIDO": {
+        "t": 313598,
+        "writes": 18645,
+        "short": 0,
+        "epipe": 25,
+        "recover": 25,
+        "errors": 0,
+        "peak": 3487,
+        "slow": 0,
+        "gaps": 0,
+        "samples": 18638,
+        "low": 296,
+        "added": 15641,
+        "removed": 40727,
+        "avail_errors": 24
+      }
+    },
+    "settings": [
+      [
+        100,
+        1
+      ]
+    ],
+    "queue": {
+      "ESTAVEL": [
+        10,
+        1203,
+        3995.5,
+        4018
+      ],
+      "RAPIDO": [
+        11,
+        1843,
+        2038,
+        3181
+      ]
+    },
+    "kms": {
+      "30000 1040x518 rc=0": 1,
+      "30000 956x518 rc=0": 118
+    },
+    "Hz": {
+      "ESTAVEL": [
+        54,
+        59.974,
+        59.975,
+        59.975
+      ],
+      "RAPIDO": [
+        63,
+        59.975,
+        59.975,
+        59.975
+      ]
+    },
+    "video": {
+      "ESTAVEL AUTO 256x192": [
+        58.567,
+        58.89,
+        58.577,
+        5,
+        0
+      ],
+      "ESTAVEL AUTO 512x192": [
+        210.915,
+        59.716,
+        59.916,
+        21,
+        0
+      ],
+      "RAPIDO AUTO 512x192": [
+        305.762,
+        59.448,
+        59.673,
+        30,
+        0
+      ]
+    },
+    "rescues": {
+      "avail": 34,
+      "write": 1
+    },
+    "unmatched": 0,
+    "timing": {
+      "t": 670333,
+      "late25": 215,
+      "max_gap": 2926,
+      "max_write": 45,
+      "boosted": 869,
+      "preflight": 34,
+      "replayed": 1
+    },
+    "split": {
+      "AUTO ESTAVEL 100": {
+        "ms": 271814,
+        "avail": 10
+      },
+      "AUTO RAPIDO 100": {
+        "ms": 313598,
+        "avail": 24,
+        "write": 1
+      }
+    }
+  }
+}
