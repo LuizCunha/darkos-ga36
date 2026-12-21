@@ -1,0 +1,207 @@
+#!/usr/bin/python3 -I
+"""GA36 signed incremental updates. No archive extraction or package scripts."""
+import fcntl, hashlib, io, json, os, re, shutil, subprocess, sys, tempfile, time, zipfile
+from pathlib import Path
+
+ROOT = Path('/')
+BOARD = 'GA36-MB V1.2 panel2'
+VERSION = 'etc/ga36-version'
+ALLOWED = {'usr/local/bin/ga36-'+n for n in
+           'audio display drastic ds-policy energy measure-run osd run-core volume-keys'.split()}
+ALLOWED.update('usr/local/lib/ga36-'+n+'.so' for n in
+               'drastic energy-banner flip psx-audio snes'.split())
+ALLOWED.update('usr/local/lib/libretro/'+n+'_libretro.so' for n in
+               'desmume2015 pcsx_rearmed picodrive snes9x2005'.split())
+LIMIT = 32*1024*1024
+sha = lambda b: hashlib.sha256(b).hexdigest()
+
+
+def require(ok, msg='PACOTE INVALIDO'):
+    if not ok:
+        raise ValueError(msg)
+
+
+def current():
+    fields = (ROOT/VERSION).read_text().strip().split(' | ')
+    require(fields[1] == BOARD, 'PLACA INCOMPATIVEL')
+    return fields[0].split()[1]
+
+
+def syncdir(path):
+    fd = os.open(path, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def write(path, data, mode=0o644):
+    tmp = path.with_name('.'+path.name+'.ga36-new')
+    tmp.unlink(missing_ok=True)
+    with tmp.open('xb') as f:
+        os.fchmod(f.fileno(), mode)
+        f.write(data)
+        f.flush()
+        os.fsync(f.fileno())
+    tmp.replace(path)
+    syncdir(path.parent)
+    require(sha(path.read_bytes()) == sha(data), 'FALHA DE GRAVACAO')
+
+
+def package():
+    folder = ROOT/'roms/updates'
+    files = [p for p in folder.iterdir() if p.suffix.lower()=='.zip']
+    require(len(files)==1, 'COLOQUE UM ZIP EM UPDATES')
+    p = files[0]
+    require(p.is_file() and p.resolve().parent==folder and not p.is_symlink()
+            and p.stat().st_size<=LIMIT, 'ARQUIVO INVALIDO')
+    raw = p.read_bytes()
+    require(len(raw)<=LIMIT)
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        names = set(z.namelist())
+        require(len(names)==len(z.infolist()) and len(names)<=len(ALLOWED)+2)
+        require(all(i.compress_type==0 for i in z.infolist()))
+        require(z.getinfo('manifest.json').file_size<=16384 and z.getinfo('signature').file_size==64)
+        with tempfile.TemporaryDirectory(dir=ROOT/'run') as d:
+            m, sig = Path(d)/'manifest', Path(d)/'sig'
+            m.write_bytes(z.read('manifest.json'))
+            sig.write_bytes(z.read('signature'))
+            cmd = ['/usr/bin/openssl','pkeyutl','-verify','-pubin','-inkey',
+                   ROOT/'etc/ga36-update.pub','-rawin','-in',m,'-sigfile',sig]
+            require(subprocess.run(cmd,stdout=subprocess.DEVNULL).returncode==0,'ASSINATURA INVALIDA')
+            info = json.loads(m.read_bytes())
+        require(info['board']==BOARD and info['base']==current(), 'BASE INCOMPATIVEL')
+        target = info['target']
+        require(re.fullmatch(r'v0\.9\.[1-9][0-9]{0,3}',target) and
+                int(target[5:])>int(current()[5:]), 'VERSAO INVALIDA')
+        entries = info['files']
+        require(entries and set(entries)<=ALLOWED and names==set(entries)|{'manifest.json','signature'})
+        require(sum(i.file_size for i in z.infolist())<=LIMIT)
+        data = {}
+        for name, pair in entries.items():
+            dst = ROOT/name
+            require(dst.resolve()==dst and dst.is_file() and dst.stat().st_uid==0)
+            data[name] = z.read(name)
+            require(data[name] and sha(data[name])==pair['new'], 'HASH INVALIDO')
+            require(sha(dst.read_bytes())==pair['old'], 'BASE MODIFICADA')
+        data[VERSION] = f'dArkOS-GA36 {target} Stable | {BOARD}\n'.encode()
+        return target, sha(raw), data
+
+
+def state():
+    return ROOT/'var/lib/ga36-update'
+
+
+def flag(value):
+    write(state()/'status',value.encode())
+
+
+def status():
+    p = state()/'status'
+    return p.read_text() if p.exists() else 'idle'
+
+
+def restore():
+    folder = state()/'previous'
+    items = json.loads((folder/'index').read_text())
+    require(VERSION in items and set(items)<=ALLOWED|{VERSION})
+    for n, (mode, digest) in items.items():
+        require(sha((folder/Path(n).name).read_bytes())==digest,'BACKUP INVALIDO')
+    flag('writing')
+    for n, (mode, digest) in items.items():
+        write(ROOT/n,(folder/Path(n).name).read_bytes(),mode)
+    flag('restored')
+
+
+def install(data):
+    need = sum(len(v)+(ROOT/n).stat().st_size for n,v in data.items())
+    require(shutil.disk_usage(state()).free>need+64*1024**2,'ESPACO INSUFICIENTE')
+    folder = state()/'previous'
+    stage = state()/'staging'
+    if stage.exists():
+        shutil.rmtree(stage)
+    stage.mkdir()
+    index = {}
+    for n in data:
+        old = (ROOT/n).read_bytes()
+        write(stage/Path(n).name,old)
+        index[n] = [(ROOT/n).stat().st_mode & 0o777,sha(old)]
+    write(stage/'index',json.dumps(index).encode())
+    flag('idle')
+    if folder.exists():
+        shutil.rmtree(folder)
+    stage.rename(folder)
+    syncdir(state())
+    flag('writing')
+    try:
+        for n,v in data.items():
+            write(ROOT/n,v,index[n][0])
+        flag('pending')
+    except Exception:
+        restore()
+        raise
+
+
+def boot():
+    if status() in ('writing','trial'):
+        restore()
+    elif status()=='pending':
+        flag('trial')
+
+
+def health():
+    if status()!='trial':
+        return
+    for _ in range(18):
+        pid = subprocess.check_output(['/usr/bin/systemctl','show','-p','MainPID','--value',
+                                       'emulationstation.service'],text=True).strip()
+        if pid.isdigit() and pid!='0':
+            proc = Path('/proc')/pid/'exe'
+            if proc.resolve().name=='emulationstation':
+                time.sleep(25)
+                if proc.resolve().name=='emulationstation':
+                    flag('ok')
+                    return
+        time.sleep(5)
+    restore()
+    reboot()
+
+
+def reboot():
+    os.sync()
+    subprocess.run(['/usr/bin/systemctl','--no-block','reboot'],check=True)
+
+
+def main(action):
+    state().mkdir(mode=0o700,exist_ok=True)
+    with (state()/'lock').open('a') as lock:
+        if action=='info':
+            print({'restored':'VERSAO RESTAURADA','trial':'VALIDANDO INICIALIZACAO',
+                   'ok':'ATUALIZACAO CONCLUIDA'}.get(status(),'GA36-MB V1.2 PANEL2'))
+            return
+        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        if action=='boot':
+            return boot()
+        if action=='health':
+            return health()
+        require(status() in ('ok','idle','restored'),'REINICIE O CONSOLE')
+        if action=='restore':
+            require(status()=='ok','SEM BACKUP DISPONIVEL')
+            restore()
+            return reboot()
+        require(action in ('check','apply'))
+        target,digest,data = package()
+        if action=='check':
+            print(target,digest)
+            return
+        require(sys.stdin.readline(66).strip()==digest,'PACOTE ALTERADO')
+        install(data)
+        reboot()
+
+
+if __name__=='__main__':
+    try:
+        main(sys.argv[1])
+    except Exception as e:
+        print(str(e) if type(e)==ValueError and str(e).isupper() else 'FALHA NA ATUALIZACAO')
+        raise

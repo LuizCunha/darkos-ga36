@@ -1,0 +1,1 @@
+player ALL=(root) NOPASSWD: /usr/local/bin/ga36-update info, /usr/local/bin/ga36-update check, /usr/local/bin/ga36-update apply, /usr/local/bin/ga36-update restore

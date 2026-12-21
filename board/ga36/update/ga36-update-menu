@@ -1,0 +1,94 @@
+#!/usr/bin/python3 -I
+import ctypes as c
+from pathlib import Path
+import subprocess, time
+
+s = c.CDLL('libSDL2-2.0.so.0')
+ptr = c.c_void_p
+for name in ('SDL_CreateWindow','SDL_CreateRenderer','SDL_JoystickOpen'):
+    getattr(s,name).restype = ptr
+font = dict(zip('ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.-/', [
+'7e1111117e','7f49494936','3e41414122','7f4141221c','7f49494941','7f09090901',
+'3e41415132','7f0808087f','00417f4100','2040413f01','7f08142241','7f40404040',
+'7f020c027f','7f0408107f','3e4141413e','7f09090906','3e4151215e','7f09192946',
+'4649494931','01017f0101','3f4040403f','1f2040201f','3f4038403f','6314081463',
+'0708700807','6151494543','3e5149453e','00427f4000','4261514946','2141454b31',
+'1814127f10','2745454539','3c4a494930','0171090503','3649494936','064949291e',
+'0060600000','0808080808','2010080402']))
+version = Path('/etc/ga36-version').read_text().split()[1]
+# The helper exposes only the version state, never privileged file paths.
+def show(*lines):
+    s.SDL_SetRenderDrawColor(r,12,22,39,255)
+    s.SDL_RenderClear(r)
+    for row,line in enumerate(('DARKOS-GA36   '+version.upper(),)+lines):
+        color = (71,223,188) if row==0 else (238,242,250)
+        s.SDL_SetRenderDrawColor(r,*color,255)
+        line = line.upper()[:34]
+        for i,ch in enumerate(line):
+            for x,bits in enumerate(bytes.fromhex(font.get(ch,''))):
+                for y in range(7):
+                    if bits & (1<<y):
+                        rect = (c.c_int*4)(320-9*len(line)+18*i+3*x,56+row*62+3*y,3,3)
+                        s.SDL_RenderFillRect(r,c.byref(rect))
+    s.SDL_RenderPresent(r)
+
+
+def key():
+    released = False
+    while True:
+        s.SDL_PumpEvents()
+        if not s.SDL_JoystickGetAttached(j):
+            return 0
+        held = [i for i in (0,1,2,9) if s.SDL_JoystickGetButton(j,i)]
+        if not held:
+            released = True
+        elif released:
+            return held[0]
+        time.sleep(.03)
+
+
+def call(action,token=''):
+    p = subprocess.run(['/usr/bin/sudo','-n','/usr/local/bin/ga36-update',action],
+                       input=token+'\n',capture_output=True,text=True)
+    if p.returncode:
+        show('OPERACAO CANCELADA',p.stdout.strip() or 'AGUARDE OU REINICIE','B VOLTAR')
+        key()
+        return None
+    return p.stdout.strip()
+
+
+def menu():
+    show('ATUALIZAR SISTEMA',call('info') or '', 'A VERIFICAR ZIP','X RESTAURAR VERSAO ANTERIOR','B VOLTAR')
+    choice = key()
+    if choice not in (1,2):
+        return
+    token = ''
+    if choice==1:
+        show('VERIFICANDO ASSINATURA')
+        result = call('check')
+        if not result:
+            return
+        target,token = result.split()
+        title = 'INSTALAR '+target
+    else:
+        title = 'RESTAURAR VERSAO ANTERIOR'
+    show(title,'CONECTE A ALIMENTACAO','START CONFIRMAR E REINICIAR','B CANCELAR')
+    if key()==9:
+        show('APLICANDO','NAO DESLIGUE')
+        if call('apply' if choice==1 else 'restore',token) is not None:
+            show('REINICIANDO')
+            time.sleep(4)
+
+
+if __name__=='__main__':
+    if s.SDL_Init(0x220):
+        raise SystemExit(1)
+    try:
+        w = ptr(s.SDL_CreateWindow(b'GA36',0,0,640,480,0x1001))
+        r = ptr(s.SDL_CreateRenderer(w,-1,0))
+        j = ptr(s.SDL_JoystickOpen(0))
+        if not (w and r and j) or s.SDL_RenderSetLogicalSize(r,640,480):
+            raise SystemExit(2)
+        menu()
+    finally:
+        s.SDL_Quit()

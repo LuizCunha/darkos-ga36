@@ -1,0 +1,10 @@
+[Unit]
+Description=Validate first GA36 boot after update
+Requires=ga36-update-boot.service
+After=ga36-update-boot.service emulationstation.service
+ConditionPathExists=!/roms/RECOVERY.txt
+ConditionPathExists=/var/lib/ga36-update/status
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/ga36-update health

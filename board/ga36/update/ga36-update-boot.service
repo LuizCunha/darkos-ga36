@@ -1,0 +1,10 @@
+[Unit]
+Description=Recover interrupted GA36 updates
+After=local-fs.target
+Before=emulationstation.service ga36-energy.service ga36-ds-policy.service ga36-audio.service ga36-volume-keys.service ga36-display-brightness.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/ga36-update boot
+RemainAfterExit=yes
+TimeoutStartSec=180

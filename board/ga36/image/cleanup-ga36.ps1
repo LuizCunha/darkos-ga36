@@ -9,7 +9,7 @@ $ErrorActionPreference='Stop'
 $desktop=[Environment]::GetFolderPath('Desktop')
 $root=Join-Path $desktop 'projeto_firmware\ga36-lab\images'
 function Get-VerifiedBuild([string]$relative,[string]$expected){
- if($relative -notmatch '^[a-z0-9_-]+\\darkos-ga36-(?:v[0-9]+\.[0-9]+-)?[a-z0-9_-]+\.img$' -or $expected -notmatch '^[a-f0-9]{64}$'){throw 'Invalid path or hash'}
+ if($relative -notmatch '^[a-z0-9_-]+\\darkos-ga36-(?:v[0-9]+\.[0-9]+(?:\.[0-9]+)?-)?[a-z0-9_-]+\.img$' -or $expected -notmatch '^[a-f0-9]{64}$'){throw 'Invalid path or hash'}
  $path=$desktop
  foreach($part in ('projeto_firmware\ga36-lab\images\'+$relative).Split('\')){
   $path=Join-Path $path $part
